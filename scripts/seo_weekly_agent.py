@@ -1345,7 +1345,9 @@ def _run_geo_monitor(dry_run: bool = False):
     # commits its own output (PIPE-4), so this step only has to call it.
     try:
         print('\n[geo-monitor] running track_geo.py (skips itself if the 07:30 job ran or is running)...')
-        subprocess.run([sys.executable, str(script)], check=False)
+        # --catch-up, not a bare call: the bare guard is "today has results", so when this job
+        # itself catches up on a Tuesday it would re-run a set the 07:30 job finished Monday.
+        subprocess.run([sys.executable, str(script), '--catch-up'], check=False)
     except Exception as e:
         print(f'[geo-monitor] skipped: {e}')
 
@@ -1380,6 +1382,35 @@ def _run_ai_crawler_monitor(dry_run: bool = False):
         print(f'[ai-crawler-monitor] skipped: {e}')
 
 
+# Missed-run catch-up (PLAN-3 phase 2). launchd runs a missed calendar slot after sleep but
+# not after power-off (2026-11-30: Mac off at 07:30 and 08:07). The LaunchAgent adds RunAtLoad
+# and --catch-up; this stamp records the week's run so a later login does nothing.
+CATCH_UP_STAMP = Path.home() / '.local' / 'state' / 'kabatone-seo' / 'seo-weekly.last'
+
+
+def _this_weeks_slot(now=None, hour=8, minute=7):
+    """Date of the most recent Monday hour:minute slot at or before `now`."""
+    now = now or datetime.now()
+    slot = (now - timedelta(days=now.weekday())).replace(hour=hour, minute=minute,
+                                                          second=0, microsecond=0)
+    if slot > now:
+        slot -= timedelta(days=7)
+    return slot.date()
+
+
+def _wait_for_network(host='www.googleapis.com', limit=300):
+    import socket, time
+    t0 = time.time()
+    while True:
+        try:
+            socket.create_connection((host, 443), timeout=10).close()
+            return True
+        except OSError:
+            if time.time() - t0 > limit:
+                return False
+            time.sleep(15)
+
+
 def main():
     parser = argparse.ArgumentParser(description='KabatOne weekly SEO orchestrator agent')
     parser.add_argument('--dry-run', action='store_true', help='Skip git commit')
@@ -1391,7 +1422,26 @@ def main():
     parser.add_argument('--ai', action='store_true',
                         help='Run the LLM orchestrator (writes its own plan). Off by default.')
     parser.add_argument('--no-ai', action='store_true', help='Data only (the default)')
+    parser.add_argument('--catch-up', action='store_true',
+                        help="scheduled mode: run only if this week's Monday 08:07 run has not "
+                             "happened yet (LaunchAgent uses this with RunAtLoad)")
     args = parser.parse_args()
+
+    if args.catch_up:
+        slot = _this_weeks_slot()
+        last = CATCH_UP_STAMP.read_text().strip() if CATCH_UP_STAMP.exists() else ''
+        if last >= slot.isoformat():
+            print(f'catch-up: last run {last} is on or after this week\'s slot {slot}; nothing to do')
+            return 0
+        print(f'catch-up: last run {last or "never"}, this week\'s slot {slot}: running')
+        if not _wait_for_network():
+            print('catch-up: no network after 5 minutes; the next login or Monday will retry')
+            return 3
+        if not args.dry_run:
+            # Stamped when the run starts, not when it succeeds: a broken data source should
+            # show up in the log once a week, not re-run (and re-commit) at every login.
+            CATCH_UP_STAMP.parent.mkdir(parents=True, exist_ok=True)
+            CATCH_UP_STAMP.write_text(datetime.now().strftime('%Y-%m-%d') + '\n')
 
     exit_code = 0
 

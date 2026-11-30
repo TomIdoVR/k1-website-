@@ -468,6 +468,121 @@ def geo_results():
     return {'available': True, 'engines': out}
 
 
+def geo_sources(top=10):
+    """GEO-9: who the engines cite, latest date per engine (SEO/geo/geo-sources.csv, written by
+    track_geo.py from 2026-12-07). Counts are answers citing the domain at least once, summed
+    over runs. `watched` = GEO-5 directories and roundups, so "did the listings reach AI
+    answers?" is a lookup instead of a guess (it was unmeasurable when CAD-2 closed)."""
+    import csv as _csv
+    path = ROOT / 'SEO' / 'geo' / 'geo-sources.csv'
+    if not path.exists():
+        return {'available': False}
+    try:
+        sys.path.insert(0, str(ROOT / 'SEO' / 'geo'))
+        from track_geo import WATCH_DOMAINS
+    except Exception:
+        WATCH_DOMAINS = {}
+    watch = {dom: k for k, ds in WATCH_DOMAINS.items() for dom in ds}
+    rows = list(_csv.DictReader(path.open()))
+    out = {}
+    for eng in sorted({r['engine'] for r in rows}):
+        er = [r for r in rows if r['engine'] == eng]
+        last = max(r['date'] for r in er)
+        er = [r for r in er if r['date'] == last]
+        c = collections.Counter(x for r in er for x in r['domains'].split(';') if x)
+        cad = collections.Counter(x for r in er if r['block'] == 'D'
+                                  for x in r['domains'].split(';') if x)
+        out[eng] = {'date': last, 'answers': len(er), 'top': c.most_common(top),
+                    'ours': c.get('kabatone.com', 0),
+                    'watched': sorted(((dm, n, watch[dm]) for dm, n in c.items() if dm in watch),
+                                      key=lambda x: -x[1]),
+                    'cad_answers': sum(r['block'] == 'D' for r in er),
+                    'cad_top': cad.most_common(5)}
+    return {'available': True, 'engines': out}
+
+
+def _geo_named_mean(rows, engine=None, block=None):
+    """Mean named-in-answer count per engine-run at each engine's latest date, averaged over
+    engines. The unit the outcome ledger records for GEO targets."""
+    per_engine = []
+    for eng in sorted({r['engine'] for r in rows}):
+        if engine and eng != engine:
+            continue
+        er = [r for r in rows if r['engine'] == eng and (not block or r['block'] == block)]
+        if not er:
+            continue
+        last = max(r['date'] for r in er)
+        runs = collections.defaultdict(int)
+        for r in er:
+            if r['date'] == last:
+                runs[r.get('run') or '1'] += r['named_in_answer'] == 'Y'
+        per_engine.append((sum(runs.values()) / len(runs), last))
+    if not per_engine:
+        return None, None
+    return round(sum(v for v, _ in per_engine) / len(per_engine), 1), max(d for _, d in per_engine)
+
+
+def _gsc_live(dim, days=28, lag=2, limit=5000):
+    """One 28-day GSC pull by page or query via the shared helper; {key: row}."""
+    from datetime import timedelta
+    helper = Path.home() / '.claude' / 'skills' / 'seo' / 'scripts' / 'gsc_query.py'
+    end = (datetime.now() - timedelta(days=lag)).strftime('%Y-%m-%d')
+    start = (datetime.now() - timedelta(days=lag + days - 1)).strftime('%Y-%m-%d')
+    r = subprocess.run([sys.executable, str(helper), '--property', 'https://kabatone.com/',
+                        '--start-date', start, '--end-date', end, '--dimensions', dim,
+                        '--limit', str(limit), '--json'],
+                       capture_output=True, text=True, timeout=180, check=True)
+    return {x['keys'][0]: x for x in json.loads(r.stdout).get('rows', [])}, f'{start}→{end}'
+
+
+def outcomes(live=True):
+    """Outcome ledger (PLAN-3 phase 2): every shipped action is written down with the metric it
+    should move, a baseline, and a date to check it. This computes the current value for each
+    open row and flags those past their check date. It never writes a verdict -- the analyst
+    grades, in SEO/outcomes.csv, with the evidence. Without this, "did it work?" was answered
+    from memory or not at all (CAD-1 and CAD-2 were graded only because someone remembered)."""
+    import csv as _csv
+    path = ROOT / 'SEO' / 'outcomes.csv'
+    if not path.exists():
+        return {'available': False}
+    rows = list(_csv.DictReader(path.open()))
+    today = datetime.now().strftime('%Y-%m-%d')
+    geo_path = ROOT / 'SEO' / 'geo' / 'geo-results.csv'
+    geo = list(_csv.DictReader(geo_path.open())) if geo_path.exists() else []
+    gsc, window, errors = {}, '', []
+    need = {r['target_type'] for r in rows if not r['verdict'].strip()} & {'page', 'query'}
+    for dim in sorted(need) if live else []:
+        try:
+            gsc[dim], window = _gsc_live(dim)
+        except Exception as e:
+            errors.append(f'GSC {dim} pull failed: {str(e)[:120]}')
+    out = []
+    for r in rows:
+        graded = bool(r['verdict'].strip())
+        now, as_of = None, ''
+        t, m = r['target_type'], r['metric']
+        if not graded:
+            if t in ('page', 'query') and t in gsc:
+                row = gsc[t].get(r['target'])
+                if row is None and t == 'page':      # GSC keys pages with or without www
+                    row = gsc[t].get(r['target'].replace('://', '://www.'))
+                if row:
+                    now = round(row['ctr'] * 100, 2) if m == 'ctr' else (
+                        round(row[m], 1) if m == 'position' else row[m])
+                else:
+                    now = 0 if m in ('clicks', 'impressions') else None
+                as_of = window
+            elif t == 'geo_block':
+                now, as_of = _geo_named_mean(geo, block=r['target'])
+            elif t == 'geo_engine':
+                now, as_of = _geo_named_mean(geo, engine=r['target'])
+        due = not graded and r['check_after'] <= today
+        out.append(dict(r, now=now, as_of=as_of or '', graded=graded, due=due))
+    return {'available': True, 'rows': out, 'errors': errors,
+            'due': [o for o in out if o['due']],
+            'open': [o for o in out if not o['graded']]}
+
+
 def geo_freshness():
     csv = ROOT / 'SEO' / 'geo' / 'geo-history.csv'
     if not csv.exists():
@@ -869,6 +984,19 @@ def render(d):
             a(f"| {eng} | " + " | ".join(cells) + " |")
         if any(len(e['runs']) == 1 for e in gr['engines'].values()):
             a("\n> ⚠️ One run only for some engines: their counts carry ±3–5 of noise (GEO-8).")
+    gs = d.get('geo_sources') or {}
+    if gs.get('available'):
+        a("\n**Who the engines cite** (`geo-sources.csv`, GEO-9; answers citing each domain, "
+          "summed over runs). *Watched* = GEO-5 directories and roundups.\n")
+        a("| Engine | Date | Answers | kabatone.com | Top sources | Watched | CAD block (D) top |")
+        a("|---|---|---|---|---|---|---|")
+        for eng, e in gs['engines'].items():
+            top = ', '.join(f"{dm} {n}" for dm, n in e['top'][:6])
+            w = ', '.join(f"{dm} {n}" for dm, n, _ in e['watched']) or 'none'
+            cad = ', '.join(f"{dm} {n}" for dm, n in e['cad_top']) or '—'
+            a(f"| {eng} | {e['date']} | {e['answers']} | {e['ours']} | {top} | {w} | {cad} |")
+    else:
+        a("\n- Cited domains: `geo-sources.csv` not written yet (first run with GEO-9 is 2026-12-07).")
 
     ac = d.get('ai_crawlers')
     if ac is not None:
@@ -934,6 +1062,31 @@ def render(d):
     else:
         a("\n## Canonical sweep\n\n- ✅ No slashed canonicals outside the bare origin.")
 
+    oc = d.get('outcomes') or {}
+    if oc.get('available'):
+        a("\n## Outcome ledger — did shipped actions work?\n")
+        a("From `SEO/outcomes.csv`. *Now* is computed; the verdict is yours, written into the "
+          "file with its evidence. GEO units are mean named per engine-run.\n")
+        a("| Id | Change | Target · metric | Expected | Baseline | Now | Check after | Status |")
+        a("|---|---|---|---|---|---|---|---|")
+        for o in oc['rows']:
+            tgt = o['target'].replace('https://kabatone.com', '')
+            if o['graded']:
+                now, status = o['measured'] or '—', f"graded: {o['verdict']}"
+            else:
+                now = '—' if o['now'] is None else f"{o['now']} ({o['as_of']})"
+                status = '⏰ **due — grade it**' if o['due'] else 'waiting'
+            a(f"| {o['id']} | {o['change'][:48]} | {o['target_type']} `{tgt}` · {o['metric']} | "
+              f"{o['expected']} | {o['baseline']} | {now} | {o['check_after']} | {status} |")
+        for e in oc['errors']:
+            a(f"- ⚠️ {e}")
+        if oc['due']:
+            a(f"\n> ⏰ **{len(oc['due'])} outcome(s) due.** Grade each in the report (worked / no lift / "
+              "worse / inconclusive, with the numbers) and write the verdict into `SEO/outcomes.csv`: "
+              + ", ".join(o['id'] for o in oc['due']))
+        a("\n_Every action shipped this week gets a row: metric, baseline, expected direction, "
+          "check date ~4 weeks out._")
+
     co = d.get('carry_over') or {}
     if co.get('available'):
         a("\n## Carry-over ledger\n")
@@ -986,6 +1139,7 @@ def render(d):
     a("- [ ] Every opportunity carries an intent label; no bare potential-click number (G8)")
     a("- [ ] Every dwell/bounce figure quotes its **session count and window** (G9)")
     a("- [ ] `git fetch` re-run immediately before executing or choosing a version (G7)")
+    a("- [ ] Every due outcome graded; every action shipped this week has an outcome row")
     return "\n".join(L)
 
 
@@ -995,6 +1149,8 @@ def main():
     ap.add_argument('--json'); ap.add_argument('--out')
     ap.add_argument('--no-ga4', action='store_true')
     ap.add_argument('--no-vercel', action='store_true', help='skip the AI-crawler pull')
+    ap.add_argument('--no-gsc-live', action='store_true',
+                    help='skip the live GSC pulls the outcome ledger uses')
     ap.add_argument('--ai-crawlers-only', action='store_true',
                     help='only pull AI-crawler counts and update the history CSV')
     args = ap.parse_args()
@@ -1041,6 +1197,8 @@ def main():
         'canonical_issues': canonical_sweep(),
         'geo': geo_freshness(),
         'geo_results': geo_results(),
+        'geo_sources': geo_sources(),
+        'outcomes': outcomes(live=not args.no_gsc_live),
         'ai_crawlers': None if args.no_vercel else ai_crawlers(),
         'carry_over': carry_over(),
         'ga4_detail': ga4_detail() if ga4 else None,
