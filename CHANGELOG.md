@@ -1,3 +1,34 @@
+## [v2.453] – 2026-11-30 — Weekly SEO + GEO report 2026-11-30; SEO plan centralized (phase 1)
+
+**Changed**
+- **One owner for the SEO plan.** Three Monday pipelines each wrote their own P0s (local orchestrator, cloud Slack
+  brief, director report); the automated plans had to be refuted on 11-23 and 11-30. Omer decided to centralize: the
+  director analysis owns the plan, everything else reports numbers.
+- **`scripts/seo_weekly_agent.py` runs data-only by default.** The LLM orchestrator now needs `--ai`; `--no-ai` still
+  works. The commit summary drops the unlabeled "unlockable ~N clicks" (G8).
+- **`scripts/weekly_report.py` deterministic brief** drops the summed "could unlock ~N clicks" line and adds a GEO line
+  (latest run, named counts per engine-run).
+
+**Fixed**
+- **`scripts/weekly_brief.py` now emits a `geo` block** read from `SEO/geo/geo-results.csv` (latest run date, age, named
+  and retrieved counts per engine-run). Without it the 11-30 brief called GEO "91 days stale" the morning it ran.
+- **The brief's synthetic filter honours the shared `is_serp_polling` denylist**, so one list governs every pipeline.
+  Its own ≥95%-desktop rule missed tracker queries with a tablet share.
+- **`_SERP_POLLING` gains `looking for enterprise platform for port security`**: `verify_serp_polling` 11-01 → 11-28 =
+  314 impressions, 82% desktop + 16% tablet, 7 mobile, 0 clicks, GB/IT/DE/NL ahead of the US. The 11-30 brief proposed a
+  page for it. `cctv video analytics` (124 mobile, US 220) still scores as real.
+
+**Added**
+- `SEO/weekly-report-2026-11-30.md`: W48 clicks 157 (W47 122), demand dip over; rank tracker went quiet ~Nov 20; CAD-2
+  closed into GEO-5; Perplexity recovered (10 / 9 of 52), Gemini measured again, Claude 12 → 7. All three Slack-brief
+  P0s refuted with evidence. Artifact https://claude.ai/artifact/JNPPBxqC7QihdZ6vvFo71v.
+- `SEO/carry-over.md`: closed OPS-3, PIPE-3, CAD-2, OPS-5, PIPE-5; opened GEO-9 (capture cited domains) and PLAN-3
+  (centralize phases 2–3). Data snapshots `SEO/gsc-fresh-2026-11-30.json`, `SEO/audits/rolling-2026-11-30.json`.
+
+**Verified**
+- Ran the collector end to end: GEO latest 2026-11-30, port security classified synthetic, `cctv video analytics` not.
+  Orchestrator mode dispatch checked with stubs (default / `--no-ai` → data only, `--ai` → LLM). No site code changed.
+
 ## [v2.452] – 2026-11-23 — Weekly SEO + GEO report 2026-11-23; three rank-tracker queries denylisted
 
 **Fixed**

@@ -71,6 +71,11 @@ _SERP_POLLING = {
     'motorola solutions alternatives',
     'milestone ai alternatives',
     'kabatone alternatives',
+    # 2026-11-30, verify_serp_polling 11-01 -> 11-28: 314 impr, 82% desktop + 16% tablet,
+    # 7 mobile, 0 clicks, GB 47 / IT 22 / DE 21 / NL 9 vs US 28. Same country mix as the
+    # three above. The 11-30 Slack brief proposed a port-security page for it; the brief's
+    # own >=95%-desktop rule missed it because of the tablet share.
+    'looking for enterprise platform for port security',
 }
 
 
@@ -1091,8 +1096,10 @@ def run_no_ai(dry_run: bool = False, days: int = 28):
         latest.unlink()
     latest.symlink_to(html_path.name)
 
-    summary = (f'organic {org["sessions"]} sess ({org["delta"]:+.0f}%), '
-               f'{analysis["trend_dir"]}, unlockable ~{analysis["unlockable"]} clicks')
+    # Numbers only. The old "unlockable ~N clicks" was a raw potential with no intent
+    # label (guardrail G8) and became the headline of the commit message.
+    summary = (f'data only — organic {org["sessions"]} sess ({org["delta"]:+.0f}% vs prior 28d), '
+               f'{analysis["trend_dir"]}')
     if dry_run:
         print(f'[dry-run] Would commit: {html_path.name}')
     else:
@@ -1377,7 +1384,13 @@ def main():
     parser = argparse.ArgumentParser(description='KabatOne weekly SEO orchestrator agent')
     parser.add_argument('--dry-run', action='store_true', help='Skip git commit')
     parser.add_argument('--days', type=int, default=28)
-    parser.add_argument('--no-ai', action='store_true', help='Skip LLM — raw analysis only')
+    # Data-only is the default since 2026-11-30 (v2.453). The SEO plan has one owner, the
+    # kabatone-seo-director analysis; three Monday pipelines each writing their own P0s
+    # produced plans that had to be refuted two weeks running. --ai restores the old
+    # LLM orchestrator for comparison; --no-ai is kept so existing callers still work.
+    parser.add_argument('--ai', action='store_true',
+                        help='Run the LLM orchestrator (writes its own plan). Off by default.')
+    parser.add_argument('--no-ai', action='store_true', help='Data only (the default)')
     args = parser.parse_args()
 
     exit_code = 0
@@ -1386,7 +1399,7 @@ def main():
     # failure there doesn't also silently skip the two monitors below — that is
     # what wiped the 2026-08-17 run entirely.
     try:
-        if args.no_ai:
+        if not args.ai or args.no_ai:
             run_no_ai(dry_run=args.dry_run, days=args.days)
         else:
             exit_code = run_orchestrator(dry_run=args.dry_run, days=args.days) or 0

@@ -57,7 +57,7 @@ SCOPES = [
 # Scoring helpers are shared with the dashboard generator so the brief and the
 # dashboard can never disagree about what counts as an opportunity.
 from seo_weekly_agent import (  # noqa: E402
-    expected_ctr, business_value, assign_cluster, query_intent,
+    expected_ctr, business_value, assign_cluster, query_intent, is_serp_polling,
 )
 
 
@@ -283,8 +283,14 @@ SYNTHETIC_MAX_POSITION = 10.0
 SYNTHETIC_MIN_DESKTOP_SHARE = 0.95
 
 
-def is_synthetic(impressions, clicks, position, desktop_share):
-    """True when a query's profile matches automated SERP checking, not humans."""
+def is_synthetic(impressions, clicks, position, desktop_share, query=None):
+    """True when a query's profile matches automated SERP checking, not humans.
+
+    Two tests: the shared, evidence-backed denylist in seo_weekly_agent (one list for
+    every pipeline), then the profile rule below. The profile rule alone missed tracker
+    queries with a tablet share (11-30: port security, 82% desktop + 16% tablet)."""
+    if query is not None and is_serp_polling(query):
+        return True
     return (
         clicks == 0
         and impressions >= SYNTHETIC_MIN_IMPRESSIONS
@@ -430,7 +436,7 @@ def pull_gsc(token, days):
         gap = max(0.0, expected_ctr(position) - ctr)
 
         if is_synthetic(impressions, int(row.get('clicks', 0)), position,
-                        desktop_share.get(query, 0.0)):
+                        desktop_share.get(query, 0.0), query=query):
             synthetic.append({
                 'query': query, 'impressions': int(impressions),
                 'position': round(position, 1),
@@ -580,6 +586,42 @@ def pull_site_context():
     }
 
 
+GEO_RESULTS = REPO_ROOT / 'SEO' / 'geo' / 'geo-results.csv'
+
+
+def pull_geo_context(path=GEO_RESULTS, runs=3):
+    """Latest GEO monitor results, read from the repo -- no API calls.
+
+    Without this block the brief had no GEO data at all, and on 11-30 the model fell
+    back on the master plan and reported GEO as "91 days stale" the morning it ran.
+    Returns the last `runs` dates, each with named / retrieved counts per engine-run.
+    """
+    import csv
+    if not path.exists():
+        return {'available': False, 'reason': f'{path.name} not found'}
+    by_date = {}
+    with path.open(newline='') as f:
+        for r in csv.DictReader(f):
+            key = f"{r['engine']}/run{r['run']}"
+            e = by_date.setdefault(r['date'][:10], {}).setdefault(
+                key, {'questions': 0, 'named_in_answer': 0, 'in_source_set': 0})
+            e['questions'] += 1
+            e['named_in_answer'] += r['named_in_answer'] == 'Y'
+            e['in_source_set'] += r['in_source_set'] == 'Y'
+    dates = sorted(by_date)[-runs:]
+    latest = dates[-1] if dates else None
+    age = (datetime.now() - datetime.strptime(latest, '%Y-%m-%d')).days if latest else None
+    return {
+        'available': bool(dates),
+        'source': 'SEO/geo/geo-results.csv',
+        'latest_run': latest,
+        'latest_run_age_days': age,
+        'measures': 'named_in_answer = the engine API answer names Kabat One; '
+                    'in_source_set = our URL was among retrieved sources',
+        'runs': {d: by_date[d] for d in dates},
+    }
+
+
 # ── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
@@ -604,6 +646,7 @@ def main():
 
     say('Reading repo context...')
     site = pull_site_context()
+    geo = pull_geo_context()
 
     end = (datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d')
     start = (datetime.now() - timedelta(days=args.days)).strftime('%Y-%m-%d')
@@ -618,6 +661,7 @@ def main():
         'traffic': traffic,
         'search': search,
         'site': site,
+        'geo': geo,
     }, indent=2))
 
     delta = traffic['totals']['delta_pct']
@@ -649,6 +693,7 @@ def main():
             f"  ({nav.get('query_count', 0)} queries, {q.get('coverage_pct')}% coverage)")
     say(f"  Avg position:      {search['totals']['avg_position']:>7}")
     say(f"  Striking distance: {search['striking_distance_count']:>7}")
+    say(f"  GEO latest run:    {geo.get('latest_run')} ({geo.get('latest_run_age_days')} days old)")
     return 0
 
 
