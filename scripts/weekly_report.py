@@ -164,7 +164,7 @@ def fallback_brief(data):
                       if c['channel'] == 'Organic Search'), None)
     ai = t['ai_assistant']['sessions']
     td = tot.get('delta_pct')
-    unlock = sum(o.get('potential_clicks', 0) for o in s['opportunities'][:15])
+    geo = data.get('geo') or {}
 
     def d(x):
         return 'n/a' if x is None else f'{x:+.0f}%'
@@ -175,9 +175,18 @@ def fallback_brief(data):
         f"- AI Assistant channel: **{ai:,}** sessions — the direct read on GEO reach.",
         f"- Search: **{s['totals']['clicks']:,}** clicks / **{s['totals']['impressions']:,}** "
         f"impressions, avg position **{s['totals']['avg_position']}**.",
-        f"- **{s['striking_distance_count']}** queries in striking distance (pos 5-15); "
-        f"top-15 opportunities could unlock **~{unlock}** clicks/mo.",
+        f"- **{s['striking_distance_count']}** queries in striking distance (pos 5-15).",
     ]
+    # No summed "potential clicks": a raw potential without intent labels becomes the
+    # headline (guardrail G8). The plan lives in the director report, not here.
+    if geo.get('available'):
+        latest = geo['runs'][geo['latest_run']]
+        named = ' · '.join(f"{k} {v['named_in_answer']}/{v['questions']}"
+                           for k, v in sorted(latest.items()))
+        bullets.append(f"- GEO run **{geo['latest_run']}** ({geo['latest_run_age_days']} days old), "
+                       f"named in answer: {named}.")
+    else:
+        bullets.append(f"- GEO: no results file ({geo.get('reason', 'not collected')}).")
     return '\n'.join(bullets), ''
 
 
