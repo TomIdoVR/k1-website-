@@ -1,3 +1,23 @@
+## [v2.454] – 2026-12-01 — SEO centralization phase 2: outcome ledger, cited domains, missed-run catch-up
+
+**Added**
+- **Outcome ledger, `SEO/outcomes.csv`.** Every shipped SEO/GEO action gets a row: target (page, query, GEO block or
+  GEO engine), metric, baseline, expected direction and a check date about four weeks out. `scripts/seo_diff.py`
+  computes the current value (live 28-day GSC for pages and queries; mean named per engine-run for GEO) and flags rows
+  past their check date; the analyst writes the verdict. Seeded with three rows: best-CAD on-page edits (no lift),
+  directory listings vs the CAD block (no lift), ChatGPT business listing (check 12-21). Until now "did it work?" was
+  answered only when someone remembered to look.
+- **GEO-9: cited domains.** `SEO/geo/track_geo.py` writes `SEO/geo/geo-sources.csv`, one row per answer with every
+  domain the engine cited or retrieved. `--report-domains` prints top sources per engine and flags the GEO-5 directories
+  and roundups; `seo_diff.py` shows the same table. Closing CAD-2 found this unmeasurable.
+- **Missed-run catch-up.** `track_geo.py --catch-up` and `seo_weekly_agent.py --catch-up` run only if this week's Monday
+  slot has not run yet, after waiting up to 5 minutes for the network. Both LaunchAgents get `RunAtLoad` and the flag:
+  launchd replays a missed slot after sleep but not after power-off, which is how the 2026-11-30 GEO run was missed.
+
+**Fixed**
+- The orchestrator's GEO fallback calls `track_geo.py --catch-up`. The bare call's "today has results" guard would have
+  re-run Monday's set if the orchestrator itself caught up on a later day.
+
 ## [v2.453] – 2026-11-30 — Weekly SEO + GEO report 2026-11-30; SEO plan centralized (phase 1)
 
 **Changed**

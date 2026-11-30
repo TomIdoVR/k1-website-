@@ -22,6 +22,10 @@ Outputs:
   geo-results.csv   every engine, every block: date, engine, block, query, named_in_answer,
                     in_source_set, kabatone_url, competitors, run.  The analysis file.
                     `run` numbers repeated samples of the same query on the same date.
+  geo-sources.csv   GEO-9: one row per answer with every domain the engine cited or retrieved,
+                    in order of first appearance. Keys match geo-results.csv (date, engine, run,
+                    block, query). Answers "do G2/Capterra/the roundups show up as AI sources?"
+                    -- before 2026-11-30 only our own URL was kept. `--report-domains` summarises it.
   geo-history.csv   LEGACY trend line, unchanged meaning: Claude only, blocks A–C only,
                     kabatone_cited = named OR retrieved. Written at most once per date.
 
@@ -38,8 +42,17 @@ this script. With four engines x two runs it can outlast 08:07, so the orchestra
   - after a full scheduled run it commits geo-results.csv and geo-history.csv itself, so the
     data never depends on which job happened to run (pass --no-commit to skip).
 
+Missed runs (PLAN-3 phase 2). launchd fires a missed calendar slot after sleep, never after
+power-off: 2026-11-30 the Mac was off at 07:30 and the run had to be started by hand. The
+LaunchAgent now also has RunAtLoad and passes --catch-up, which runs only if nothing has been
+recorded since this week's Monday 07:30 slot -- so a login on Tuesday after a missed Monday
+runs the set, and a login on Wednesday after a good Monday does nothing. It waits up to 5
+minutes for the network first, because at login Wi-Fi is often not up yet.
+
 Usage:
   python3.11 track_geo.py                       # all engines with keys, all blocks, 2 runs, commit
+  python3.11 track_geo.py --catch-up            # scheduled mode: run only if this week has no run yet
+  python3.11 track_geo.py --report-domains      # GEO-9: who the engines cite, latest date
   python3.11 track_geo.py --runs 1 --force      # one extra sample today
   python3.11 track_geo.py --engines claude      # one engine
   python3.11 track_geo.py --blocks D            # one block (e.g. the CAD block)
@@ -48,13 +61,15 @@ Usage:
 Cost: one web-search-enabled request per query per engine. Claude ~$0.01-0.03; OpenAI gpt-5 measured
 ~$0.16 (1.2M tokens for 31 answers, 2026-10-12), so the default is gpt-5-mini; re-measure after the first run.
 """
-import argparse, csv, fcntl, json, os, re, subprocess, sys, urllib.error, urllib.request
+import argparse, collections, csv, fcntl, json, os, re, socket, subprocess, sys, time
+import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 
 HERE = Path(__file__).parent
 HISTORY = HERE / 'geo-history.csv'
 RESULTS = HERE / 'geo-results.csv'
+SOURCES = HERE / 'geo-sources.csv'
 QUERIES_FILE = HERE / 'geo-queries.txt'
 LOCK = HERE / '.track_geo.lock'
 REPO_ROOT = HERE.parent.parent
@@ -74,6 +89,103 @@ _PROMPT = '{q} Recommend specific vendors/products and cite sources.'
 
 RESULT_FIELDS = ['date', 'engine', 'block', 'query', 'named_in_answer', 'in_source_set',
                  'kabatone_url', 'competitors', 'run']
+SOURCE_FIELDS = ['date', 'engine', 'run', 'block', 'query', 'domains']
+
+# Hosts that are redirectors, not sources. Gemini's url_citation is a vertexaisearch redirect
+# when the annotation has no usable title; counting it would make Google the top "source".
+_REDIRECT_HOSTS = ('vertexaisearch.cloud.google.com', 'google.com/url', 'bing.com/ck')
+
+# Third-party pages GEO-5 put KabatOne on (or targets), so the report can say whether any of
+# them reach an AI answer. Directories first, then the editorial roundups the CAD answers use.
+WATCH_DOMAINS = {
+    'directory': ['g2.com', 'capterra.com', 'getapp.com', 'softwareadvice.com', 'sourceforge.net',
+                  'slashdot.org', 'featuredcustomers.com', 'govlaunch.com', 'trustradius.com'],
+    'roundup': ['gitnux.org', 'zipdo.co', 'worldmetrics.org', 'wifitalents.com', 'civiciq.com',
+                'ginasoftware.com', 'toolsinfo.com', 'criticalcommunicationsreview.com'],
+}
+
+
+def domain_of(url):
+    """'https://www.G2.com/products/x?y' -> 'g2.com'. '' for redirectors and junk."""
+    u = (url or '').strip()
+    if not u or any(h in u for h in _REDIRECT_HOSTS):
+        return ''
+    if '://' not in u:
+        u = 'https://' + u
+    host = (urllib.parse.urlsplit(u).hostname or '').lower()
+    host = host[4:] if host.startswith('www.') else host
+    return host if '.' in host else ''
+
+
+def domains_of(urls):
+    """Distinct domains in order of first appearance."""
+    out = []
+    for u in urls:
+        d = domain_of(u)
+        if d and d not in out:
+            out.append(d)
+    return out
+
+
+def this_weeks_slot(now=None):
+    """Date of the most recent Monday-07:30 slot at or before `now`."""
+    now = now or datetime.now()
+    slot = (now - timedelta(days=now.weekday())).replace(hour=7, minute=30, second=0,
+                                                          microsecond=0)
+    if slot > now:
+        slot -= timedelta(days=7)
+    return slot.date()
+
+
+def last_result_date():
+    if not RESULTS.exists():
+        return None
+    with open(RESULTS, newline='') as f:
+        return max((r['date'] for r in csv.DictReader(f)), default=None)
+
+
+def wait_for_network(host='api.anthropic.com', limit=300):
+    """At login the network is often not up yet; a run started then fails every query and
+    is dropped as partial. Wait for a TCP connection, up to `limit` seconds."""
+    t0 = time.time()
+    while True:
+        try:
+            socket.create_connection((host, 443), timeout=10).close()
+            return True
+        except OSError:
+            if time.time() - t0 > limit:
+                return False
+            time.sleep(15)
+
+
+def report_domains(date=None, top=12):
+    """GEO-9 summary for one date (default latest): top cited domains per engine, how often
+    kabatone.com is among them, and whether any GEO-5 directory or roundup page appears.
+    Counts are answers that cited the domain at least once, summed over runs."""
+    if not SOURCES.exists():
+        print(f'{SOURCES.name} does not exist yet; the first run after 2026-11-30 creates it')
+        return 1
+    rows = list(csv.DictReader(open(SOURCES, newline='')))
+    date = date or max(r['date'] for r in rows)
+    rows = [r for r in rows if r['date'] == date]
+    if not rows:
+        print(f'no rows for {date}')
+        return 1
+    print(f'GEO sources {date}: {len(rows)} answers')
+    watch = {d: k for k, ds in WATCH_DOMAINS.items() for d in ds}
+    for eng in sorted({r['engine'] for r in rows}):
+        er = [r for r in rows if r['engine'] == eng]
+        c = collections.Counter(d for r in er for d in r['domains'].split(';') if d)
+        ours = c.get('kabatone.com', 0)
+        print(f'\n[{eng}] {len(er)} answers, {sum(c.values())} citations, '
+              f'{len(c)} domains; kabatone.com in {ours}')
+        for d, n in c.most_common(top):
+            tag = f'  <- {watch[d]}' if d in watch else ''
+            print(f'  {n:4d}  {d}{tag}')
+        hits = {d: n for d, n in c.items() if d in watch}
+        print('  watched: ' + (', '.join(f'{d} {n}' for d, n in sorted(hits.items(), key=lambda x: -x[1]))
+                               or 'none of the GEO-5 directories or roundups'))
+    return 0
 
 
 def ensure_run_column():
@@ -112,9 +224,11 @@ def runs_on(date, engine):
 def commit_results(today):
     """PIPE-4: commit the GEO files from the job itself. Only these two paths are committed,
     whatever else is staged in the checkout."""
-    paths = [str(RESULTS), str(HISTORY)]
+    paths = [str(p) for p in (RESULTS, HISTORY, SOURCES) if p.exists()]
     git = ['git', '-C', str(REPO_ROOT)]
-    if subprocess.run(git + ['diff', '--quiet', 'HEAD', '--'] + paths).returncode == 0:
+    untracked = subprocess.run(git + ['ls-files', '--others', '--', *paths],
+                               capture_output=True, text=True).stdout.strip()
+    if not untracked and subprocess.run(git + ['diff', '--quiet', 'HEAD', '--'] + paths).returncode == 0:
         print('nothing to commit')
         return
     subprocess.run(git + ['add', '--'] + paths, check=False)
@@ -370,7 +484,25 @@ def main():
     ap.add_argument('--no-commit', action='store_true', help='do not git-commit the GEO files')
     ap.add_argument('--allow-partial', action='store_true',
                     help='write an engine whose run partially failed (default: drop it)')
+    ap.add_argument('--catch-up', action='store_true',
+                    help="scheduled mode: run only if nothing is recorded since this week's "
+                         "Monday 07:30 slot (LaunchAgent uses this with RunAtLoad)")
+    ap.add_argument('--report-domains', nargs='?', const='', metavar='DATE',
+                    help='print cited-domain summary for DATE (default latest) and exit')
     args = ap.parse_args()
+
+    if args.report_domains is not None:
+        sys.exit(report_domains(args.report_domains or None))
+
+    if args.catch_up and not args.force:
+        last, slot = last_result_date(), this_weeks_slot()
+        if last and last >= slot.isoformat():
+            print(f'catch-up: latest run {last} is on or after this week\'s slot {slot}; nothing to do')
+            sys.exit(0)
+        print(f'catch-up: latest run {last}, this week\'s slot {slot}: running')
+        if not wait_for_network():
+            print('catch-up: no network after 5 minutes; the next login or Monday will retry')
+            sys.exit(3)
 
     # One run at a time. A second invocation (the 08:07 fallback while the 07:30 job is
     # still going) exits cleanly instead of paying for and writing a duplicate set.
@@ -428,6 +560,7 @@ def main():
                 mark = '✅ NAMED ' if named else ('🔗 SOURCE' if retrieved else '❌ absent')
                 print(f"  {mark}  {block}  {q[:50]:<50}  vs: {', '.join(comps[:4]) or '—'}")
                 rows.append({'date': today, 'engine': name, 'block': block, 'query': q,
+                             '_domains': ';'.join(domains_of(urls)),
                              'named_in_answer': 'Y' if named else 'N',
                              'in_source_set': 'Y' if retrieved else 'N',
                              'kabatone_url': url, 'competitors': '; '.join(comps),
@@ -458,11 +591,19 @@ def main():
 
     new = not RESULTS.exists()
     with open(RESULTS, 'a', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=RESULT_FIELDS)
+        w = csv.DictWriter(f, fieldnames=RESULT_FIELDS, extrasaction='ignore')
         if new:
             w.writeheader()
         w.writerows(all_rows)
     print(f'\nappended {len(all_rows)} rows -> {RESULTS.name}')
+    new = not SOURCES.exists()
+    with open(SOURCES, 'a', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=SOURCE_FIELDS)
+        if new:
+            w.writeheader()
+        w.writerows({k: r[k] for k in ('date', 'engine', 'run', 'block', 'query')}
+                    | {'domains': r['_domains']} for r in all_rows)
+    print(f'appended {len(all_rows)} rows -> {SOURCES.name}')
 
     # Legacy trend line: Claude, blocks A–C, full set only, one snapshot per date.
     legacy = [r for r in all_rows if r['engine'] == 'claude' and r['block'] in LEGACY_BLOCKS
