@@ -260,7 +260,9 @@ def render_html(data, intelligence_html, action_plan_html, model, today_str):
     org_delta = next((c['delta_pct'] for c in t['channels']
                       if c['channel'] == 'Organic Search'), None)
     ai_sessions = t['ai_assistant']['sessions']
-    unlock = sum(o.get('potential_clicks', 0) for o in s['opportunities'][:15])
+    # Case log #6 / G8: a summed potential-click figure becomes the headline no matter how the
+    # rows rank. Count buyer-intent rows instead, and print intent beside every row's number.
+    buyer_opps = sum(1 for o in s['opportunities'][:15] if o.get('intent') == 'buyer')
     osh_c = '#22c55e' if org['share_pct'] >= 30 else '#f59e0b'
 
     # Source rows
@@ -291,7 +293,8 @@ def render_html(data, intelligence_html, action_plan_html, model, today_str):
                      f'<td style="text-align:right">{o.get("ctr_pct", 0):.1f}%</td>'
                      f'<td style="text-align:right;color:#22c55e">+{gap:.1f}%</td>'
                      f'<td style="text-align:right">{score_span}</td>'
-                     f'<td style="text-align:right;color:#94a3b8">+{o.get("potential_clicks", 0)}</td></tr>\n')
+                     f'<td style="text-align:right;color:#94a3b8">+{o.get("potential_clicks_qualified", o.get("potential_clicks", 0))}'
+                     f' · {o.get("intent", "?")}</td></tr>\n')
 
     # Striking-distance rows (pos 5-15, one page-2 push from clicks)
     sd_rows = ''
@@ -416,9 +419,9 @@ def render_html(data, intelligence_html, action_plan_html, model, today_str):
     <div class="kpi-delta" style="color:#64748b">GEO reach signal</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-label">Opportunity Uplift</div>
-    <div class="kpi-value" style="color:#06b6d4">~{unlock}</div>
-    <div class="kpi-delta" style="color:#64748b">extra clicks/mo (top 15)</div>
+    <div class="kpi-label">Buyer opportunities</div>
+    <div class="kpi-value" style="color:#06b6d4">{buyer_opps}</div>
+    <div class="kpi-delta" style="color:#64748b">of the top 15 by score</div>
   </div>
 </div>
 
@@ -445,9 +448,9 @@ def render_html(data, intelligence_html, action_plan_html, model, today_str):
 </div>
 
 <div class="section">
-  <div class="sh"><div class="sh-icon">&#x1F3AF;</div><h2>Keyword Opportunity Stack</h2><div class="sh-meta">GSC &middot; top 15 &middot; ~{unlock} extra clicks/mo</div></div>
+  <div class="sh"><div class="sh-icon">&#x1F3AF;</div><h2>Keyword Opportunity Stack</h2><div class="sh-meta">GSC &middot; top 15 by score &middot; intent beside every number</div></div>
   <div class="table-card"><table>
-    <thead><tr><th style="text-align:center">#</th><th>Query</th><th style="text-align:right">Impr</th><th style="text-align:right">Pos</th><th style="text-align:right">CTR</th><th style="text-align:right">Gap</th><th style="text-align:right">Score</th><th style="text-align:right">Unlock</th></tr></thead>
+    <thead><tr><th style="text-align:center">#</th><th>Query</th><th style="text-align:right">Impr</th><th style="text-align:right">Pos</th><th style="text-align:right">CTR</th><th style="text-align:right">Gap</th><th style="text-align:right">Score</th><th style="text-align:right">Qualified potential · intent</th></tr></thead>
     <tbody>{opp_rows}</tbody>
   </table></div>
 </div>
