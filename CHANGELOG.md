@@ -1,3 +1,18 @@
+## [v2.455] – 2026-12-01 — Fix: EN/ES switcher got stuck after switching to Spanish
+
+**Fixed**
+- **Switching back to English did nothing after switching to Spanish.** On production, once a visitor used the header
+  switcher to go EN → ES, the EN link then failed to navigate in about 7 of 10 clicks (no request, no console error)
+  until the page was reloaded. Caught by the nightly Playwright run on 2026-11-24 (language switcher failed all three
+  tries) and reproduced 7/10 on production, and 5-6/10 locally with 250-600 ms of added latency. The EN/ES links in
+  `HeroLabHeader` are now plain anchors (a full page load) instead of next-intl `<Link locale>`; they keep the explicit
+  `/en` and `/es` prefixes, so the middleware still resets the locale cookie. After the fix: 30/30 round trips OK under
+  latency, and the page stays English after a reload.
+
+**Improved**
+- `e2e/navigation.spec.ts`: the "back to EN" assertion used `/\/k-dispatch\/?$/`, which also matches `/es/k-dispatch`, so
+  it passed before the switch happened. It is now anchored to the origin.
+
 ## [v2.454] – 2026-12-01 — SEO centralization phase 2: outcome ledger, cited domains, missed-run catch-up
 
 **Added**

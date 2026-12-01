@@ -65,11 +65,19 @@ export default function HeroLabHeader({ es }: { es: boolean }) {
      switching to Spanish from /contact, /vs/axon or any resources article threw
      you back to the homepage — on every page of the site.
 
-     usePathname() from next-intl returns the path WITHOUT the locale prefix,
-     which is exactly what <Link locale> wants, so this stays a real anchor with
-     a correct href: no JS needed to work, and the CSS (.hll-language a) keeps
-     matching, which a <button> would have broken. */
+     usePathname() from next-intl returns the path WITHOUT the locale prefix.
+     The links are plain <a> tags (a full page load), not next-intl <Link
+     locale>. With <Link>, after switching to ES on the client, the EN link
+     often did nothing at all — no request, no error — on production (about 7
+     in 10 clicks), until the page was reloaded. A real document load sidesteps
+     the client router, also gives <html lang> the right value from the first
+     byte, and keeps the CSS (.hll-language a) matching, which a <button> would
+     have broken. The href keeps the explicit /en prefix on purpose: that is
+     what makes the next-intl middleware reset the NEXT_LOCALE cookie, and then
+     redirect to the unprefixed URL. Without it a visitor with an "es" cookie
+     would be bounced straight back to Spanish. */
   const here = usePathname()
+  const langHref = (lang: 'en' | 'es') => `/${lang}${here === '/' ? '' : here}`
 
   return (
     <nav className="hll-nav" aria-label={es ? 'Navegación principal' : 'Primary navigation'}>
@@ -117,8 +125,8 @@ export default function HeroLabHeader({ es }: { es: boolean }) {
 
       <div className="hll-nav-actions">
         <div className="hll-language" aria-label={es ? 'Idioma' : 'Language'}>
-          <Link href={here} locale="en" aria-current={!es ? 'page' : undefined}>EN</Link>
-          <Link href={here} locale="es" aria-current={es ? 'page' : undefined}>ES</Link>
+          <a href={langHref('en')} hrefLang="en" aria-current={!es ? 'page' : undefined}>EN</a>
+          <a href={langHref('es')} hrefLang="es" aria-current={es ? 'page' : undefined}>ES</a>
         </div>
         <Link className="hll-nav-cta" href="/contact">{demo}<Arrow /></Link>
       </div>
@@ -188,7 +196,7 @@ export default function HeroLabHeader({ es }: { es: boolean }) {
           </details>
 
           <div className="hll-mobile-languages">
-            <Link href={here} locale="en">EN</Link><Link href={here} locale="es">ES</Link>
+            <a href={langHref('en')} hrefLang="en">EN</a><a href={langHref('es')} hrefLang="es">ES</a>
           </div>
           <Link className="hll-nav-cta" href="/contact">{demo}<Arrow /></Link>
         </div>
