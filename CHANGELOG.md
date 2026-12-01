@@ -1,3 +1,34 @@
+## [v2.455] – 2026-12-01 — SEO centralization phase 3: regression set, analyst evals, scheduled Monday director run
+
+**Added**
+- **Regression set, `scripts/seo_regression.py`.** Fifteen checks, one per mistake that already reached a report or
+  the Slack brief: `c5` and its siblings as opportunities, `que significa c4 y c5` as a buyer, brand terms in the queue,
+  rank-tracker queries as buyers, real traffic thrown out as a bot, non-buyer rows with qualified potential, a summed
+  "potential clicks" headline, "GEO 91 days stale", one engine run read as a trend, cited domains unmeasurable,
+  missed or doubled Monday slots, the orchestrator writing its own plan, a tool grading its own actions, and
+  `trailingSlash: true`. Offline, under a second. GEO-3 is tracked as a known-open check, so its fix is noticed.
+- **Analyst evals, `scripts/seo_analyst_evals.py`.** Runs the director skill's evals (now 14; 7 added from the 11-23
+  and 11-30 refutations, G1, G10, G11 and the outcome ledger) headless in a throwaway worktree with the answer-bearing
+  reports deleted, then has an independent judge grade the transcript against each eval's assertions. On demand and
+  when the skill or scorer changes; results in `SEO/evals/`.
+- **Scheduled Monday director run, `scripts/seo_director_run.py` + `com.kabatone.seo-director` (Mon 09:30).** After
+  the 07:30 GEO and 08:07 snapshot jobs: catch-up guard, waits up to 90 min for this week's data commits, runs the
+  regression set, then the director skill headless (Opus) in `~/dev/k1-director`. The analyst may write only under
+  `SEO/` and the two changelog files; the wrapper commits, pushes `seo/weekly-<date>` and opens a PR. It never merges.
+- `scripts/claude_headless.py`: shared plumbing for unattended `claude -p`, with a login check before any work.
+
+**Fixed**
+- **The traffic dashboard still headlined a summed potential-click figure** ("Opportunity Uplift ~N extra
+  clicks/mo") — case log #6, the `c5` failure. It now shows the count of buyer-intent rows in the top 15, and every
+  row prints its qualified potential with the intent label beside it. Found by the new regression check R7, which
+  fails on the old code.
+
+**Notes**
+- Every headless `claude -p` job on this Mac has failed since about 2026-11-05 ("OAuth session expired and could not
+  be refreshed"), including the nightly grow-graph and the Sunday management update. The director run checks the login
+  first and notifies instead of running empty; it needs a long-lived login from `claude setup-token` (see
+  `scripts/claude_headless.py`). No site code changed.
+
 ## [v2.454] – 2026-12-01 — SEO centralization phase 2: outcome ledger, cited domains, missed-run catch-up
 
 **Added**

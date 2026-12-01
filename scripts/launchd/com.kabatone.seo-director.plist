@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Scheduled Monday director run (PLAN-3 phase 3). Install:
+       cp scripts/launchd/com.kabatone.seo-director.plist ~/Library/LaunchAgents/
+       launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.kabatone.seo-director.plist
+     RunAtLoad plus the catch-up flag: after a powered-off Monday it runs once at the next login. -->
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/omercnaani</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+	</dict>
+	<key>Label</key>
+	<string>com.kabatone.seo-director</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/opt/python@3.11/Frameworks/Python.framework/Versions/3.11/bin/python3.11</string>
+		<string>/Users/omercnaani/dev/k1-website/scripts/seo_director_run.py</string>
+		<string>--catch-up</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/omercnaani/Library/Logs/kabatone-seo-director-error.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/omercnaani/Library/Logs/kabatone-seo-director.out.log</string>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>9</integer>
+		<key>Minute</key>
+		<integer>30</integer>
+		<key>Weekday</key>
+		<integer>1</integer>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>/Users/omercnaani/dev/k1-website</string>
+</dict>
+</plist>
