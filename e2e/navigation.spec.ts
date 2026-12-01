@@ -36,9 +36,12 @@ test('language switcher keeps the current page', async ({ page }) => {
   await expect(page).toHaveURL(/\/es\/k-dispatch\/?$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'es')
 
+  // Switching back must not depend on a reload in between. The earlier version of
+  // this assertion, /\/k-dispatch\/?$/, also matches /es/k-dispatch, so it passed
+  // before the switch had happened and hid a bug where the EN link did nothing
+  // after a client-side switch to ES. Anchor the pattern to the origin instead.
   await switcher('EN').click()
-  await expect(page).toHaveURL(/\/k-dispatch\/?$/)
-  await expect(page).not.toHaveURL(/\/es\//)
+  await expect(page).toHaveURL(/^https?:\/\/[^/]+\/k-dispatch\/?$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 })
 

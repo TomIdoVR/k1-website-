@@ -356,6 +356,19 @@
 
     <div class="timeline">
 
+      <!-- v2.456 -->
+      <div class="tl-entry fixed" id="v2.456">
+        <div class="version-header">
+          <div class="tl-meta"><span class="tl-ver">v2.456</span><span class="tl-date">2026-12-01</span></div>
+          <h3 class="tl-title">Language switcher no longer gets stuck after switching to Spanish</h3>
+        </div>
+        <div class="tl-body">
+          <p><strong>Fixed:</strong> after switching the site to Spanish, the EN button often did nothing until the page was reloaded (about 7 clicks in 10 on the live site). The EN and ES buttons now load the page fresh, so switching back to English works every time.</p>
+          <p><strong>Improved:</strong> the automated language-switcher test now checks the switch back to English properly; before, it could pass without the switch having happened.</p>
+          <p><strong>Notes:</strong> found by the nightly automated site test on 2026-11-24.</p>
+        </div>
+      </div>
+
       <!-- v2.455 -->
       <div class="tl-entry added" id="v2.455">
         <div class="version-header">
