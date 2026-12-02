@@ -123,15 +123,32 @@ def run_analyst(prompt, cwd, timeout):
     return trace, answer, cost
 
 
-def judge(ev, trace, answer, timeout=600):
+def parse_judge(stdout, n_assertions):
+    """The judge's JSON verdict list, or ValueError if it is unparseable or incomplete."""
+    text = json.loads(stdout).get('result', '') if stdout.strip().startswith('{') else stdout
+    text = text[text.find('{'):text.rfind('}') + 1]
+    results = json.loads(text)['results']  # JSONDecodeError is a ValueError
+    if len(results) != n_assertions or not all('pass' in g for g in results):
+        raise ValueError(f'judge graded {len(results)} of {n_assertions} assertions')
+    return results
+
+
+def judge(ev, trace, answer, timeout=600, attempts=3):
+    """Grade one analyst run. The judge is a model too: a malformed reply (2026-12-02: an
+    unescaped quote in the evidence) is retried, and if every attempt fails the error is raised
+    so the eval is reported as NOT GRADED rather than as analyst failures."""
     prompt = JUDGE_PROMPT.format(
         prompt=ev['prompt'], assertions='\n'.join(f'- {a}' for a in ev['assertions']),
         trace='\n'.join(trace[-120:]) or '(no tool calls)', answer=answer[:20000])
-    r = sh([CLAUDE, '-p', prompt, '--model', MODEL, '--output-format', 'json',
-            '--no-session-persistence', '--allowedTools', ''], timeout=timeout, env=claude_env())
-    text = json.loads(r.stdout).get('result', '') if r.stdout.strip().startswith('{') else r.stdout
-    text = text[text.find('{'):text.rfind('}') + 1]
-    return json.loads(text)['results']
+    err = None
+    for _ in range(attempts):
+        r = sh([CLAUDE, '-p', prompt, '--model', MODEL, '--output-format', 'json',
+                '--no-session-persistence', '--allowedTools', ''], timeout=timeout, env=claude_env())
+        try:
+            return parse_judge(r.stdout, len(ev['assertions']))
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            err = e
+    raise ValueError(f'judge failed {attempts}x: {err}')
 
 
 def main():
@@ -165,30 +182,40 @@ def main():
             trace, answer, cost = [], f'(timed out after {args.timeout}s)', None
         finally:
             drop_worktree(wt)
+        judge_error = None
         try:
             graded = judge(ev, trace, answer)
-        except Exception as e:  # a broken judge is a failed eval, not a crash
-            graded = [{'assertion': a, 'pass': False, 'evidence': f'judge error: {e}'}
+        except Exception as e:  # a broken judge says nothing about the analyst: NOT GRADED
+            judge_error = str(e)
+            graded = [{'assertion': a, 'pass': None, 'evidence': f'not graded: {e}'}
                       for a in ev['assertions']]
-        passed = sum(1 for g in graded if g.get('pass'))
-        print(f"          {passed}/{len(graded)} assertions", flush=True)
+        passed = sum(1 for g in graded if g.get('pass') is True)
+        print(f"          {'NOT GRADED (judge error)' if judge_error else f'{passed}/{len(graded)} assertions'}",
+              flush=True)
         results.append(dict(id=ev['id'], name=ev['name'], passed=passed, total=len(graded),
-                            graded=graded, tool_calls=len(trace), cost_usd=cost,
-                            answer=answer, trace=trace))
+                            judge_error=judge_error, graded=graded, tool_calls=len(trace),
+                            cost_usd=cost, answer=answer, trace=trace))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     stem = OUT_DIR / f'analyst-{date}'
     stem.with_suffix('.json').write_text(json.dumps(results, indent=1, ensure_ascii=False))
     md = [f'# Analyst evals — {date}', '', '| id | eval | passed | tool calls |', '|---|---|---|---|']
-    md += [f"| {r['id']} | {r['name']} | {r['passed']}/{r['total']} | {r['tool_calls']} |" for r in results]
+    def score(r):
+        return 'not graded' if r.get('judge_error') else f"{r['passed']}/{r['total']}"
+    md += [f"| {r['id']} | {r['name']} | {score(r)} | {r['tool_calls']} |" for r in results]
     for r in results:
-        md += ['', f"## {r['id']} {r['name']} — {r['passed']}/{r['total']}"]
-        md += [f"- {'✅' if g.get('pass') else '❌'} {g['assertion']} — {g.get('evidence', '')}"
-               for g in r['graded']]
+        md += ['', f"## {r['id']} {r['name']} — {score(r)}"]
+        md += [f"- {'⚪' if g.get('pass') is None else '✅' if g['pass'] else '❌'} "
+               f"{g['assertion']} — {g.get('evidence', '')}" for g in r['graded']]
     stem.with_suffix('.md').write_text('\n'.join(md) + '\n')
-    total = sum(r['total'] for r in results)
-    ok = sum(r['passed'] for r in results)
+    graded = [r for r in results if not r.get('judge_error')]
+    ungraded = [r for r in results if r.get('judge_error')]
+    total = sum(r['total'] for r in graded)
+    ok = sum(r['passed'] for r in graded)
     print(f'\n{ok}/{total} assertions passed. Results: {stem}.md')
-    sys.exit(0 if ok == total else 1)
+    if ungraded:
+        print(f"NOT GRADED (judge error, rerun with --only {','.join(str(r['id']) for r in ungraded)}): "
+              + ', '.join(r['name'] for r in ungraded))
+    sys.exit(0 if ok == total and not ungraded else 1)
 
 
 if __name__ == '__main__':

@@ -1,3 +1,18 @@
+## [v2.457] – 2026-12-02 — Fix: a broken eval grader no longer scores as analyst failures
+
+**Fixed**
+- **`scripts/seo_analyst_evals.py` counted a judge parse error as five analyst failures.** On 2026-12-02 the
+  judge returned JSON with an unescaped quote in its evidence, and eval 3 scored 0/5 although the analyst's
+  answer was sound (re-graded: 4/5). The judge is now retried up to 3 times, its reply must grade every
+  assertion, and if it still fails the eval is reported as **NOT GRADED** (⚪ in the report, listed with a
+  ready `--only` rerun) instead of ❌. Exit code stays 1 while anything is ungraded, so a run can't look green.
+
+**Notes**
+- First full analyst run (14 evals, ~$17): 58/70 → 72/75 after director-skill fixes (state claims need a
+  command this session, pull data before asking, list every 3+ week carry-over, GEO instrument rule
+  rewritten for the four-engine `track_geo.py`, four new verification-gate lines). The skill lives outside
+  the repo; results are in `SEO/evals/`.
+
 ## [v2.456] – 2026-12-01 — Fix: EN/ES switcher got stuck after switching to Spanish
 
 **Fixed**
