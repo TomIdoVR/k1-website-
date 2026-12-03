@@ -356,6 +356,19 @@
 
     <div class="timeline">
 
+      <!-- v2.457 -->
+      <div class="tl-entry fixed" id="v2.457">
+        <div class="version-header">
+          <div class="tl-meta"><span class="tl-ver">v2.457</span><span class="tl-date">2026-12-02</span></div>
+          <h3 class="tl-title">SEO analyst tests no longer blame the analyst for a grader glitch</h3>
+        </div>
+        <div class="tl-body">
+          <p><strong>Fixed:</strong> when the automatic grader of the SEO analyst tests returned a garbled reply, the test counted it as the analyst failing every check. The grader is now retried, and if it still fails the test is marked "not graded" instead of failed.</p>
+          <p><strong>Notes:</strong> the first full run of the 14 analyst tests scored 58 of 70 checks; after tightening the analyst's rules it scores 72 of 75.</p>
+        </div>
+      </div>
+
+
       <!-- v2.456 -->
       <div class="tl-entry fixed" id="v2.456">
         <div class="version-header">
