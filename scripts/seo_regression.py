@@ -206,7 +206,7 @@ def _():
 
 # ── Open bugs, tracked so the fix is noticed ─────────────────────────────────────────────
 
-@case('R15', 'GEO-3', 'a quoted-literal academic query scores as a buyer', known='GEO-3')
+@case('R15', 'GEO-3', 'a quoted-literal academic query scores as a buyer')
 def _():
     q = '"traffic management system" "11 ktco2e"'
     expect(swa.query_intent(q) != 'buyer', f'{q!r} -> {swa.query_intent(q)}')

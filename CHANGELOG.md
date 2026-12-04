@@ -1,3 +1,18 @@
+## [v2.458] – 2026-12-04 — Fix: quoted research searches no longer rank as buyer opportunities; seo-mailer retired
+
+**Fixed**
+- **GEO-3: `query_intent` scored quoted-literal academic searches as buyers.** `"traffic management system" "11 ktco2e"`
+  matched a `_BUYER` word and kept surfacing in the opportunity table (score 9.6) since 2026-08-31. A query with two
+  or more quoted phrases (straight or curly quotes) is now `informational`, checked before the buyer list; the
+  example scores 0.6. One quoted phrase (`"cad software"`) is unchanged and still scores buyer. The shared scorer
+  feeds the director, the Slack brief and the dashboard, so all three correct at once. Regression R15 now passes
+  and is no longer marked known-open (15/15).
+
+**Changed**
+- **OPS-1: retired the `seo-mailer` LaunchAgent.** It crashed every weekday since September (`IndexError` on an
+  empty `PRIORITY_QUEUE`) and emailed one item a day from a queue nobody maintains. Unloaded and disabled; the
+  plist is archived in `scripts/launchd/retired/`. GEO-3 and OPS-1 moved to Closed in `SEO/carry-over.md`.
+
 ## [v2.457] – 2026-12-02 — Fix: a broken eval grader no longer scores as analyst failures
 
 **Fixed**
