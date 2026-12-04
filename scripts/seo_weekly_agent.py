@@ -169,6 +169,10 @@ def query_intent(query):
         return 'polling'
     if q in _BARE_ACRONYMS:
         return 'acronym'
+    # Two or more quoted phrases is an exact-match research search (GEO-3:
+    # '"traffic management system" "11 ktco2e"'), not a buyer, whatever words it holds.
+    if len(re.findall(r'["\u201c\u201d][^"\u201c\u201d]+["\u201c\u201d]', q)) >= 2:
+        return 'informational'
     if _has(q, _BUYER):
         return 'buyer'
     if _has(q, _NON_BUYER):
