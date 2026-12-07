@@ -21,6 +21,16 @@
 - Data: `SEO/gsc-fresh-2026-12-07.json`, `SEO/audits/rolling-2026-12-07.json`, `SEO/audits/geo-checks-2026-12-07.json`
   (0 FAIL / 74 WARN; the 19 FAILs from 11-18 are gone).
 
+**Fixed (interactive follow-up, same day)**
+- **SCORER-4: citizen emergency-number searches no longer rank as buyer opportunities.** `911 chile`,
+  `el 911 funciona en chile`, `chile 911` and bare `911` scored buyer 3.0 and topped the opportunity table: they
+  hold no buyer, citizen or informational word, so they fell through to the default. Emergency numbers and country
+  names are now bare tokens and "does 911 work here" phrases are citizen intent, so they score navigational 0.2.
+  `911 cad`, `sistema 911` and `software de despacho 911` stay buyer 3.0. On the 12-07 pull 3 of 107 queries
+  change intent. Regression R16 added (16/16 pass).
+- `SEO/carry-over.md`: SCORER-4, OPS-4 (headless login verified on all four jobs) and PLAN-3 (first unattended
+  director PR, this one) moved to Closed.
+
 ## [v2.458] – 2026-12-04 — Fix: quoted research searches no longer rank as buyer opportunities; seo-mailer retired
 
 **Fixed**

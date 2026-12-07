@@ -212,6 +212,14 @@ def _():
     expect(swa.query_intent(q) != 'buyer', f'{q!r} -> {swa.query_intent(q)}')
 
 
+@case('R16', 'SCORER-4', 'a citizen asking whether 911 works in Chile scores as a buyer')
+def _():
+    for q in ('911 chile', 'el 911 funciona en chile', 'chile 911', 'existe el 911 en chile'):
+        expect(swa.query_intent(q) != 'buyer', f'{q!r} -> {swa.query_intent(q)}')
+    for q in ('911 cad', 'software de despacho 911', 'sistema 911'):
+        expect(swa.query_intent(q) == 'buyer', f'buyer query {q!r} -> {swa.query_intent(q)}')
+
+
 def _fixture_brief(opps):
     """A real brief (the 11-30 cloud run, from origin/run) with its opportunities replaced."""
     data = json.loads((ROOT / 'scripts' / 'fixtures' / 'weekly-brief-2026-11-30.json').read_text())
