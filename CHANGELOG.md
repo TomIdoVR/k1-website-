@@ -22,6 +22,10 @@
 **Added**
 - `SEO/geo/latam-sources-2026-12-07.md`: which sites AI engines cite for LATAM questions and the ranked actions.
 - `SEO/geo/govtechlist-profile-draft.md`: ready-to-paste govtechlist.com profile (GEO-5 #1).
+- **GEO block F, LATAM countries beyond Mexico**: 8 Spanish buyer questions for Peru (serenazgo), Colombia, Chile,
+  Argentina, Central America, Ecuador and LATAM overall. The set had none for Peru, Chile, Argentina or Ecuador.
+  First run 12-14 is the baseline; F is kept out of the legacy line and the 'all' chart (`TREND_BLOCKS`) so the
+  existing trends don't jump. About $0.70/week more.
 
 English pages are unchanged.
 
