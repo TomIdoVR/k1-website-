@@ -218,7 +218,7 @@ export default async function BestPublicSafetySoftwarePage({
   ]
 
   const title = es
-    ? 'Mejor Software de Seguridad Pública para Gobiernos en 2026'
+    ? 'Mejor Software de Seguridad Pública para Municipios y Gobiernos en 2026'
     : 'Best Public Safety Software for Government in 2026'
 
   const desc = es
@@ -279,10 +279,31 @@ export default async function BestPublicSafetySoftwarePage({
           </h1>
           <p style={{ fontSize: '18px', fontWeight: 300, color: 'var(--dim)', lineHeight: 1.75 }}>
             {es
-              ? 'Una evaluación objetiva de las principales plataformas de software de seguridad pública por categoría — para agencias de gobierno, municipios y centros de mando que evalúan sus opciones.'
+              ? 'El software de seguridad pública para municipios reúne en una sola plataforma lo que hoy suele estar separado: la atención de llamadas 911 y el despacho, las cámaras de videovigilancia, el mapa y las apps de los policías en campo. Para un municipio o un C4/C5 en México y Latinoamérica, Kabat One es una plataforma unificada que cubre esas funciones en español, en la nube, en sitio o híbrida, y la usa el C5 CDMX. Esta guía, escrita por Kabat One, compara las categorías de software y los proveedores principales para que su municipio decida con criterio.'
               : 'An objective evaluation of the leading public safety software platforms by category — for government agencies, municipalities, and command centers evaluating their options.'}
           </p>
         </section>
+
+        {/* ── MUNICIPIOS (ES only) ── */}
+        {es && (
+          <section style={{ padding: '64px 40px', borderTop: '1px solid var(--border)' }}>
+            <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+              <h2 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800, fontSize: 'clamp(28px, 3.5vw, 40px)', lineHeight: 1.1, color: 'var(--white)', marginBottom: '24px' }}>
+                Software de seguridad pública para municipios: qué debe resolver
+              </h2>
+              <ul style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, paddingLeft: '20px' }}>
+                <li style={{ marginBottom: '10px' }}><strong>Llamadas 911 y despacho en un solo sistema</strong>, conforme a la Norma Técnica 911 del SESNSP, para que el incidente no se capture dos veces.</li>
+                <li style={{ marginBottom: '10px' }}><strong>Videovigilancia integrada:</strong> el operador ve las cámaras cercanas al incidente, de cualquier marca, sin cambiar de pantalla.</li>
+                <li style={{ marginBottom: '10px' }}><strong>Un mapa compartido</strong> para policía, protección civil, bomberos y servicios médicos, con la ubicación de las unidades en tiempo real.</li>
+                <li style={{ marginBottom: '10px' }}><strong>Apps para policías en campo y para ciudadanos</strong>, conectadas al mismo centro de mando.</li>
+                <li style={{ marginBottom: '10px' }}><strong>Despliegue flexible</strong> (nube, en sitio o híbrido) y financiamiento compatible con FASP u otros fondos estatales.</li>
+              </ul>
+              <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75 }}>
+                Si su municipio está en México, vea también <Link href="/resources/cad-software-municipios-mexico" style={{ color: ACCENT }}>software CAD para municipios en México</Link> y <Link href="/resources/c5-command-centers-mexico-2026" style={{ color: ACCENT }}>centros de mando C5 en México</Link>.
+              </p>
+            </div>
+          </section>
+        )}
 
         {/* ── HOW TO EVALUATE ── */}
         <section style={{ background: 'var(--bg-2)', padding: '80px 40px', borderTop: '1px solid var(--border)' }}>

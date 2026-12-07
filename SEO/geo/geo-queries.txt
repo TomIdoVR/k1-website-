@@ -85,3 +85,17 @@ plataforma de seguridad pública para municipios en México con despacho 911 y v
 ¿Conviene SISMED911 o un CAD comercial para urgencias médicas?
 software de despacho de ambulancias y urgencias médicas (CRUM) en México
 ¿Cómo integrar el CAD 911 con las cámaras de videovigilancia de un C5?
+
+# ── F. LATAM countries beyond Mexico (added 2026-12-07, LATAM source research) ──
+#   A–E see Mexico well, Colombia once and nothing of Peru, Chile, Argentina, Ecuador or Central
+#   America. F asks a generic buyer question per country in local wording (serenazgo = Peruvian
+#   municipal security; alcaldía, municipalidad, provincia). Baseline: first run. Does NOT feed the
+#   legacy line or the 'all' chart (seo_charts.TREND_BLOCKS). Adds 8 × 4 engines × 2 runs ≈ $0.70/week.
+software de videovigilancia y despacho para serenazgo en municipalidades del Perú
+¿Qué empresas venden software para centrales de emergencia en Perú?
+plataforma de videovigilancia y despacho de emergencias para alcaldías en Colombia
+software de despacho de emergencias para municipalidades en Chile
+software de despacho 911 para provincias y municipios en Argentina
+software de despacho de emergencias para Guatemala, Honduras y El Salvador
+software de videovigilancia y despacho para municipios en Ecuador
+mejor plataforma de seguridad ciudadana para municipios en Latinoamérica

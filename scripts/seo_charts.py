@@ -126,11 +126,16 @@ def traffic(rolling, out):
 
 
 # ---- GEO -----------------------------------------------------------------------------------------
+TREND_BLOCKS = set('ABCDE')   # the question set when the charts started (2026-12-07); F+ reported elsewhere
+
+
 def geo_series():
     named = collections.defaultdict(lambda: [0, 0])     # (date, engine, scope) -> [named, asked]
     for r in csv.DictReader(open(SEO / 'geo' / 'geo-results.csv')):
         d = r['date'][:10]
         y = r['named_in_answer'] == 'Y'
+        if r['block'] not in TREND_BLOCKS:   # later blocks must not move the 'all' line
+            continue
         for scope in ('all', 'D') if r['block'] == 'D' else ('all',):
             c = named[(d, r['engine'], scope)]
             c[0] += y
