@@ -128,6 +128,9 @@ _NON_BUYER = [
     # Brand and parent-company lookups. These already convert at ~27% CTR; ranking them
     # as "opportunities" just pushes won traffic to the top of the queue (v2.328).
     'kabatone', 'kabat one', 'kabat', 'cityshob', 'grupo kabat',
+    # Citizens asking whether an emergency number works where they are (SCORER-4, 12-07:
+    # 'el 911 funciona en chile' scored buyer 3.0; 82 of 99 impressions mobile, 88 from Chile).
+    '911 funciona', 'funciona el 911', 'existe el 911', 'llamo al', 'llamar al', 'llamas al',
 ]
 _BUYER = [
     'software', 'platform', 'plataforma', 'system', 'systems', 'sistema', 'sistemas',
@@ -144,7 +147,9 @@ _INFORMATIONAL = [
     'significa', 'significan', 'stands for', 'definition', 'definicion', 'definición',
 ]
 # A query that is only these tokens carries no qualifier and cannot be read as a buyer.
-_BARE_TOKENS = {'c5', 'c4', 'cdmx', 'mexico', 'méxico', 'y', 'o', 'de', 'la', 'el', 'un', 'una'}
+_BARE_TOKENS = {'c5', 'c4', 'cdmx', 'mexico', 'méxico', 'y', 'o', 'de', 'la', 'el', 'un', 'una',
+                # SCORER-4: a bare emergency number, alone or with a place, is a citizen lookup
+                '911', '066', '089', '123', 'en', 'chile', 'colombia', 'peru', 'perú', 'argentina'}
 # A bare acronym typed on its own is a definition lookup, not a buyer. Exact match only:
 # "vms software" stays buyer. Evidence (GSC 2026-09-29..10-26): vms, psap, rtcc and lpr
 # drew 5,856 page-one impressions (avg pos 5.5-8.1) for 11 clicks, 0.19%, where page one

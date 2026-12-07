@@ -1,0 +1,1218 @@
+{
+ "meta": {
+  "property": "https://kabatone.com/",
+  "date_range": "2026-11-08 to 2026-12-05",
+  "days": 28,
+  "pulled_at": "2026-12-07",
+  "data_source": "Google Search Console API (field data)",
+  "lag_note": "GSC has ~2-3 day lag; data through 2026-12-05"
+ },
+ "totals": {
+  "total_clicks": 573,
+  "total_impressions": 168994,
+  "avg_ctr_pct": 0.34,
+  "avg_position": 12.1
+ },
+ "top_queries_by_impressions": [
+  {
+   "query": "kabat one",
+   "clicks": 56,
+   "impressions": 138,
+   "ctr": 40.58,
+   "position": 1.1
+  },
+  {
+   "query": "kabatone",
+   "clicks": 20,
+   "impressions": 298,
+   "ctr": 6.71,
+   "position": 1.1
+  },
+  {
+   "query": "vms",
+   "clicks": 11,
+   "impressions": 3030,
+   "ctr": 0.36,
+   "position": 6.6
+  },
+  {
+   "query": "vms software",
+   "clicks": 11,
+   "impressions": 1418,
+   "ctr": 0.78,
+   "position": 13.1
+  },
+  {
+   "query": "que es el c5 en la polic\u00eda",
+   "clicks": 3,
+   "impressions": 201,
+   "ctr": 1.49,
+   "position": 5.0
+  },
+  {
+   "query": "911 en chile",
+   "clicks": 2,
+   "impressions": 67,
+   "ctr": 2.99,
+   "position": 3.7
+  },
+  {
+   "query": "axon vs",
+   "clicks": 2,
+   "impressions": 6,
+   "ctr": 33.33,
+   "position": 7.5
+  },
+  {
+   "query": "c4",
+   "clicks": 2,
+   "impressions": 2487,
+   "ctr": 0.08,
+   "position": 9.0
+  },
+  {
+   "query": "c5 mexico",
+   "clicks": 2,
+   "impressions": 94,
+   "ctr": 2.13,
+   "position": 5.9
+  },
+  {
+   "query": "cctv ai analytics software",
+   "clicks": 2,
+   "impressions": 37,
+   "ctr": 5.41,
+   "position": 6.1
+  },
+  {
+   "query": "centro de mando",
+   "clicks": 2,
+   "impressions": 325,
+   "ctr": 0.62,
+   "position": 7.1
+  },
+  {
+   "query": "como funciona el c5",
+   "clicks": 2,
+   "impressions": 11,
+   "ctr": 18.18,
+   "position": 3.4
+  },
+  {
+   "query": "fasp 2027",
+   "clicks": 2,
+   "impressions": 44,
+   "ctr": 4.55,
+   "position": 2.4
+  },
+  {
+   "query": "milestone alternative",
+   "clicks": 2,
+   "impressions": 150,
+   "ctr": 1.33,
+   "position": 8.2
+  },
+  {
+   "query": "que es c4 y c5",
+   "clicks": 2,
+   "impressions": 58,
+   "ctr": 3.45,
+   "position": 2.6
+  },
+  {
+   "query": "que significa c1 c2, c3, c4 c5 seguridad",
+   "clicks": 2,
+   "impressions": 84,
+   "ctr": 2.38,
+   "position": 3.8
+  },
+  {
+   "query": "rtcc",
+   "clicks": 2,
+   "impressions": 893,
+   "ctr": 0.22,
+   "position": 8.5
+  },
+  {
+   "query": "smart city platform",
+   "clicks": 2,
+   "impressions": 122,
+   "ctr": 1.64,
+   "position": 11.0
+  },
+  {
+   "query": "software vms",
+   "clicks": 2,
+   "impressions": 208,
+   "ctr": 0.96,
+   "position": 15.0
+  },
+  {
+   "query": "911 cad system",
+   "clicks": 1,
+   "impressions": 88,
+   "ctr": 1.14,
+   "position": 19.0
+  },
+  {
+   "query": "911 cad systems",
+   "clicks": 1,
+   "impressions": 95,
+   "ctr": 1.05,
+   "position": 29.1
+  },
+  {
+   "query": "911 chile",
+   "clicks": 1,
+   "impressions": 99,
+   "ctr": 1.01,
+   "position": 2.7
+  },
+  {
+   "query": "911 in chile",
+   "clicks": 1,
+   "impressions": 13,
+   "ctr": 7.69,
+   "position": 3.9
+  },
+  {
+   "query": "ai video analytics software",
+   "clicks": 1,
+   "impressions": 365,
+   "ctr": 0.27,
+   "position": 11.2
+  },
+  {
+   "query": "ai vms",
+   "clicks": 1,
+   "impressions": 29,
+   "ctr": 3.45,
+   "position": 16.8
+  },
+  {
+   "query": "ai vms software",
+   "clicks": 1,
+   "impressions": 54,
+   "ctr": 1.85,
+   "position": 7.1
+  },
+  {
+   "query": "best vms",
+   "clicks": 1,
+   "impressions": 37,
+   "ctr": 2.7,
+   "position": 9.3
+  },
+  {
+   "query": "best vms software",
+   "clicks": 1,
+   "impressions": 192,
+   "ctr": 0.52,
+   "position": 14.0
+  },
+  {
+   "query": "c2",
+   "clicks": 1,
+   "impressions": 32,
+   "ctr": 3.12,
+   "position": 2.1
+  },
+  {
+   "query": "c2 vs c5",
+   "clicks": 1,
+   "impressions": 1,
+   "ctr": 100,
+   "position": 1
+  }
+ ],
+ "top_pages_by_impressions": [
+  {
+   "page": "https://kabatone.com/es/resources/que-es-un-c5",
+   "clicks": 71,
+   "impressions": 20006,
+   "ctr": 0.35,
+   "position": 6.7
+  },
+  {
+   "page": "https://kabatone.com/",
+   "clicks": 52,
+   "impressions": 869,
+   "ctr": 5.98,
+   "position": 4.0
+  },
+  {
+   "page": "https://kabatone.com/es",
+   "clicks": 46,
+   "impressions": 737,
+   "ctr": 6.24,
+   "position": 5.6
+  },
+  {
+   "page": "https://kabatone.com/resources/best-cad-dispatch-software",
+   "clicks": 32,
+   "impressions": 11578,
+   "ctr": 0.28,
+   "position": 10.6
+  },
+  {
+   "page": "https://kabatone.com/es/resources/how-c5-command-centers-work",
+   "clicks": 31,
+   "impressions": 12036,
+   "ctr": 0.26,
+   "position": 7.0
+  },
+  {
+   "page": "https://kabatone.com/es/resources/what-is-a-command-center",
+   "clicks": 29,
+   "impressions": 4014,
+   "ctr": 0.72,
+   "position": 6.1
+  },
+  {
+   "page": "https://kabatone.com/resources/cctv-video-analytics",
+   "clicks": 20,
+   "impressions": 9106,
+   "ctr": 0.22,
+   "position": 12.0
+  },
+  {
+   "page": "https://kabatone.com/es/resources/what-is-video-management-software",
+   "clicks": 18,
+   "impressions": 5821,
+   "ctr": 0.31,
+   "position": 5.9
+  },
+  {
+   "page": "https://kabatone.com/resources/what-is-video-management-software",
+   "clicks": 17,
+   "impressions": 12615,
+   "ctr": 0.13,
+   "position": 16.6
+  },
+  {
+   "page": "https://kabatone.com/resources/best-vms-software",
+   "clicks": 16,
+   "impressions": 8015,
+   "ctr": 0.2,
+   "position": 16.4
+  },
+  {
+   "page": "https://kabatone.com/resources/how-c5-command-centers-work",
+   "clicks": 15,
+   "impressions": 2022,
+   "ctr": 0.74,
+   "position": 6.6
+  },
+  {
+   "page": "https://kabatone.com/es/resources/911-chile-sinaproc",
+   "clicks": 13,
+   "impressions": 925,
+   "ctr": 1.41,
+   "position": 4.2
+  },
+  {
+   "page": "https://kabatone.com/es/resources/estadisticas-911-mexico-2026",
+   "clicks": 13,
+   "impressions": 450,
+   "ctr": 2.89,
+   "position": 4.2
+  },
+  {
+   "page": "https://kabatone.com/es/resources/what-is-lpr-license-plate-recognition",
+   "clicks": 12,
+   "impressions": 3161,
+   "ctr": 0.38,
+   "position": 8.8
+  },
+  {
+   "page": "https://kabatone.com/resources/what-is-a-real-time-crime-center",
+   "clicks": 6,
+   "impressions": 2077,
+   "ctr": 0.29,
+   "position": 9.9
+  },
+  {
+   "page": "https://kabatone.com/es/k-dispatch",
+   "clicks": 5,
+   "impressions": 111,
+   "ctr": 4.5,
+   "position": 17.4
+  },
+  {
+   "page": "https://kabatone.com/es/resources/what-is-cad-dispatch-software",
+   "clicks": 5,
+   "impressions": 268,
+   "ctr": 1.87,
+   "position": 7.1
+  },
+  {
+   "page": "https://kabatone.com/es/resources/what-is-emergency-management-software",
+   "clicks": 5,
+   "impressions": 431,
+   "ctr": 1.16,
+   "position": 13.7
+  },
+  {
+   "page": "https://kabatone.com/k-dispatch",
+   "clicks": 5,
+   "impressions": 513,
+   "ctr": 0.97,
+   "position": 34.7
+  },
+  {
+   "page": "https://kabatone.com/k-video",
+   "clicks": 5,
+   "impressions": 456,
+   "ctr": 1.1,
+   "position": 10.7
+  }
+ ],
+ "striking_distance": {
+  "description": "Queries with position 5-15 and >= 10 impressions (strong page-1 opportunities)",
+  "count": 92,
+  "rows": [
+   {
+    "query": "c5",
+    "clicks": 1,
+    "impressions": 5008,
+    "ctr": 0.02,
+    "position": 8.2
+   },
+   {
+    "query": "vms",
+    "clicks": 11,
+    "impressions": 3030,
+    "ctr": 0.36,
+    "position": 6.6
+   },
+   {
+    "query": "c4",
+    "clicks": 2,
+    "impressions": 2487,
+    "ctr": 0.08,
+    "position": 9.0
+   },
+   {
+    "query": "vms software",
+    "clicks": 11,
+    "impressions": 1418,
+    "ctr": 0.78,
+    "position": 13.1
+   },
+   {
+    "query": "rtcc",
+    "clicks": 2,
+    "impressions": 893,
+    "ctr": 0.22,
+    "position": 8.5
+   },
+   {
+    "query": "public safety software",
+    "clicks": 1,
+    "impressions": 556,
+    "ctr": 0.18,
+    "position": 12.5
+   },
+   {
+    "query": "ai video analytics software",
+    "clicks": 1,
+    "impressions": 365,
+    "ctr": 0.27,
+    "position": 11.2
+   },
+   {
+    "query": "centro de mando",
+    "clicks": 2,
+    "impressions": 325,
+    "ctr": 0.62,
+    "position": 7.1
+   },
+   {
+    "query": "software vms",
+    "clicks": 2,
+    "impressions": 208,
+    "ctr": 0.96,
+    "position": 15.0
+   },
+   {
+    "query": "que es el c5 en la polic\u00eda",
+    "clicks": 3,
+    "impressions": 201,
+    "ctr": 1.49,
+    "position": 5.0
+   },
+   {
+    "query": "best vms software",
+    "clicks": 1,
+    "impressions": 192,
+    "ctr": 0.52,
+    "position": 14.0
+   },
+   {
+    "query": "vms software for cctv",
+    "clicks": 1,
+    "impressions": 168,
+    "ctr": 0.6,
+    "position": 14.9
+   },
+   {
+    "query": "milestone alternative",
+    "clicks": 2,
+    "impressions": 150,
+    "ctr": 1.33,
+    "position": 8.2
+   },
+   {
+    "query": "que significa c4 en seguridad publica",
+    "clicks": 1,
+    "impressions": 147,
+    "ctr": 0.68,
+    "position": 6.2
+   },
+   {
+    "query": "ai video analytics platform",
+    "clicks": 0,
+    "impressions": 134,
+    "ctr": 0,
+    "position": 13.4
+   },
+   {
+    "query": "camaras c4",
+    "clicks": 1,
+    "impressions": 127,
+    "ctr": 0.79,
+    "position": 5.4
+   },
+   {
+    "query": "smart city platform",
+    "clicks": 2,
+    "impressions": 122,
+    "ctr": 1.64,
+    "position": 11.0
+   },
+   {
+    "query": "computer aided dispatch software companies",
+    "clicks": 1,
+    "impressions": 121,
+    "ctr": 0.83,
+    "position": 12.9
+   },
+   {
+    "query": "ai video analytics companies",
+    "clicks": 0,
+    "impressions": 109,
+    "ctr": 0,
+    "position": 12.7
+   },
+   {
+    "query": "911 call center software",
+    "clicks": 0,
+    "impressions": 107,
+    "ctr": 0,
+    "position": 13.7
+   },
+   {
+    "query": "vms camera software",
+    "clicks": 1,
+    "impressions": 106,
+    "ctr": 0.94,
+    "position": 13.9
+   },
+   {
+    "query": "c5 mexico",
+    "clicks": 2,
+    "impressions": 94,
+    "ctr": 2.13,
+    "position": 5.9
+   },
+   {
+    "query": "que es un c5",
+    "clicks": 1,
+    "impressions": 94,
+    "ctr": 1.06,
+    "position": 5.3
+   },
+   {
+    "query": "camaras c5",
+    "clicks": 1,
+    "impressions": 91,
+    "ctr": 1.1,
+    "position": 7.9
+   },
+   {
+    "query": "ai vms recommendations",
+    "clicks": 0,
+    "impressions": 85,
+    "ctr": 0,
+    "position": 5.6
+   },
+   {
+    "query": "airport panic button",
+    "clicks": 0,
+    "impressions": 78,
+    "ctr": 0,
+    "position": 8.0
+   },
+   {
+    "query": "ai cctv analytics",
+    "clicks": 0,
+    "impressions": 75,
+    "ctr": 0,
+    "position": 6.7
+   },
+   {
+    "query": "cctv camera analytics",
+    "clicks": 1,
+    "impressions": 72,
+    "ctr": 1.39,
+    "position": 5.5
+   },
+   {
+    "query": "ai video management system",
+    "clicks": 0,
+    "impressions": 71,
+    "ctr": 0,
+    "position": 11.3
+   },
+   {
+    "query": "access control system integrations",
+    "clicks": 0,
+    "impressions": 69,
+    "ctr": 0,
+    "position": 14.3
+   },
+   {
+    "query": "vms cctv software",
+    "clicks": 1,
+    "impressions": 68,
+    "ctr": 1.47,
+    "position": 14.2
+   },
+   {
+    "query": "camaras del c4",
+    "clicks": 1,
+    "impressions": 63,
+    "ctr": 1.59,
+    "position": 7.1
+   },
+   {
+    "query": "ai vms software",
+    "clicks": 1,
+    "impressions": 54,
+    "ctr": 1.85,
+    "position": 7.1
+   },
+   {
+    "query": "rtcc meaning",
+    "clicks": 1,
+    "impressions": 52,
+    "ctr": 1.92,
+    "position": 11.2
+   },
+   {
+    "query": "ai video analytics platforms",
+    "clicks": 0,
+    "impressions": 51,
+    "ctr": 0,
+    "position": 9.4
+   },
+   {
+    "query": "el c5",
+    "clicks": 1,
+    "impressions": 48,
+    "ctr": 2.08,
+    "position": 7.8
+   },
+   {
+    "query": "ai video analytics camera",
+    "clicks": 0,
+    "impressions": 47,
+    "ctr": 0,
+    "position": 12.4
+   },
+   {
+    "query": "ai video analytics for existing cameras",
+    "clicks": 0,
+    "impressions": 47,
+    "ctr": 0,
+    "position": 5.3
+   },
+   {
+    "query": "c5 camaras",
+    "clicks": 1,
+    "impressions": 46,
+    "ctr": 2.17,
+    "position": 7.2
+   },
+   {
+    "query": "ai video analytics with incident management and operator workflow which tools have it",
+    "clicks": 0,
+    "impressions": 46,
+    "ctr": 0,
+    "position": 6.5
+   },
+   {
+    "query": "911 dispatch department software",
+    "clicks": 0,
+    "impressions": 43,
+    "ctr": 0,
+    "position": 13.0
+   },
+   {
+    "query": "ai video analytics platform cctv camera integration",
+    "clicks": 0,
+    "impressions": 43,
+    "ctr": 0,
+    "position": 8.5
+   },
+   {
+    "query": "c4 cdmx",
+    "clicks": 1,
+    "impressions": 41,
+    "ctr": 2.44,
+    "position": 6.8
+   },
+   {
+    "query": "camaras de videovigilancia c5",
+    "clicks": 1,
+    "impressions": 38,
+    "ctr": 2.63,
+    "position": 8.7
+   },
+   {
+    "query": "cctv ai analytics software",
+    "clicks": 2,
+    "impressions": 37,
+    "ctr": 5.41,
+    "position": 6.1
+   },
+   {
+    "query": "best vms",
+    "clicks": 1,
+    "impressions": 37,
+    "ctr": 2.7,
+    "position": 9.3
+   },
+   {
+    "query": "911",
+    "clicks": 0,
+    "impressions": 36,
+    "ctr": 0,
+    "position": 9.4
+   },
+   {
+    "query": "additional video analytic software",
+    "clicks": 0,
+    "impressions": 34,
+    "ctr": 0,
+    "position": 10.1
+   },
+   {
+    "query": "ai analytics video surveillance systems",
+    "clicks": 0,
+    "impressions": 32,
+    "ctr": 0,
+    "position": 13.6
+   },
+   {
+    "query": "c4 c5",
+    "clicks": 1,
+    "impressions": 31,
+    "ctr": 3.23,
+    "position": 6.2
+   },
+   {
+    "query": "911 call handling software",
+    "clicks": 0,
+    "impressions": 31,
+    "ctr": 0,
+    "position": 13.7
+   },
+   {
+    "query": "ai video analytics solutions deals",
+    "clicks": 0,
+    "impressions": 31,
+    "ctr": 0,
+    "position": 9
+   },
+   {
+    "query": "911 dispatch software comparison",
+    "clicks": 0,
+    "impressions": 28,
+    "ctr": 0,
+    "position": 12.7
+   },
+   {
+    "query": "ai driven video management system",
+    "clicks": 0,
+    "impressions": 28,
+    "ctr": 0,
+    "position": 9.3
+   },
+   {
+    "query": "ai software for video analytics",
+    "clicks": 0,
+    "impressions": 28,
+    "ctr": 0,
+    "position": 12.3
+   },
+   {
+    "query": "ai video analytics updates",
+    "clicks": 0,
+    "impressions": 28,
+    "ctr": 0,
+    "position": 8.7
+   },
+   {
+    "query": "advanced video management system",
+    "clicks": 0,
+    "impressions": 27,
+    "ctr": 0,
+    "position": 11.8
+   },
+   {
+    "query": "ai video management systems",
+    "clicks": 0,
+    "impressions": 26,
+    "ctr": 0,
+    "position": 13.3
+   },
+   {
+    "query": "911 call center saif\u00ae system assurance integration framework",
+    "clicks": 0,
+    "impressions": 24,
+    "ctr": 0,
+    "position": 14.3
+   },
+   {
+    "query": "camaras de c4",
+    "clicks": 1,
+    "impressions": 23,
+    "ctr": 4.35,
+    "position": 7.4
+   },
+   {
+    "query": "911 center cad system sound effects",
+    "clicks": 0,
+    "impressions": 23,
+    "ctr": 0,
+    "position": 14
+   },
+   {
+    "query": "ai video analytics processing feeds from different camera brands",
+    "clicks": 0,
+    "impressions": 23,
+    "ctr": 0,
+    "position": 6.4
+   },
+   {
+    "query": "ai video management system software",
+    "clicks": 0,
+    "impressions": 23,
+    "ctr": 0,
+    "position": 13.1
+   },
+   {
+    "query": "airport security management software",
+    "clicks": 0,
+    "impressions": 23,
+    "ctr": 0,
+    "position": 8.3
+   },
+   {
+    "query": "911 contact center management software",
+    "clicks": 0,
+    "impressions": 22,
+    "ctr": 0,
+    "position": 13.5
+   },
+   {
+    "query": "ai-based video analytics modules",
+    "clicks": 0,
+    "impressions": 22,
+    "ctr": 0,
+    "position": 14.7
+   },
+   {
+    "query": "alternatives to hikvision for government and public safety sites",
+    "clicks": 0,
+    "impressions": 22,
+    "ctr": 0,
+    "position": 10.2
+   },
+   {
+    "query": "ai based ip video analytics",
+    "clicks": 0,
+    "impressions": 21,
+    "ctr": 0,
+    "position": 13.6
+   },
+   {
+    "query": "ai based video analytics software",
+    "clicks": 0,
+    "impressions": 21,
+    "ctr": 0,
+    "position": 13.6
+   },
+   {
+    "query": "ai-driven real-time video analytics platforms",
+    "clicks": 0,
+    "impressions": 21,
+    "ctr": 0,
+    "position": 10.9
+   },
+   {
+    "query": "ai-powered platforms for real-time video analytics",
+    "clicks": 0,
+    "impressions": 21,
+    "ctr": 0,
+    "position": 11.4
+   },
+   {
+    "query": "vms (video management system)",
+    "clicks": 1,
+    "impressions": 20,
+    "ctr": 5.0,
+    "position": 5.5
+   },
+   {
+    "query": "ai-powered video management system",
+    "clicks": 0,
+    "impressions": 19,
+    "ctr": 0,
+    "position": 13.1
+   },
+   {
+    "query": "c5 i",
+    "clicks": 1,
+    "impressions": 17,
+    "ctr": 5.88,
+    "position": 6.8
+   },
+   {
+    "query": "911 prepared",
+    "clicks": 0,
+    "impressions": 17,
+    "ctr": 0,
+    "position": 10.4
+   },
+   {
+    "query": "alpr camera",
+    "clicks": 0,
+    "impressions": 17,
+    "ctr": 0,
+    "position": 11.5
+   },
+   {
+    "query": "911 dispatch systems",
+    "clicks": 0,
+    "impressions": 15,
+    "ctr": 0,
+    "position": 8.2
+   },
+   {
+    "query": "advanced dispatch software",
+    "clicks": 0,
+    "impressions": 15,
+    "ctr": 0,
+    "position": 13.2
+   },
+   {
+    "query": "advanced video analytics software",
+    "clicks": 0,
+    "impressions": 15,
+    "ctr": 0,
+    "position": 10.1
+   },
+   {
+    "query": "ai analytic video software",
+    "clicks": 0,
+    "impressions": 15,
+    "ctr": 0,
+    "position": 11.7
+   },
+   {
+    "query": "access control integration software",
+    "clicks": 0,
+    "impressions": 14,
+    "ctr": 0,
+    "position": 9.8
+   },
+   {
+    "query": "alpr vs lpr",
+    "clicks": 0,
+    "impressions": 14,
+    "ctr": 0,
+    "position": 12.9
+   },
+   {
+    "query": "911 dispatch (cad system)",
+    "clicks": 0,
+    "impressions": 12,
+    "ctr": 0,
+    "position": 10.4
+   },
+   {
+    "query": "access control dashboard",
+    "clicks": 0,
+    "impressions": 12,
+    "ctr": 0,
+    "position": 13.2
+   },
+   {
+    "query": "ai video management platform",
+    "clicks": 0,
+    "impressions": 12,
+    "ctr": 0,
+    "position": 11.3
+   },
+   {
+    "query": "911 dispatcher software",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr": 0,
+    "position": 10.9
+   },
+   {
+    "query": "911 emergency software",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr": 0,
+    "position": 12.6
+   },
+   {
+    "query": "9line-software",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr": 0,
+    "position": 14.9
+   },
+   {
+    "query": "academic institutions dispatch systems",
+    "clicks": 0,
+    "impressions": 11,
+    "ctr": 0,
+    "position": 13.3
+   },
+   {
+    "query": "911 emergencias",
+    "clicks": 0,
+    "impressions": 10,
+    "ctr": 0,
+    "position": 5.1
+   },
+   {
+    "query": "acoustic gunshot detection systems",
+    "clicks": 0,
+    "impressions": 10,
+    "ctr": 0,
+    "position": 14.4
+   },
+   {
+    "query": "advance cctv analytics solution",
+    "clicks": 0,
+    "impressions": 10,
+    "ctr": 0,
+    "position": 8.8
+   }
+  ]
+ },
+ "daily_trend": [
+  {
+   "date": "2026-11-08",
+   "clicks": 14,
+   "impressions": 5194,
+   "ctr": 0.27,
+   "position": 10.9
+  },
+  {
+   "date": "2026-11-09",
+   "clicks": 28,
+   "impressions": 6636,
+   "ctr": 0.42,
+   "position": 11.3
+  },
+  {
+   "date": "2026-11-10",
+   "clicks": 25,
+   "impressions": 6659,
+   "ctr": 0.38,
+   "position": 12.2
+  },
+  {
+   "date": "2026-11-11",
+   "clicks": 22,
+   "impressions": 6268,
+   "ctr": 0.35,
+   "position": 10.6
+  },
+  {
+   "date": "2026-11-12",
+   "clicks": 28,
+   "impressions": 6104,
+   "ctr": 0.46,
+   "position": 11.5
+  },
+  {
+   "date": "2026-11-13",
+   "clicks": 21,
+   "impressions": 6618,
+   "ctr": 0.32,
+   "position": 12.0
+  },
+  {
+   "date": "2026-11-14",
+   "clicks": 25,
+   "impressions": 5239,
+   "ctr": 0.48,
+   "position": 10.9
+  },
+  {
+   "date": "2026-11-15",
+   "clicks": 17,
+   "impressions": 5816,
+   "ctr": 0.29,
+   "position": 11.2
+  },
+  {
+   "date": "2026-11-16",
+   "clicks": 24,
+   "impressions": 7451,
+   "ctr": 0.32,
+   "position": 12.1
+  },
+  {
+   "date": "2026-11-17",
+   "clicks": 18,
+   "impressions": 7048,
+   "ctr": 0.26,
+   "position": 11.0
+  },
+  {
+   "date": "2026-11-18",
+   "clicks": 18,
+   "impressions": 8170,
+   "ctr": 0.22,
+   "position": 9.9
+  },
+  {
+   "date": "2026-11-19",
+   "clicks": 25,
+   "impressions": 6216,
+   "ctr": 0.4,
+   "position": 11.2
+  },
+  {
+   "date": "2026-11-20",
+   "clicks": 12,
+   "impressions": 5303,
+   "ctr": 0.23,
+   "position": 11.9
+  },
+  {
+   "date": "2026-11-21",
+   "clicks": 8,
+   "impressions": 3862,
+   "ctr": 0.21,
+   "position": 13.0
+  },
+  {
+   "date": "2026-11-22",
+   "clicks": 21,
+   "impressions": 4143,
+   "ctr": 0.51,
+   "position": 12.2
+  },
+  {
+   "date": "2026-11-23",
+   "clicks": 31,
+   "impressions": 6391,
+   "ctr": 0.49,
+   "position": 11.4
+  },
+  {
+   "date": "2026-11-24",
+   "clicks": 33,
+   "impressions": 7763,
+   "ctr": 0.43,
+   "position": 13.2
+  },
+  {
+   "date": "2026-11-25",
+   "clicks": 29,
+   "impressions": 5577,
+   "ctr": 0.52,
+   "position": 11.8
+  },
+  {
+   "date": "2026-11-26",
+   "clicks": 27,
+   "impressions": 5823,
+   "ctr": 0.46,
+   "position": 14.0
+  },
+  {
+   "date": "2026-11-27",
+   "clicks": 10,
+   "impressions": 5404,
+   "ctr": 0.19,
+   "position": 15.0
+  },
+  {
+   "date": "2026-11-28",
+   "clicks": 6,
+   "impressions": 4558,
+   "ctr": 0.13,
+   "position": 13.6
+  },
+  {
+   "date": "2026-11-29",
+   "clicks": 16,
+   "impressions": 4626,
+   "ctr": 0.35,
+   "position": 14.0
+  },
+  {
+   "date": "2026-11-30",
+   "clicks": 19,
+   "impressions": 9184,
+   "ctr": 0.21,
+   "position": 11.3
+  },
+  {
+   "date": "2026-12-01",
+   "clicks": 25,
+   "impressions": 6563,
+   "ctr": 0.38,
+   "position": 13.5
+  },
+  {
+   "date": "2026-12-02",
+   "clicks": 22,
+   "impressions": 5995,
+   "ctr": 0.37,
+   "position": 12.0
+  },
+  {
+   "date": "2026-12-03",
+   "clicks": 22,
+   "impressions": 6026,
+   "ctr": 0.37,
+   "position": 12.9
+  },
+  {
+   "date": "2026-12-04",
+   "clicks": 17,
+   "impressions": 5785,
+   "ctr": 0.29,
+   "position": 13.3
+  },
+  {
+   "date": "2026-12-05",
+   "clicks": 10,
+   "impressions": 4572,
+   "ctr": 0.22,
+   "position": 13.9
+  }
+ ]
+}

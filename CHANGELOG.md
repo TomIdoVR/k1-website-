@@ -1,3 +1,38 @@
+## [v2.459] – 2026-12-07 — Weekly SEO report 2026-12-07
+
+**Added**
+- `SEO/weekly-report-2026-12-07.md`. This is the first report written by the unattended Monday director run
+  (`com.kabatone.seo-director`), which is analysis only: no site code changed, nothing deploys. No claude.ai artifact this week.
+  - **#1: govtechlist.com.** It is the most-cited third-party source in ChatGPT's CAD answers (26 of the CAD block) and
+    second for Perplexity, and its "Best CAD software for government" page does not list Kabat One. The profile is
+    free to claim (Omer, GEO-5).
+  - **Search clicks −8% (573 vs 623).** 31 of the 50 lost query-attributed clicks are brand searches at position 1.
+    That is demand, not ranking.
+  - **GEO:** ChatGPT and Perplexity flat. Claude 11 of 52 (one run; run 2 died on API credit). Gemini not written
+    (both runs partial, 503s).
+  - **Refuted with evidence:** the Slack brief's "record week" (Direct bot traffic), its `cctv video analytics` #1,
+    and its stale-branch table (20 of 30 branches have 0 commits not on main). Also refuted: seo_diff's `/es/k-dispatch`
+    decline flag and its `911 chile` #1 opportunity.
+- `SEO/outcomes.csv`: OUT-4 (v2.456 switcher, check 12-14). OUT-5 (v2.458 GEO-3), graded "worked" by execution.
+- `SEO/carry-over.md`:
+  - New: SCORER-4 (citizen `911 chile` queries score buyer 3.0), OPS-6 (GEO API credit), PIPE-6 (brief branch counts)
+    and BRAND-1.
+  - Updated: GEO-5, AI-2, PLAN-3, OPS-4.
+- Data: `SEO/gsc-fresh-2026-12-07.json`, `SEO/audits/rolling-2026-12-07.json`, `SEO/audits/geo-checks-2026-12-07.json`
+  (0 FAIL / 74 WARN; the 19 FAILs from 11-18 are gone).
+
+**Fixed (interactive follow-up, same day)**
+- **SCORER-4: citizen emergency-number searches no longer rank as buyer opportunities.** `911 chile`,
+  `el 911 funciona en chile`, `chile 911` and bare `911` scored buyer 3.0 and topped the opportunity table: they
+  hold no buyer, citizen or informational word, so they fell through to the default. Emergency numbers and country
+  names are now bare tokens and "does 911 work here" phrases are citizen intent, so they score navigational 0.2.
+  `911 cad`, `sistema 911` and `software de despacho 911` stay buyer 3.0. On the 12-07 pull 3 of 107 queries
+  change intent. Regression R16 added (16/16 pass).
+- `SEO/carry-over.md`: SCORER-4, OPS-4 (headless login verified on all four jobs) and PLAN-3 (first unattended
+  director PR, this one) moved to Closed.
+- Gemini GEO re-run the same afternoon after the morning's 503s: both runs complete, named 11/52 and 7/52 (flat
+  against 11-30). Rows added to `geo-results.csv` and `geo-sources.csv`; Gemini also cites govtechlist.com (30 of 104).
+
 ## [v2.458] – 2026-12-04 — Fix: quoted research searches no longer rank as buyer opportunities; seo-mailer retired
 
 **Fixed**
