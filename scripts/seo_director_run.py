@@ -142,13 +142,31 @@ def regression():
         return {'results': [], 'failed': -1, 'error': (r.stderr or r.stdout)[-800:]}
 
 
-def build_prompt(date, monday, pre, reg):
+def charts(date):
+    """Deterministic trend charts, drawn before the analyst so it embeds rather than invents them."""
+    r = sh([PY, 'scripts/rolling_windows.py', '--out', f'SEO/audits/rolling-{date}.json'],
+           cwd=WORKTREE, timeout=600)
+    if r.returncode != 0:
+        return f'rolling_windows.py failed: {(r.stderr or r.stdout)[-300:]}'
+    r = sh([PY, 'scripts/seo_charts.py', '--date', date], cwd=WORKTREE, timeout=300)
+    if r.returncode != 0:
+        return f'seo_charts.py failed: {(r.stderr or r.stdout)[-300:]}'
+    return ''
+
+
+def build_prompt(date, monday, pre, reg, chart_err=''):
     missing = [k for k, ok in (('GEO results for this Monday', pre['geo_ok']),
                                ('weekly traffic snapshot', pre['traffic_ok']),
                                ('keyword rank snapshot', pre['keywords_ok'])) if not ok]
     reg_lines = '\n'.join(f"  {r['status']:<5} {r['id']} {r['claim']}"
                           + (f" -- {r['detail']}" if r['status'] in ('FAIL', 'known') else '')
                           for r in reg.get('results', [])) or f"  regression did not run: {reg.get('error')}"
+    chart_line = (f'not generated -- {chart_err}. Say so in section 5 and do not draw charts by hand.'
+                  if chart_err else
+                  f'SEO/charts/{date}/charts.md is ready (SVGs + numbers tables, drawn by '
+                  "scripts/seo_charts.py). Paste its contents unchanged right after the report's "
+                  'source line, before section 1, and refer to the charts where the text discusses '
+                  'a trend. Do not edit or redraw the SVGs.')
     when = f'Monday {date}' if date == monday else f'the week of Monday {monday} (catch-up run on {date})'
     return f"""Weekly SEO + GEO analysis and plan for kabatone.com, {when}.
 Use the kabatone-seo-director skill and follow it: pull fresh data (section A), apply the
@@ -162,6 +180,8 @@ Regression preflight (scripts/seo_regression.py), {reg.get('failed', '?')} unexp
 {reg_lines}
 Any FAIL is a pipeline bug that can corrupt numbers in this report: lead section 5 with it and
 do not trust the affected figures. A FIXD line means an open carry-over item can be closed.
+
+Trend charts: {chart_line}
 
 Also: grade every outcome-ledger row that seo_diff marks as due."""
 
@@ -226,7 +246,9 @@ def main():
     make_worktree(branch, args.base)
     reg = regression()
     log(f"regression: {reg.get('failed')} unexpected failure(s)")
-    prompt = build_prompt(date, monday, pre, reg)
+    chart_err = charts(date)
+    log(f"charts: {chart_err or 'ok'}")
+    prompt = build_prompt(date, monday, pre, reg, chart_err)
     if args.dry_run:
         print('\n--- PROMPT ---\n' + prompt + '\n--- RULES ---\n' + RULES.format(date=date))
         sh(['git', 'worktree', 'remove', '--force', str(WORKTREE)], cwd=JOB_REPO)
