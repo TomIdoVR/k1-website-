@@ -1,3 +1,25 @@
+## [v2.460] – 2026-12-07 — Add: trend charts in the weekly SEO report
+
+**Added**
+- **`scripts/seo_charts.py`: three trend charts for every weekly report**, drawn from stored data with no model:
+  - `traffic.svg`: search clicks, search impressions, organic search sessions and AI-assistant sessions, 7-day totals,
+    one point a week for 20 weeks. Four panels, each with its own scale (never two scales on one chart).
+  - `geo.svg`: share of AI answers that name Kabat One, per engine (ChatGPT, Perplexity, Claude, Gemini), for all
+    questions and for the US CAD block D (the GEO-5 metric). Shares, because the question set grew from 40 to 52;
+    run dates at their real spacing.
+  - `ai-fetches.svg`: user-triggered AI fetches per ISO week (ChatGPT-User, Claude-User; AI-2).
+  - `charts.md`: the three images plus a numbers table under each, ready to paste. Colours follow a fixed order
+    checked for colour-vision deficiency; every line is labelled at its end, so no reading depends on colour alone.
+- **The Monday director run draws them before the analyst starts** (`seo_director_run.py`: `rolling_windows.py`, then
+  `seo_charts.py`), and the prompt tells the analyst to paste `charts.md` after the source line. If generation fails
+  the report says so instead of drawing charts by hand. The director skill's report template now includes the block.
+- `SEO/weekly-report-2026-12-07.md`: charts added, files in `SEO/charts/2026-12-07/`.
+
+**Notes**
+- Static SVG: GitHub shows images in markdown but strips scripts, so the charts have no hover. The tables carry the
+  exact values.
+- `--png DIR` writes PNG previews for checking layout; they are not committed.
+
 ## [v2.459] – 2026-12-07 — Weekly SEO report 2026-12-07
 
 **Added**
