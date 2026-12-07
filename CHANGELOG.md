@@ -30,6 +30,8 @@
   change intent. Regression R16 added (16/16 pass).
 - `SEO/carry-over.md`: SCORER-4, OPS-4 (headless login verified on all four jobs) and PLAN-3 (first unattended
   director PR, this one) moved to Closed.
+- Gemini GEO re-run the same afternoon after the morning's 503s: both runs complete, named 11/52 and 7/52 (flat
+  against 11-30). Rows added to `geo-results.csv` and `geo-sources.csv`; Gemini also cites govtechlist.com (30 of 104).
 
 ## [v2.458] – 2026-12-04 — Fix: quoted research searches no longer rank as buyer opportunities; seo-mailer retired
 

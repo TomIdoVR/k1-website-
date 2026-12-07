@@ -135,7 +135,7 @@ of real visits.
 | ChatGPT | 17 / 12 | 12 / 11 | **12 / 11** | flat |
 | Perplexity | 4 / 3 | 10 / 9 | **11 / 11** | flat (0 answers flipped between runs) |
 | Claude | 12 / 12 | 7 / 7 | **11 / —** | back to its 11-16 / 11-23 level. One run only: run 2 aborted at question 21 of 52 because the Anthropic API credit ran out |
-| Gemini | 10 (11-24) | — / 12 | **not written** | both runs partial: 6 and 9 of 52 failed with 503 "high demand". Partial counts were 10/46 and 10/43, not comparable. Latest valid run is still 11-30 |
+| Gemini | 10 (11-24) | — / 12 | **11 / 7** | flat (inside run-to-run noise). Re-run interactively 12-07 afternoon after the morning's 503s; both runs complete, 0 errors. Block E 8 / 4 of 12, block D 1 / 1 of 15 |
 
 By block, 12-07: **E (LATAM CAD in Spanish) 6–7 of 12 on every engine** is our strongest block. **D (CAD, English)
 1–2 of 15 on every engine** has not moved since October. A (core) 2–3 of 12, B 0–1 of 7, C 1–2 of 6.
@@ -164,6 +164,8 @@ What the source data shows:
    - `/list-your-company/` offers "Claim your free profile".
 3. rankite, serpastra, serplark and toolnimba look like machine-written listicle sites. That is unverified, so they are
    not worth chasing until they show up two weeks running.
+
+**Gemini (re-run 12-07 afternoon):** govtechlist is cited in 30 of 104 Gemini answers as well, so it is a source on three of four engines, not a ChatGPT quirk. kabatone.com is cited in 81.
 
 Caveat: this is one day of source data. Next week's run checks whether govtechlist is a stable source (threshold:
 cited again in ≥ 30 ChatGPT answers).
