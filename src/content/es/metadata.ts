@@ -285,8 +285,8 @@ export const metadata = {
     },
   },
   bestVmsSoftware: {
-    title: "Mejor Software VMS: Cómo Elegir tu Plataforma de Video | Kabat One",
-    description: "Cómo elegir el mejor software VMS: compara tipos de plataforma de gestión de video, criterios clave (cámaras de cualquier marca, analítica IA, integración con despacho).",
+    title: "Mejor Software VMS para Ciudades: Cómo Elegir tu Plataforma de Video | Kabat One",
+    description: "Cómo elegir el mejor software VMS y de videovigilancia para ciudades: tipos de plataforma, cámaras de cualquier marca, analítica IA e integración con despacho 911.",
     canonical: "https://kabatone.com/es/resources/best-vms-software",
     og: {
       title: "Mejor Software VMS: Cómo Elegir una Plataforma de Gestión de Video",
@@ -470,8 +470,8 @@ export const metadata = {
     canonical: "https://kabatone.com/es/resources/911-call-center-software-guide",
   },
   bestPublicSafetySoftware: {
-    title: "Mejores Plataformas de Seguridad Pública 2026 | Kabat One",
-    description: "Comparativa de las mejores plataformas de seguridad pública para municipios — despacho CAD, gestión de video, GIS y soluciones de mando unificado.",
+    title: "Software de Seguridad Pública para Municipios 2026 | Kabat One",
+    description: "El mejor software de seguridad pública para municipios y C5: despacho 911, videovigilancia, mapa y apps de campo en una plataforma. Comparativa 2026.",
     canonical: "https://kabatone.com/es/resources/best-public-safety-software",
   },
   buildRtccImplementationGuide: {
@@ -505,11 +505,11 @@ export const metadata = {
     canonical: "https://kabatone.com/es/resources/public-safety-software-brazil",
   },
   bestCadDispatchSoftware: {
-    title: "Mejor Software CAD para 911, Bomberos y EMS [Guía 2026]",
-    description: "El mejor software CAD para centros 911, bomberos y ambulancias — comparado por NG911, despacho multi-agencia, MDT, GPS e integración de video. Guía independiente de compra 2026.",
+    title: "Mejor Software de Despacho 911 (CAD) en Latinoamérica [2026]",
+    description: "El mejor software de despacho 911 y cómo elegir un sistema de despacho de emergencias para un municipio: alternativas a Motorola, costos y Norma Técnica 911.",
     canonical: "https://kabatone.com/es/resources/best-cad-dispatch-software",
     og: {
-      title: "Mejor Software CAD para Centros 911 (Guía de Compra 2026)",
+      title: "Mejor Software de Despacho 911 para Municipios y C5 (Guía 2026)",
       description: "Comparado por compatibilidad NG911, interoperabilidad multi-agencia e integración con MDT, GPS y video — cómo elegir software CAD para centros 911 y multi-agencia.",
       image: "https://kabatone.com/images/og-default.jpg",
     },

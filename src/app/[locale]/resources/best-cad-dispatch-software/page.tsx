@@ -39,7 +39,7 @@ export default async function BestCadDispatchSoftwarePage({
   const baseFaqs = es ? [
     {
       question: '¿Cuál es el mejor software CAD para centros 911?',
-      answer: 'El mejor software CAD para centros 911 depende del tamaño y las necesidades de tu agencia. Para municipios y gobiernos de LATAM, Kabat One K-Dispatch ofrece la integración más completa: recepción de llamadas 911, despacho asistido por IA, integración nativa con video y GIS, y soporte en español. Tyler Technologies y CentralSquare lideran el mercado de EE.UU. pero carecen de la integración de video y sensores IoT que ofrece una plataforma unificada.',
+      answer: 'El mejor software CAD para centros 911 depende del tamaño y las necesidades de tu agencia. Para municipios y gobiernos de LATAM, Kabat One K-Dispatch ofrece la integración más completa: recepción de llamadas 911, despacho asistido por IA, integración nativa con video y GIS, y soporte en español. En México, además, el sistema debe cumplir la Norma Técnica 911 del SESNSP y operar con las cámaras del C5; proveedores de EE.UU. como Tyler Technologies y CentralSquare se centran en el mercado estadounidense.',
     },
     {
       question: '¿Qué diferencia hay entre un sistema CAD legacy y uno moderno?',
@@ -47,7 +47,7 @@ export default async function BestCadDispatchSoftwarePage({
     },
     {
       question: '¿Cuánto cuesta el software CAD para 911?',
-      answer: 'El costo del software CAD varía ampliamente según el número de posiciones de despacho, módulos incluidos y modelo de implementación (nube vs. local). Los sistemas legacy como Tyler EISS tienen altos costos de licencia y mantenimiento. Las plataformas modernas como Kabat One K-Dispatch funcionan bajo modelo SaaS con costo por posición de despacho, sin inversión inicial en hardware de servidores.',
+      answer: 'El costo del software CAD varía ampliamente según el número de posiciones de despacho, módulos incluidos y modelo de implementación (nube vs. local). Los sistemas legacy como Tyler EISS tienen altos costos de licencia y mantenimiento. Kabat One K-Dispatch puede contratarse en la nube, con costo anual por posición y sin servidores propios, o instalarse en sitio o en modo híbrido cuando la política de datos lo exige.',
     },
     {
       question: '¿El software CAD se puede integrar con video y GIS?',
@@ -257,12 +257,12 @@ export default async function BestCadDispatchSoftwarePage({
             </p>
             <h1 style={{ fontSize: 'clamp(32px, 4vw, 56px)', fontWeight: 800, fontFamily: 'Barlow Condensed, sans-serif', textTransform: 'uppercase', lineHeight: 1.05, marginBottom: '24px' }}>
               {es
-                ? 'Mejor Software CAD de Despacho (Despacho Asistido por Computadora) para Centros 911 en 2026'
+                ? 'Mejor Software de Despacho 911 (Sistema CAD) para Centros de Emergencia en Latinoamérica — 2026'
                 : 'Best CAD Dispatch Software (Computer-Aided Dispatch) for 911 Centers in 2026'}
             </h1>
             <p style={{ ...pStyle, fontSize: '18px', maxWidth: '720px' }}>
               {es
-                ? 'El software de despacho asistido por computadora (CAD) gestiona cada incidente desde la primera llamada hasta el cierre: clasificación, asignación de unidades, seguimiento y registro. Los mejores sistemas CAD modernos van más allá del despacho aislado — integran video en vivo, GIS operacional y aplicaciones móviles de campo en una sola plataforma. Esta comparativa analiza los principales sistemas CAD para centros 911, municipios y centros de mando en 2026.'
+                ? 'Un sistema de despacho de emergencias (CAD, despacho asistido por computadora) gestiona cada incidente 911 desde la primera llamada hasta el cierre: clasificación, asignación de unidades, seguimiento y registro. Esta guía compara el software de despacho 911 para centros 911, municipios y centros de mando C4 y C5 en México y Latinoamérica, y responde las preguntas que hacen los municipios al elegir uno: qué exige la Norma Técnica 911, qué alternativas hay a Motorola y de qué depende el costo.'
                 : 'Computer-aided dispatch (CAD) software manages every incident from first call to closure: classification, unit assignment, tracking, and record logging. The best modern CAD systems go beyond standalone dispatch — they integrate live video, operational GIS, and field mobile apps in one platform. This comparison analyzes the leading CAD dispatch systems for 911 centers, municipalities, and command centers in 2026.'}
             </p>
           </div>
@@ -273,13 +273,13 @@ export default async function BestCadDispatchSoftwarePage({
           <div style={containerStyle}>
             <p style={{ fontSize: '17px', color: 'var(--dim)', lineHeight: 1.8, marginTop: 0, marginBottom: '20px' }}>
               {es
-                ? 'El software CAD de despacho —despacho asistido por computadora (en inglés, computer-aided dispatch)— gestiona el ciclo completo de un incidente 911: recepción de la llamada, clasificación, asignación de la unidad más cercana por GPS, seguimiento y registro. En 2026, el mejor software CAD va más allá del despacho aislado: integra video en vivo, mapa GIS y apps móviles de campo en una sola plataforma. Abajo comparamos las plataformas líderes para centros 911, municipios y centros de mando.'
+                ? '¿Cuál es el mejor software de despacho 911? Para un centro 911 o un C5 en Latinoamérica, el mejor software es el que une la atención de llamadas de emergencia y el despacho en una sola plataforma, opera en español, cumple la Norma Técnica 911 del SESNSP y se integra con las cámaras del C5. Kabat One K-Dispatch hace las tres cosas: la ubicación de quien llama aparece sola en el mapa, el operador ve el video de las cámaras cercanas y un AI Co-Pilot transcribe la llamada y recomienda las unidades. Funciona en la nube, en sitio o híbrido, y lo usa el C5 CDMX. Abajo comparamos las plataformas líderes.'
                 : 'CAD dispatch software — computer-aided dispatch — manages the full 911 incident lifecycle: call intake, classification, nearest-unit assignment by GPS, tracking, and record logging. In 2026, the best CAD dispatch software goes beyond standalone dispatch: it integrates live video, an operational GIS map, and field mobile apps on one platform. Below we compare the leading systems for 911 centers, municipalities, and command centers.'}
             </p>
             <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
               {(es ? [
                 { label: 'Qué es', value: 'Despacho asistido por computadora (CAD)' },
-                { label: 'Para quién', value: 'Centros 911, municipios, mando C5' },
+                { label: 'Para quién', value: 'Centros 911, municipios, C4 y C5 en LATAM' },
                 { label: 'Mejor plataforma 2026', value: 'Kabat One K-Dispatch' },
               ] : [
                 { label: 'What it is', value: 'Computer-aided dispatch (CAD)' },
@@ -294,6 +294,42 @@ export default async function BestCadDispatchSoftwarePage({
             </div>
           </div>
         </section>
+
+        {/* ── LATAM QUESTIONS (ES only) ── */}
+        {es && (
+          <section style={sectionStyle}>
+            <div style={containerStyle}>
+              <h2 style={h2Style}>Software de despacho 911 en Latinoamérica: lo que preguntan los municipios</h2>
+
+              <h3 style={h3Style}>¿Qué es un sistema de despacho de emergencias?</h3>
+              <p style={pStyle}>
+                Un sistema de despacho de emergencias, también llamado sistema CAD (despacho asistido por computadora), es el software en el que trabaja el centro 911: recibe el incidente, lo clasifica, ubica al solicitante en el mapa, recomienda qué unidades enviar y da seguimiento hasta el cierre. La Norma Técnica 911 distingue tres etapas: recepción, atención y despacho. Por eso conviene que la atención de la llamada y el despacho estén en la misma plataforma: el incidente pasa del operador telefónico al despachador sin volver a capturarlo. Más detalle en{' '}
+                <Link href="/resources/what-is-cad-dispatch-software" style={{ color: ACCENT }}>¿Qué es el software CAD de despacho?</Link>
+              </p>
+
+              <h3 style={h3Style}>¿Cómo elegir un sistema de despacho de emergencias para un municipio?</h3>
+              <ul style={{ ...pStyle, paddingLeft: '20px' }}>
+                <li><strong>Norma Técnica 911.</strong> Pida al proveedor que muestre, cláusula por cláusula, cómo cumple lo que la norma exige al CAD y al GIS. <Link href="/resources/norma-tecnica-911" style={{ color: ACCENT }}>Lista de verificación</Link>.</li>
+                <li><strong>Atención y despacho juntos.</strong> Si son dos sistemas, cada incidente se captura dos veces y la ubicación se pierde en la transferencia.</li>
+                <li><strong>Video del C5.</strong> El despachador debe ver las cámaras cercanas al incidente sin cambiar de pantalla.</li>
+                <li><strong>Despliegue.</strong> En la nube, en sitio o híbrido, según la política de datos del municipio o del estado.</li>
+                <li><strong>Idioma y soporte.</strong> Interfaz en español y soporte técnico en la región.</li>
+                <li><strong>Licitación.</strong> Use un anexo técnico que pida evidencia, no declaraciones. <Link href="/resources/anexo-tecnico-cad-911" style={{ color: ACCENT }}>Qué debe incluir el anexo técnico</Link>.</li>
+              </ul>
+
+              <h3 style={h3Style}>Alternativas a Motorola para despacho de emergencias 911</h3>
+              <p style={pStyle}>
+                Motorola Solutions vende tres líneas de CAD (PremierOne, CommandCentral y Flex) y suele ganar donde el centro ya usa su radio. Las alternativas más citadas son Hexagon (su negocio de despacho ahora opera como Octave, con OnCall Dispatch), Zetron, Carbyne (atención de llamadas, no CAD completo) y Kabat One K-Dispatch, que une atención de llamadas, despacho, video y mapa en una sola plataforma en español. La pregunta decisiva no es la marca: es si la llamada, el despacho y las cámaras del C5 quedan en un solo sistema o en varios conectados por integraciones.
+              </p>
+
+              <h3 style={h3Style}>¿Cuánto cuesta un sistema de despacho 911 para un municipio?</h3>
+              <p style={pStyle}>
+                Los proveedores rara vez publican precios. El costo depende de cuatro cosas: el número de posiciones de operador y despacho, los módulos incluidos (atención de llamadas, despacho, video, apps de campo), el modelo de despliegue (nube con pago anual o en sitio con licencia e infraestructura) y la integración con sistemas existentes del C4 o C5. En México muchos municipios y estados financian estos proyectos con recursos del FASP. <Link href="/resources/fasp-2027-911-c5" style={{ color: ACCENT }}>Cómo usar el FASP 2027 para 911 y C5</Link>. Para un municipio, vea también{' '}
+                <Link href="/resources/cad-software-municipios-mexico" style={{ color: ACCENT }}>software CAD para municipios en México</Link>.
+              </p>
+            </div>
+          </section>
+        )}
 
         {/* ── STATS BAR ── */}
         <section style={{ borderTop: '1px solid var(--border)', padding: '40px 32px', background: 'rgba(239,68,68,0.04)' }}>

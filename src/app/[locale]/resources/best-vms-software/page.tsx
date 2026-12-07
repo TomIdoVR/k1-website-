@@ -175,11 +175,11 @@ export default async function BestVmsSoftwarePage({
               </span>
             </div>
             <h1 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '.01em', color: '#f0f4f8', marginBottom: '20px' }}>
-              {es ? 'Mejor Software VMS: Cómo Elegir una Plataforma de Gestión de Video' : 'Best VMS Software: How to Choose a Video Management Platform'}
+              {es ? 'Mejor Software de Gestión de Video (VMS) para Ciudades: Cómo Elegirlo' : 'Best VMS Software: How to Choose a Video Management Platform'}
             </h1>
             <p style={{ fontSize: '17px', color: '#94a3b8', lineHeight: 1.7, maxWidth: '720px', marginBottom: '32px' }}>
               {es
-                ? 'Elegir el mejor software VMS (gestión de video) no se trata solo de grabación — se trata de qué haces con el video. Esta guía compara los tipos de plataforma VMS, los criterios que importan (cámaras de cualquier marca, analítica de IA, integración con despacho) y cuándo un VMS estándar no es suficiente para seguridad pública.'
+                ? 'El mejor software de gestión de video para ciudades no es el que mejor graba, sino el que convierte las cámaras en respuesta: el operador del C5 ve el video junto al incidente 911 y el mapa, y la analítica de IA avisa antes de que alguien llame. Esta guía compara los tipos de software de videovigilancia (VMS) para ciudades y municipios, los criterios que importan (cámaras de cualquier marca, analítica de IA, integración con el despacho 911) y cuándo un VMS estándar no basta para seguridad pública.'
                 : 'Choosing the best VMS (video management) software is not just about recording — it is about what you do with the video. This guide compares VMS platform types, the criteria that matter (any-brand cameras, AI analytics, dispatch integration), and when a standard VMS is not enough for public safety.'}
             </p>
             <div style={{ fontSize: '12px', color: '#475569', lineHeight: 2 }}>

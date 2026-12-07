@@ -1,3 +1,30 @@
+## [v2.461] – 2026-12-07 — Improve: Spanish comparison pages answer the questions LATAM buyers ask AI
+
+**Improved**
+- **`/es/resources/best-cad-dispatch-software`** now answers, in buyers' own wording, the four Spanish questions where
+  AI engines never name Kabat One (GEO 12-07: 0–1 of 7 answers): "¿Cuál es el mejor software de despacho 911?",
+  "¿Qué es un sistema de despacho de emergencias?", "¿Cómo elegir un sistema de despacho de emergencias para un
+  municipio?", "Alternativas a Motorola para despacho de emergencias 911" and "¿Cuánto cuesta…?". New ES-only section
+  with those H3s, answer-first opening (Norma Técnica 911, C5 video, C5 CDMX), new title/H1/description. The page
+  was a translation of the English one: 112 Google impressions in 90 days against 11,578 for the English page, and
+  in 33 of 91 lost answers the engines read the English page instead.
+- **`/es/resources/best-public-safety-software`**: title, H1 and opening now target "software de seguridad pública
+  para municipios" (1/7), plus an ES-only "qué debe resolver" section.
+- **`/es/resources/best-vms-software`**: H1, opening and title now target "software de gestión de video / VMS para
+  ciudades" (0/7); "VMS" kept in the title so the page keeps its "plataformas vms" ranking (position 4).
+
+**Fixed**
+- ES CAD meta description called the guide "independiente"; it is written by Kabat One and ranks K-Dispatch first.
+  ES public-safety intro called itself "objetiva"; it now says who wrote it.
+- ES cost FAQ said K-Dispatch is SaaS-only with no servers; it is cloud, on-premise or hybrid.
+- ES first FAQ no longer frames the market around US vendors.
+
+**Added**
+- `SEO/geo/latam-sources-2026-12-07.md`: which sites AI engines cite for LATAM questions and the ranked actions.
+- `SEO/geo/govtechlist-profile-draft.md`: ready-to-paste govtechlist.com profile (GEO-5 #1).
+
+English pages are unchanged.
+
 ## [v2.460] – 2026-12-07 — Add: trend charts in the weekly SEO report
 
 **Added**
