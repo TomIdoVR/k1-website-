@@ -36,16 +36,16 @@ ENGINES = [('openai', 'ChatGPT'), ('perplexity', 'Perplexity'), ('claude', 'Clau
 ENGINE_COLOR = {k: SERIES[i] for i, (k, _) in enumerate(ENGINES)}  # colour follows the entity
 
 plt.rcParams.update({
-    'font.family': ['Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 10,
+    'font.family': ['Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans'], 'font.size': 12,
     'svg.fonttype': 'none', 'axes.edgecolor': AXIS, 'axes.labelcolor': INK2, 'xtick.color': INK2,
     'ytick.color': INK2, 'axes.titlecolor': INK, 'figure.facecolor': SURFACE, 'axes.facecolor': SURFACE,
 })
 
 
 def style(ax, title, sub=None):
-    ax.set_title(title, loc='left', fontsize=11, fontweight='bold', pad=18 if sub else 8)
+    ax.set_title(title, loc='left', fontsize=13, fontweight='bold', pad=20 if sub else 8)
     if sub:
-        ax.text(0, 1.02, sub, transform=ax.transAxes, fontsize=9, color=INK2, va='bottom')
+        ax.text(0, 1.02, sub, transform=ax.transAxes, fontsize=11, color=INK2, va='bottom')
     for s in ('top', 'right', 'left'):
         ax.spines[s].set_visible(False)
     ax.grid(axis='y', color=GRID, linewidth=0.8)
@@ -70,7 +70,7 @@ def line(ax, xs, ys, color, label=None, end_label=True, fmt='{:,.0f}'):
     if end_label:
         txt = (f'{label} ' if label else '') + fmt.format(ys[-1])
         ax.annotate(txt, (xs[-1], ys[-1]), xytext=(6, 0), textcoords='offset points',
-                    va='center', fontsize=9, color=INK)
+                    va='center', fontsize=11, color=INK)
 
 
 def xticks(ax, dates, every=4):
@@ -100,7 +100,7 @@ def traffic(rolling, out):
               ('gsc_impressions', 'Search impressions', 'Google Search Console'),
               ('ga4_organic_search', 'Organic search sessions', 'GA4'),
               ('ga4_ai_assistant', 'AI-assistant sessions', 'GA4 · small base: read with care')]
-    fig, axes = plt.subplots(2, 2, figsize=(10, 6.2))
+    fig, axes = plt.subplots(4, 1, figsize=(6.4, 11.5))   # one column: readable on a phone
     data = {}
     for ax, (key, title, src) in zip(axes.flat, panels):
         pts = weekly(s[key]['rows'])
@@ -110,10 +110,10 @@ def traffic(rolling, out):
         line(ax, xs, ys, SERIES[0])
         style(ax, title, f'7-day total, weekly · {src}')
         xticks(ax, [d for d, _ in pts])
-        ax.set_xlim(-0.5, len(xs) + 1.5)
+        ax.set_xlim(-0.5, len(xs) + 2.5)
         ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(nbins=5, integer=True))
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:,.0f}'))
-    fig.tight_layout(h_pad=2.5, w_pad=3)
+    fig.tight_layout(h_pad=2.2)
     save(fig, out, 'traffic')
     plt.close(fig)
     last = 8
@@ -140,7 +140,7 @@ def geo_series():
 
 def geo(out):
     named = geo_series()
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=False)
+    fig, axes = plt.subplots(2, 1, figsize=(6.4, 7.4))
     dates = sorted({d for d, _, _ in named})
     day0 = Date.fromisoformat(dates[0])
     pos = {d: (Date.fromisoformat(d) - day0).days / 7 for d in dates}   # real spacing, in weeks
@@ -163,21 +163,21 @@ def geo(out):
         # direct labels at line ends, nudged apart so they never overlap
         ends.sort()
         top = max(e[0] for e in ends) if ends else 1
-        gap = max(top, 10) * 0.09
+        gap = max(top, 10) * 0.13
         for i in range(1, len(ends)):
             ends[i][0] = max(ends[i][0], ends[i - 1][0] + gap)
         for y, x, name, color in ends:
             ax.annotate(f'{name}', (pos[dates[-1]], y), xytext=(8, 0), textcoords='offset points',
-                        va='center', fontsize=9, color=INK)
+                        va='center', fontsize=11, color=INK)
         style(ax, title, sub)
-        ax.set_xlim(-0.5, pos[dates[-1]] + 2.4)
+        ax.set_xlim(-0.5, pos[dates[-1]] + 3.4)
         ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:.0f}%'))
         mondays = [d for d in dates if Date.fromisoformat(d).weekday() == 0][::-1][::3][::-1]
         ax.set_xticks([pos[d] for d in mondays], [short(d) for d in mondays])
     handles = [plt.Line2D([], [], color=ENGINE_COLOR[e], linewidth=2) for e, _ in ENGINES]
     fig.legend(handles, [n for _, n in ENGINES], loc='lower center', ncol=4, frameon=False,
-               fontsize=9, bbox_to_anchor=(0.5, -0.02))
-    fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=3)
+               fontsize=11, bbox_to_anchor=(0.5, -0.01))
+    fig.tight_layout(rect=(0, 0.04, 1, 1), h_pad=2.2)
     save(fig, out, 'geo')
     plt.close(fig)
     recent = [d for d in dates][-6:]
@@ -201,15 +201,15 @@ def fetches(out):
     for r in csv.DictReader(open(SEO / 'geo' / 'ai-crawler-history.csv')):
         by[r['week']][r['bot']] = int(r['requests'])
     weeks = sorted(by)[-WEEKS:]
-    fig, ax = plt.subplots(figsize=(10, 3.4))
+    fig, ax = plt.subplots(figsize=(6.4, 3.8))
     for i, (k, name) in enumerate(bots):
         ys = [by[w].get(k, 0) for w in weeks]
         line(ax, list(range(len(weeks))), ys, SERIES[i], label=name)
     style(ax, 'User-triggered AI fetches per week', 'requests from inside a chat · Vercel logs · AI-2')
     ax.set_xticks(range(len(weeks)), [w.split('-')[1] for w in weeks])
-    ax.set_xlim(-0.5, len(weeks) + 1.5)
+    ax.set_xlim(-0.5, len(weeks) + 2.6)
     fig.legend([plt.Line2D([], [], color=SERIES[i], linewidth=2) for i in range(len(bots))],
-               [n for _, n in bots], loc='lower center', frameon=False, fontsize=9, ncol=2,
+               [n for _, n in bots], loc='lower center', frameon=False, fontsize=11, ncol=2,
                bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     save(fig, out, 'ai-fetches')
