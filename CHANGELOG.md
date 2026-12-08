@@ -1,3 +1,10 @@
+## [v2.462] – 2026-12-08 — Fix: company founding year and headcount in structured data
+
+**Fixed**
+- **`src/lib/schema.ts` Organization schema**: `foundingDate` 2004 → 2015 and `numberOfEmployees` 80 → 110, per
+  Omer (2026-12-08). This JSON-LD is on every page and is what search and AI engines read for company facts; it now
+  matches the govtechlist profile being submitted, so directories and the site don't contradict each other.
+
 ## [v2.461] – 2026-12-07 — Improve: Spanish comparison pages answer the questions LATAM buyers ask AI
 
 **Improved**

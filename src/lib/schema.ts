@@ -30,8 +30,8 @@ export function organizationSchema() {
         itemOffered: { '@type': 'SoftwareApplication', name, url, description, applicationCategory: 'BusinessApplication' },
       })),
     },
-    foundingDate: '2004',
-    numberOfEmployees: { '@type': 'QuantitativeValue', value: 80, unitText: 'employees' },
+    foundingDate: '2015',
+    numberOfEmployees: { '@type': 'QuantitativeValue', value: 110, unitText: 'employees' },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Cresskill',
