@@ -22,9 +22,11 @@ written), Perplexity 2 runs, ChatGPT 2 runs re-done in the afternoon on `gpt-6.1
 | Organic Social | 53 | 37 | 48 | 1.10 | 73.6% | bot signature, small base |
 | AI Assistant | 44 | 40 | 29 | 1.52 | 61.4% | small base: Gemini 25 · ChatGPT 19 · Perplexity 0 |
 
-**AI Assistant by ISO week:** W39–W49: 6 · 14 · 4 · 7 · 4 · 9 · 11 · 13 · 8 · 7 · 8 · **18**, then W50 11 (GA4 data for
-the week not final). The last three complete weeks average 11.0 against 10.7 before: **flat**. Last week's report
-called W49 17 sessions. With complete data it is 18. That is still the highest week on record, by two sessions.
+**AI Assistant by ISO week (corrected 12-14 evening):** W40–W50: 5 · 6 · 5 · 9 · 13 · 12 · 6 · 8 · 11 · **17** · **8**.
+W49's 17 was a **spike**: W50 fell back to 8, which is the "≤ 8 means W49 was a spike" line set last week. Three-week
+average 12.0 (W48–W50) against 8.7 (W45–W47), on tens of sessions, so still no trend call. The first version of this
+report used GA4's Sunday-start `week` field, which `seo_diff.py` labelled as ISO weeks; that put W49 at 18 and W50 at
+11 (PIPE-7, fixed in v2.465).
 
 **AI fetches inside chats held above 100 for a second week:** W50 **163** user-triggered (ChatGPT-User 129, Claude-User
 34) after W49's 143. ChatGPT-User's top paths for 11-30 → 12-13 are `/` 89 and `/careers` 42 + 9, so the careers post
@@ -183,7 +185,7 @@ Omer submitted govtechlist (12-08) and Rankite (12-07). Neither is live yet: `go
 404 and the Rankite search finds no Kabat One.
 
 **Refuted / corrected**
-- Last week: "W49 17 AI sessions". Complete data says 18. Still the record week.
+- Withdrawn: this report first "corrected" last week's W49 17 AI sessions to 18. 17 was right; the 18 came from GA4's Sunday-start week (PIPE-7).
 - Earlier reports counted Claude as "2 runs" (11-23, 11-30). Both weeks had identical pairs, so each was effectively
   one run (GEO-10).
 

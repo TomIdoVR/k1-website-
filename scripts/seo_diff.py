@@ -320,11 +320,13 @@ def ga4_detail(days=28):
             r['share_pct'] = round(r['sessions'] / tot * 100, 1)
 
         series = []
-        for r in run(['year', 'week', 'sessionDefaultChannelGroup'],
+        # isoYearIsoWeek, not year+week: GA4's 'week' starts on Sunday, so it was off by a day
+        # from every other weekly series here and was mislabelled as ISO (fixed 2026-12-14, PIPE-7).
+        for r in run(['isoYearIsoWeek', 'sessionDefaultChannelGroup'],
                      '90daysAgo', 'yesterday', limit=500):
-            if r.dimension_values[2].value == 'AI Assistant':
-                series.append((f"{r.dimension_values[0].value}W{int(r.dimension_values[1].value):02d}",
-                               int(r.metric_values[0].value)))
+            if r.dimension_values[1].value == 'AI Assistant':
+                v = r.dimension_values[0].value
+                series.append((f"{v[:4]}W{v[4:]}", int(r.metric_values[0].value)))
         series.sort()
         return {'top_referrers': refs[:8], 'ai_referrers': ai, 'ai_weekly': series[-13:]}
     except Exception as e:
