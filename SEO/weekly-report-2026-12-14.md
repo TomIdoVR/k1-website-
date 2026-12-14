@@ -1,6 +1,6 @@
 # KabatOne Weekly SEO + GEO — 2026-12-14
 
-**Focus:** ChatGPT has gone unmeasured as of today. OpenAI shut down `gpt-5-mini` on 2026-12-11, and that is the model
+**Focus (updated after the re-run):** ChatGPT is measured again on `gpt-6.1-terra` (named 12 and 13 of 60, CAD block 1 of 15), at about the old cost. The paragraph below is the morning's state. ChatGPT had gone unmeasured as of today. OpenAI shut down `gpt-5-mini` on 2026-12-11, and that is the model
 our GEO monitor uses for ChatGPT. Both of this morning's ChatGPT runs failed 60 of 60 and nothing was recorded. ChatGPT
 builds its CAD answers from govtechlist, which is where we just submitted a profile, so it is the one engine we must
 keep watching. Fixing the model is this week's #1 and is mine to do (~30 min). It needs one decision from Omer first:
@@ -10,7 +10,7 @@ Search Console Generative AI report shows Google's AI features already bring abo
 
 GSC 28d pull 12-14 (11-15 → 12-12) vs pull 12-07 · weekly GSC W44–W50 (W50 = Dec 7–13) · GA4 28d to Dec 13 and ISO
 weeks · Vercel AI crawlers W47–W50 · GEO 12-14: Claude 2 runs × 60 questions, Gemini 1 run (run 2 had 1 of 60 fail, not
-written), Perplexity 2 runs, ChatGPT none · Search Console Generative AI report, read 12-09 (11-10 → 12-07).
+written), Perplexity 2 runs, ChatGPT 2 runs re-done in the afternoon on `gpt-6.1-terra` · Search Console Generative AI report, read 12-09 (11-10 → 12-07).
 
 ## 1. Traffic
 
@@ -84,16 +84,16 @@ v2.461). "Named" means Kabat One appears in the answer text. Retrieval alone doe
 | Claude | 2* | **16.0** | 39.0 | 11.0 (1 run) |
 | Gemini | 1 | **15.0** | 48.0 | 9.0 |
 | Perplexity | 2 | **9.5** (9–10) | 19.0 | 11.0 |
-| ChatGPT | **0** | — | — | 11.5 |
+| ChatGPT (`gpt-6.1-terra`, new baseline) | 2 | **12.5** (12–13) | 21.0 | 11.5 on `gpt-5-mini`, not comparable |
 
 The denominators changed from 52 to 60, because the 8 block-F questions are new. So compare blocks, not totals.
 
-| Block (named per run) | Claude | Gemini | Perplexity |
-|---|---|---|---|
-| A core (12) | 4 | 2 | 1 |
-| D CAD EN (15) | 1 | 2 | 1 |
-| E LATAM CAD ES (12) | 6 | 6 | 7 |
-| **F generic ES (8), first baseline** | **5** | **4** | **1 / 0** |
+| Block (named per run) | Claude | Gemini | Perplexity | ChatGPT |
+|---|---|---|---|---|
+| A core (12) | 4 | 2 | 1 | 1 |
+| D CAD EN (15) | 1 | 2 | 1 | 1 |
+| E LATAM CAD ES (12) | 6 | 6 | 7 | 5 / 6 |
+| **F generic ES (8), first baseline** | **5** | **4** | **1 / 0** | **5** |
 
 - **Block F baseline:** Claude and Gemini name Kabat One in about half of the generic Spanish questions (5 and 4 of 8).
   Perplexity names it in 1 of 8 and 0 of 8. Perplexity's answers to these questions draw on directories (goodlisticle,
@@ -107,7 +107,13 @@ The denominators changed from 52 to 60, because the 8 block-F questions are new.
   repeat that exactly. Something between `track_geo.py` and the API is probably returning the first answer again. The
   likely candidate is a response cache in the local proxy the scripts route through. **Unverified.** Until it's
   checked, read Claude as one run, with ±3–5 noise. That makes the 11 → 16 named move inside the noise band.
-- **ChatGPT is not measured this week.** All 120 calls failed: "`gpt-5-mini` has been deprecated". OpenAI's
+- **ChatGPT, re-run on `gpt-6.1-terra` (12-14 afternoon):** named 12 and 13 of 60; CAD block D 1 of 15 both runs,
+  the same gap as every other engine; generic Spanish F 5 of 8, level with Claude. Its two runs match on 13 of 60
+  questions, so it varies run to run, unlike Claude. Measured cost on a 2-question test: ~12.6K input + ~840 output
+  tokens per answer, about **$0.025 per answer** ($1 / $5 per 1M tokens, $10 per 1K searches, OpenAI pricing page
+  12-14), the same as `gpt-5-mini`'s ~$0.026. The unofficial forum claim of a much higher price did not hold for this
+  model. New baseline: don't compare with the `gpt-5-mini` weeks.
+- **Morning state (kept for the record):** all 120 calls failed: "`gpt-5-mini` has been deprecated". OpenAI's
   deprecations page sets the shutdown at 2026-12-11 and recommends `gpt-6.1-terra` as the replacement. A forum report
   puts the successor family at roughly 8× gpt-5-mini's token price. That figure is unofficial, and this report doesn't
   rely on it. OUT-3 (the ChatGPT business listing, graded 12-21) can't be graded without this engine.
@@ -119,7 +125,8 @@ answers still draw on the editorial roundups: zipdo 26, wifitalents 26, gitnux 2
 ## 4. Plan
 
 **P0 — this week**
-1. **#1 — Restore the ChatGPT GEO engine** (Claude, ~30 min once Omer decides on the model).
+1. **#1 — Restore the ChatGPT GEO engine. ✅ Done 12-14 afternoon** (Omer chose `gpt-6.1-terra`; default changed in
+   `track_geo.py` in this PR, both runs re-done and written). Original item:
    - **The change:** point `--openai-model` in `track_geo.py` at a supported model and re-run
      `track_geo.py --engines openai --force`.
    - **The decision:** use OpenAI's recommended `gpt-6.1-terra` or a cheaper current model. Measure the real cost on
@@ -186,7 +193,7 @@ Omer submitted govtechlist (12-08) and Rankite (12-07). Neither is live yet: `go
 |---|---|---|---|
 | AUTH-1 — backlink / authority program | Omer | 21 | blocked 🔴 (parked on purpose) |
 | GEO-5 — K-Dispatch onto third-party CAD lists | Omer | **10** | open 🔴 — govtechlist submitted 12-08, awaiting verification; roundup pitches not sent |
-| GEO-11 — ChatGPT GEO engine down (`gpt-5-mini` retired 12-11) | Claude (model choice: Omer) | new | open |
+| ~~GEO-11~~ ChatGPT GEO engine down | — | — | **closed same day**: `gpt-6.1-terra`, 12 / 13 of 60 named |
 | GEO-10 — Claude GEO runs identical (suspected cache) | Claude | new | open |
 | PIPE-6 — Slack brief branch count | Claude | 1 | open |
 | ~~AI-2~~ user-triggered fetches | — | — | **closed**: W49 143, W50 163 |

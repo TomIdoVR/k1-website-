@@ -2,14 +2,15 @@
 
 **Added**
 - **`SEO/weekly-report-2026-12-14.md`**: ChatGPT is unmeasured this week. OpenAI shut down `gpt-5-mini` on 12-11, and
-  that is the model `track_geo.py` uses, so 120 of 120 ChatGPT calls failed. #1 this week: switch the model (GEO-11,
-  model choice is Omer's). Also found that Claude's two weekly GEO runs are identical every week (60/60, 52/52, 52/52),
+  that is the model `track_geo.py` uses, so 120 of 120 ChatGPT calls failed. Fixed the same day: the default is now `gpt-6.1-terra` (Omer's choice), measured at ~$0.025/answer, and the
+  ChatGPT runs were re-done (named 12 and 13 of 60, CAD block 1 of 15). New baseline (GEO-11, closed). Also found that Claude's two weekly GEO runs are identical every week (60/60, 52/52, 52/52),
   which points to a response cache (GEO-10, unverified). First block-F baseline (generic Spanish questions): named 5 of 8
   on Claude, 4 on Gemini, 1/0 on Perplexity. Search flat: clicks +1.9%, organic sessions +4%.
 - **`SEO/gsc-fresh-2026-12-14.json`**: 28-day GSC pull (584 clicks / 170,199 impressions).
 
 **Changed**
-- **`SEO/carry-over.md`**: closed AI-2 (W50 163 user-triggered fetches), BRAND-1 (brand W50 25 clicks) and OPS-6
+- **`SEO/geo/track_geo.py`**: `--openai-model` default `gpt-5-mini` → `gpt-6.1-terra` (OpenAI retired gpt-5-mini 12-11). `geo-results.csv` / `geo-sources.csv` gain the 12-14 ChatGPT rows.
+- **`SEO/carry-over.md`**: closed AI-2, GEO-11 (W50 163 user-triggered fetches), BRAND-1 (brand W50 25 clicks) and OPS-6
   (Claude ran 2 × 60); opened GEO-10 and GEO-11; GEO-5 updated (govtechlist submitted 12-08, not live yet).
 - **`SEO/outcomes.csv`**: OUT-4 graded **worked**. The language-switcher test passed every scheduled night 12-02..12-13.
 
