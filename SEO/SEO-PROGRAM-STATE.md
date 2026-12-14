@@ -52,6 +52,7 @@ authority**. ICP = **Mexico + LATAM + US/Canada** only; everything else is noind
 | Traffic report (GA4+GSC) | `scripts/seo_weekly_agent.py` | `SEO/audits/traffic-*.html` |
 | Keyword-target system | `SEO/keywords/` (build_keyword_targets.py, track_keywords.py) | `keyword-targets.csv` (1,136 scored), `keyword-history.csv` |
 | GEO citation monitor | `SEO/geo/track_geo.py` + `geo-queries.txt` | `geo-history.csv` |
+| Google AI features (AI Overviews + AI Mode) | **Manual, Mondays:** GSC → Performance → Generative AI on Search results, last 28d (not in the API) | `SEO/geo/gsc-ai-baseline-YYYY-MM-DD.md` (first: 2026-12-09) |
 | Off-site authority pack | `SEO/authority/` | guest article, directory copy, review templates |
 - The weekly agent auto-runs all three and commits their snapshots. Regenerate keyword scores
   monthly: `python3.11 SEO/keywords/build_keyword_targets.py`.

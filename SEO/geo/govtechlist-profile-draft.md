@@ -1,5 +1,7 @@
 # govtechlist.com — K-Dispatch profile draft (GEO-5 #1, 2026-12-07)
 
+**Status: submitted by Omer 2026-12-08.** govtechlist verifies email + domain first (~5 business days).
+
 Form: https://govtechlist.com/submit/ (5 steps, no password; you can save a draft). Basic plan = free.
 Omer submits: step 5 needs your name, a **@kabatone.com** email, and the "authorized to represent" box.
 
@@ -29,10 +31,10 @@ Omer submits: step 5 needs your name, a **@kabatone.com** email, and the "author
 | Website | https://kabatone.com | |
 | One-line (≤120) | Call handling and computer-aided dispatch (CAD) in one platform for 911, police, fire and EMS | approved positioning (105 chars) |
 | Headquarters | Cresskill, NJ, USA | `src/lib/schema.ts` |
-| Year founded | 2004 | schema `foundingDate` — **confirm** |
-| Company size | 51–200 | schema says 80 employees — **confirm** |
-| Ownership | **Omer to choose** (Grupo Kabat — likely "Independent" or "Private") | |
-| Logo | square PNG ≥256×256 — **needs a square mark**; `public/logo.png` is horizontal | |
+| Year founded | 2015 | Omer, 2026-12-07 (site schema fixed in v2.462) |
+| Company size | 51–200 | Omer, 2026-12-07: 110 employees (site schema fixed in v2.462) |
+| Ownership | Independent (form has no "Private") | Omer, 2026-12-07 |
+| Logo | `reports/kabatone-logo-square-512.png` in the OneDrive k1 Website folder (512×512, white 1K mark on navy) | built from `Downloads/Kabat One Logo.png` |
 | Small business | None | |
 
 **Full description (plain text, 1,447 chars):**
@@ -67,7 +69,7 @@ Omer submits: step 5 needs your name, a **@kabatone.com** email, and the "author
 | Levels of government | **Municipal, State** (add County / Federal only if we have customers there) |
 | Pricing model | Quote-based |
 | Starting price | leave blank |
-| Active agency customers | **Omer to fill** — must be a number we can evidence for 3+ agencies |
+| Active agency customers | 5 (Omer, 2026-12-07) |
 
 ## Step 4 — Certifications & contracts
 - Tick **only** what we can document with a certificate or audit letter. Likely none today → leave blank.
