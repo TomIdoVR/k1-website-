@@ -1,3 +1,15 @@
+## [v2.465] – 2026-12-14 — Fix: AI-visit weeks read as ISO weeks
+
+**Fixed**
+- **`scripts/seo_diff.py`**: the AI Assistant weekly series now uses GA4 `isoYearIsoWeek`. It used `year` + `week`,
+  and GA4's `week` starts on Sunday, so the series ran a day off every other weekly series and was labelled as ISO.
+  That made the first 12-14 report say W49 18 / W50 11; ISO weeks give 17 / 8, so W49 was a spike, not a held recovery.
+  Verified by running `ga4_detail()`: W47–W50 8 · 11 · 17 · 8.
+- **`SEO/weekly-report-2026-12-14.md`**: AI Assistant paragraph and the "refuted" line corrected.
+
+**Changed**
+- **`SEO/carry-over.md`**: PIPE-7 opened. `weekly_brief.py` and `seo_weekly_agent.py` still use `week` (Slack brief, dashboard).
+
 ## [v2.464] – 2026-12-14 — Report: weekly SEO + GEO 2026-12-14
 
 **Added**
