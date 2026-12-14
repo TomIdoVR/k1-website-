@@ -59,7 +59,9 @@ Usage:
   python3.11 track_geo.py --no-write --limit 3  # cheap smoke test
 
 Cost: one web-search-enabled request per query per engine. Claude ~$0.01-0.03; OpenAI gpt-5 measured
-~$0.16 (1.2M tokens for 31 answers, 2026-10-12), so the default is gpt-5-mini; re-measure after the first run.
+~$0.16 (1.2M tokens for 31 answers, 2026-10-12), so the default was gpt-5-mini. OpenAI shut gpt-5-mini down
+2026-12-11; the default is now gpt-6.1-terra (OpenAI's recommended replacement), measured 2026-12-14 at
+~12.6K input + ~840 output tokens per answer = ~$0.025/answer at $1/$5 per 1M + $10/1K searches.
 """
 import argparse, collections, csv, fcntl, json, os, re, socket, subprocess, sys, time
 import urllib.error, urllib.parse, urllib.request
@@ -473,7 +475,7 @@ def main():
     ap.add_argument('--engines', default='claude,openai,gemini,perplexity')
     ap.add_argument('--blocks', default='', help='e.g. D or A,B,C (default: all)')
     ap.add_argument('--model', default='claude-sonnet-4-6', help='Claude model')
-    ap.add_argument('--openai-model', default='gpt-5-mini')  # gpt-5 measured ~$0.16/query on 2026-10-12; mini is the cost-appropriate default
+    ap.add_argument('--openai-model', default='gpt-6.1-terra')  # gpt-5-mini retired 2026-12-11 (GEO-11); terra ~$0.025/answer measured 2026-12-14
     ap.add_argument('--gemini-model', default='gemini-3.8-flash')
     ap.add_argument('--perplexity-model', default='fast', help='Agent API preset')
     ap.add_argument('--limit', type=int, default=0)
