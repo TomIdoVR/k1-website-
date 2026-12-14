@@ -1,3 +1,17 @@
+## [v2.463] – 2026-12-14 — Add: Google AI features baseline from Search Console
+
+**Added**
+- **`SEO/geo/gsc-ai-baseline-2026-12-09.md` + `gsc-ai-pages-2026-12-09.csv`**: first read of Search Console's
+  Generative AI report (AI Overviews + AI Mode), 2026-11-10 → 12-07: 138 clicks, 24.2K impressions, 0.6% CTR, about
+  24% of all Google clicks. Mexico leads (47 clicks); CAD / K-Dispatch pages get ~16 AI clicks in total. This is
+  Google's own number, separate from the `track_geo.py` proxy. The report is not in the Search Console API (tested),
+  so it is read by hand.
+- **`SEO/SEO-PROGRAM-STATE.md`**: the Monday read of this report is now a standing line in the tools table.
+
+**Changed**
+- **`SEO/geo/govtechlist-profile-draft.md`**: marked submitted (2026-12-08); stale "schema still says 2004/80" notes
+  replaced now that v2.462 fixed them; ownership recorded as "Independent", the closest option the form offers.
+
 ## [v2.462] – 2026-12-08 — Fix: company founding year and headcount in structured data
 
 **Fixed**
