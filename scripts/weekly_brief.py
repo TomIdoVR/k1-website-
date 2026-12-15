@@ -169,10 +169,12 @@ def pull_ga4(creds, days):
         })
 
     # Weekly totals, 12 weeks
-    week_dims = [Dimension(name='year'), Dimension(name='week')]
+    # isoYearIsoWeek, not year+week: GA4's 'week' starts on Sunday and numbers differently, so
+    # the series sat one week off from the ISO weeks every other report uses (PIPE-7, 2026-12-15).
+    week_dims = [Dimension(name='isoYearIsoWeek')]
     trend_range = [DateRange(start_date='83daysAgo', end_date='yesterday')]
     weekly = sorted(
-        [{'year': r.dimension_values[0].value, 'week': r.dimension_values[1].value,
+        [{'year': r.dimension_values[0].value[:4], 'week': r.dimension_values[0].value[4:],
           'sessions': int(r.metric_values[0].value)}
          for r in report(dimensions=week_dims, date_ranges=trend_range,
                          metrics=[Metric(name='sessions')])],
@@ -203,7 +205,7 @@ def pull_ga4(creds, days):
             field_name='sessionDefaultChannelGroup',
             string_filter=Filter.StringFilter(value='AI Assistant')))
         ai_weekly = sorted(
-            [{'year': r.dimension_values[0].value, 'week': r.dimension_values[1].value,
+            [{'year': r.dimension_values[0].value[:4], 'week': r.dimension_values[0].value[4:],
               'sessions': int(r.metric_values[0].value)}
              for r in report(dimensions=week_dims, date_ranges=trend_range,
                              metrics=[Metric(name='sessions')], dimension_filter=ai_filter)],

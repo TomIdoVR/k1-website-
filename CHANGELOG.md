@@ -1,3 +1,23 @@
+## [v2.466] – 2026-12-15 — Fix: three SEO measurement bugs (Claude repeat runs, branch counts, week numbering)
+
+**Fixed**
+- **`SEO/geo/track_geo.py`** (GEO-10): Claude's two weekly GEO runs were always identical because the local proxy
+  the scheduled job uses caches non-streaming answers for an hour. Run 2 was a replay of run 1 (same message id,
+  0.3 s). The Claude call is now streamed, which the proxy does not cache. Tested one question twice through the
+  proxy: two different answers. Past Claude "2 runs" weeks were 1 run counted twice.
+- **`scripts/seo_diff.py`** (PIPE-6): `shipping()` deepens a shallow clone before counting branch commits, and
+  reports unknown if it cannot. The cloud checkout (depth-1 main) made the Slack brief list 41 "stale" branches at
+  400-740 commits each. Reproduced: `nextjs` 594 shallow, 61 after the fix; 13 branches, not 41.
+- **`scripts/weekly_brief.py`, `scripts/seo_weekly_agent.py`** (PIPE-7): weekly session series use GA4
+  `isoYearIsoWeek` instead of the Sunday-start `week`. Both pulls verified by running them.
+
+**Added**
+- **`SEO/weekly-report-2026-12-14.md`**: the three trend charts (`SEO/charts/2026-12-14/`, drawn by
+  `scripts/seo_charts.py`), which the manual 12-14 run had skipped. `SEO/audits/rolling-2026-12-14.json` is their data.
+
+**Changed**
+- **`SEO/carry-over.md`**: GEO-10, PIPE-6, PIPE-7 closed. GEO-5: roundup pages re-checked; the pitch is still an unsent draft.
+
 ## [v2.465] – 2026-12-14 — Fix: AI-visit weeks read as ISO weeks
 
 **Fixed**
