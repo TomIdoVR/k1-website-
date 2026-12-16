@@ -319,10 +319,15 @@ def make_claude(model):
 
     def ask(q):
         try:
-            resp = client.messages.create(
-                model=model, max_tokens=1024,
-                tools=[{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': 3}],
-                messages=[{'role': 'user', 'content': _PROMPT.format(q=q)}])
+            # GEO-10: streamed on purpose. The local proxy caches non-streaming responses for an
+            # hour keyed on (messages, model), so run 2 replayed run 1 verbatim (same message id,
+            # 0.3 s; verified 2026-12-15, 60/60 identical pairs every week). Streaming skips that
+            # cache and still routes through the proxy; the prompt is unchanged.
+            with client.messages.stream(
+                    model=model, max_tokens=1024,
+                    tools=[{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': 3}],
+                    messages=[{'role': 'user', 'content': _PROMPT.format(q=q)}]) as stream:
+                resp = stream.get_final_message()
         except Exception as e:
             if _fatal(str(e)):
                 raise FatalEngineError(str(e))

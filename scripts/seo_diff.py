@@ -225,13 +225,21 @@ def shipping():
     work done and invisible -- and is flagged, not merely counted."""
     STALE_DAYS = 7
     _sh(['git', 'fetch', 'origin', '--prune', '--quiet'])
+    # PIPE-6: in a shallow clone main's history is cut off, so `origin/main..branch` counts every
+    # commit the branch ever had. The cloud routine's checkout (depth-1 main, branches fetched in
+    # full) reported 30 "stale" branches at 400-740 commits each on 2026-12-07; reproduced
+    # 2026-12-15 (nextjs 594 shallow, 61 real). Deepen first; if that fails, report unknown.
+    shallow = _sh(['git', 'rev-parse', '--is-shallow-repository']) == 'true'
+    if shallow:
+        _sh(['git', 'fetch', '--unshallow', 'origin', '--quiet'])
+        shallow = _sh(['git', 'rev-parse', '--is-shallow-repository']) == 'true'
     def _ver(ref):
         out = _sh(['git', 'show', f'{ref}:CHANGELOG.md'])
         m = re.match(r'##\s*\[([^\]]+)\]', out.split('\n')[0]) if out else None
         return m.group(1) if m else '?'
-    branches, unknown = [], False
+    branches, unknown = [], shallow
     for ref in filter(None, _sh(['git', 'for-each-ref', '--format=%(refname:short)',
-                                 'refs/remotes/origin']).split('\n')):
+                                 'refs/remotes/origin']).split('\n') if not shallow else []):
         if ref in ('origin/main', 'origin/HEAD', 'origin', 'origin/run'):
             continue  # origin/run holds the Slack brief's artifacts; it is never a ship path
         n = _count(['git', 'rev-list', '--count', f'origin/main..{ref}'])

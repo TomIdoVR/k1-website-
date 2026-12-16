@@ -270,14 +270,14 @@ def pull_ga4(days):
 
     # Weekly trend (last 12 weeks)
     r = run(RunReportRequest(property=GA4_PROPERTY,
-        dimensions=[Dimension(name='week'), Dimension(name='year')],
+        # isoYearIsoWeek, not week+year: GA4's 'week' starts on Sunday (PIPE-7, 2026-12-15).
+        dimensions=[Dimension(name='isoYearIsoWeek')],
         metrics=[Metric(name='sessions')],
         date_ranges=[DateRange(start_date='83daysAgo', end_date='yesterday')],
-        order_bys=[OrderBy(dimension=OrderBy.DimensionOrderBy(dimension_name='year')),
-                   OrderBy(dimension=OrderBy.DimensionOrderBy(dimension_name='week'))]))
+        order_bys=[OrderBy(dimension=OrderBy.DimensionOrderBy(dimension_name='isoYearIsoWeek'))]))
     weekly = sorted([{
-        'week': row.dimension_values[0].value,
-        'year': row.dimension_values[1].value,
+        'week': row.dimension_values[0].value[4:],
+        'year': row.dimension_values[0].value[:4],
         'sessions': int(row.metric_values[0].value),
     } for row in r.rows], key=lambda x: (x['year'], x['week']))
 
