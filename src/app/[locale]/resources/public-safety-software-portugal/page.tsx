@@ -201,7 +201,7 @@ export default async function PublicSafetySoftwarePortugalPage({
             <Link href="/demo" style={{ background: ACCENT, color: '#fff', padding: '12px 28px', borderRadius: 8, fontWeight: 700, textDecoration: 'none', fontSize: 15 }}>
               {es ? 'Solicitar Demo' : 'Request Demo'}
             </Link>
-            <Link href={es ? '/es/resources/' : '/resources/'} style={{ border: '1px solid #475569', color: '#cbd5e1', padding: '12px 28px', borderRadius: 8, fontWeight: 600, textDecoration: 'none', fontSize: 15 }}>
+            <Link href={'/resources/'} style={{ border: '1px solid #475569', color: '#cbd5e1', padding: '12px 28px', borderRadius: 8, fontWeight: 600, textDecoration: 'none', fontSize: 15 }}>
               {es ? 'Ver Todos los Recursos' : 'View All Resources'}
             </Link>
           </div>
@@ -332,12 +332,12 @@ export default async function PublicSafetySoftwarePortugalPage({
           </h2>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             {[
-              { href: es ? '/es/resources/public-safety-software-spain/' : '/resources/public-safety-software-spain/', label: es ? 'España' : 'Spain' },
-              { href: es ? '/es/resources/public-safety-software-france/' : '/resources/public-safety-software-france/', label: es ? 'Francia' : 'France' },
-              { href: es ? '/es/resources/public-safety-software-italy/' : '/resources/public-safety-software-italy/', label: es ? 'Italia' : 'Italy' },
-              { href: es ? '/es/resources/public-safety-software-brazil/' : '/resources/public-safety-software-brazil/', label: es ? 'Brasil' : 'Brazil' },
-              { href: es ? '/es/resources/public-safety-software-united-kingdom/' : '/resources/public-safety-software-united-kingdom/', label: es ? 'Reino Unido' : 'United Kingdom' },
-              { href: es ? '/es/resources/public-safety-software-netherlands/' : '/resources/public-safety-software-netherlands/', label: es ? 'Países Bajos' : 'Netherlands' },
+              { href: '/resources/public-safety-software-spain/', label: es ? 'España' : 'Spain' },
+              { href: '/resources/public-safety-software-france/', label: es ? 'Francia' : 'France' },
+              { href: '/resources/public-safety-software-italy/', label: es ? 'Italia' : 'Italy' },
+              { href: '/resources/public-safety-software-brazil/', label: es ? 'Brasil' : 'Brazil' },
+              { href: '/resources/public-safety-software-united-kingdom/', label: es ? 'Reino Unido' : 'United Kingdom' },
+              { href: '/resources/public-safety-software-netherlands/', label: es ? 'Países Bajos' : 'Netherlands' },
             ].map((link) => (
               <Link
                 key={link.href}

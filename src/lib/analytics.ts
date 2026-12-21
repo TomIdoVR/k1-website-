@@ -11,6 +11,8 @@
  * visit's UTM parameters so each lead carries its source/medium/campaign into GA4.
  */
 
+import { isProductionHost } from './analytics-host'
+
 type GtagFn = (
   command: 'event',
   eventName: string,
@@ -53,7 +55,7 @@ export function trackLead(
   eventName: string,
   params: Record<string, unknown> = {},
 ): void {
-  if (typeof window === 'undefined') return
+  if (!isProductionHost()) return
 
   const w = window as Window & {
     gtag?: GtagFn

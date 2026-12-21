@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Page } from './fixtures'
 
 // Collect every internal href inside a container, visible or not (dropdown items
 // are hidden until hover but must still resolve).

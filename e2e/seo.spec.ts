@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 
 // Guards the invariants the SEO program depends on. Cheap, and the failures
 // they catch (a dropped canonical, broken hreflang) are silent in production.
@@ -59,4 +59,38 @@ test('sitemap URLs resolve (sampled)', async ({ request }) => {
     if (res.status() !== 200) failures.push(`${res.status()} ${pathname}`)
   }
   expect(failures, 'sitemap paths that do not return 200').toEqual([])
+})
+
+// SEO audit 2026-12-21: the resource directories drifted from the sitemap (ES linked 35
+// of 74 articles), seven Spanish market guides linked to /es/es/ 404s, and every
+// sitemap entry carried the build time as its modification date.
+for (const locale of ['', '/es']) {
+  test(`resources directory links every sitemap article (${locale || 'EN'})`, async ({ page, request }) => {
+    const xml = await (await request.get('/sitemap.xml')).text()
+    const prefix = `https://kabatone.com${locale}/resources/`
+    const inSitemap = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map((m) => m[1])
+      .filter((u) => u.startsWith(prefix))
+      .map((u) => u.replace('https://kabatone.com', ''))
+    expect(inSitemap.length).toBeGreaterThan(50)
+    await page.goto(`${locale}/resources`)
+    const hrefs = new Set(
+      await page.locator('main a[href], section a[href]').evaluateAll((els) =>
+        els.map((e) => (e.getAttribute('href') ?? '').replace(/\/$/, '')),
+      ),
+    )
+    const missing = inSitemap.filter((p) => !hrefs.has(p))
+    expect(missing, 'sitemap articles missing from the directory').toEqual([])
+  })
+}
+
+test('Spanish pages never link to /es/es/', async ({ page }) => {
+  await page.goto('/es/resources/public-safety-software-turkey')
+  const doubled = await page.locator('a[href^="/es/es"]').count()
+  expect(doubled).toBe(0)
+})
+
+test('sitemap does not claim every page changed today', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text()
+  expect(xml).not.toContain('<lastmod>')
 })

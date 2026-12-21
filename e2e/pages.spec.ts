@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 
 // Money pages + one page per template. Each is checked in both locales.
 const PATHS = [

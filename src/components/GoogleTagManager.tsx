@@ -1,11 +1,17 @@
 'use client'
 
+import { useSyncExternalStore } from 'react'
 import Script from 'next/script'
+import { isProductionHost } from '@/lib/analytics-host'
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
 
+const noSubscribe = () => () => {}
+
 export default function GoogleTagManager() {
-  if (!GTM_ID) return null
+  /* The hostname is known only in the browser; the server render says no. */
+  const enabled = useSyncExternalStore(noSubscribe, isProductionHost, () => false)
+  if (!GTM_ID || !enabled) return null
 
   return (
     /* lazyOnload for the same reason as GoogleAnalytics: measured, this

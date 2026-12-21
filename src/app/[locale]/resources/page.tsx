@@ -4,6 +4,40 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CTASection from '@/components/CTASection'
 import { Link } from '@/i18n/navigation'
+import { sitemapResourcePaths } from '@/lib/site-pages'
+import { metadata as esMetadata } from '@/content/es/metadata'
+import { metadata as enMetadata } from '@/content/en/metadata'
+
+type Card = {
+  href: string
+  category: string
+  title: string
+  excerpt: string
+  readTime?: string
+  isNew?: boolean
+}
+
+/* A card for a sitemap article that has no hand-written card yet, built from the
+   page's own title and description so the directory always covers the sitemap. */
+function cardFromMetadata(path: string, es: boolean): Card | null {
+  const canonical = `https://kabatone.com${es ? '/es' : ''}${path}`
+  const entry = Object.values(es ? esMetadata : enMetadata).find(
+    (m) => (m as { canonical?: string }).canonical === canonical,
+  ) as { title: string; description: string } | undefined
+  if (!entry) return null
+  const slug = path.replace('/resources/', '')
+  const category = slug.startsWith('public-safety-software-')
+    ? es ? 'Guía de País' : 'Market Guide'
+    : /^(best-|.*-alternatives$|.*-vs-)/.test(slug)
+      ? es ? 'Comparativa' : 'Comparison'
+      : es ? 'Guía' : 'Guide'
+  return {
+    href: path,
+    category,
+    title: entry.title.replace(/\s*[|—–-]\s*(Kabat One|KabatOne|K1)\s*$/, ''),
+    excerpt: entry.description,
+  }
+}
 
 export async function generateMetadata({
   params,
@@ -2120,6 +2154,27 @@ export default async function ResourcesPage({
         },
       ]
 
+
+  /* The grid lists exactly the resource articles in the sitemap: hand-written cards
+     first, in their editorial order, then any sitemap article still without one.
+     Noindexed market guides move to a compact list below the grid (SEO audit
+     2026-12-21). Duplicate hrefs are dropped. */
+  const listed = new Set(sitemapResourcePaths())
+  const seen = new Set<string>()
+  const curated = (articles as Card[]).filter((a) => {
+    if (seen.has(a.href)) return false
+    seen.add(a.href)
+    return true
+  })
+  const grid: Card[] = [
+    ...curated.filter((a) => listed.has(a.href)),
+    ...[...listed]
+      .filter((path) => !seen.has(path))
+      .map((path) => cardFromMetadata(path, es))
+      .filter((c): c is Card => c !== null),
+  ]
+  const moreGuides = curated.filter((a) => !listed.has(a.href))
+
   return (
     <>
       <Nav />
@@ -2158,7 +2213,7 @@ export default async function ResourcesPage({
               gridTemplateColumns: 'repeat(3, 1fr)',
               gap: '20px',
             }} className="resources-grid">
-              {articles.map((article, i) => (
+              {grid.map((article, i) => (
                 <Link
                   key={i}
                   href={article.href}
@@ -2232,13 +2287,30 @@ export default async function ResourcesPage({
                     borderTop: '1px solid var(--border)',
                   }}>
                     <span style={{ fontSize: '11px', color: 'var(--muted)', letterSpacing: '0.05em' }}>
-                      {article.readTime} {es ? 'de lectura' : 'read'}
+                      {article.readTime ? `${article.readTime} ${es ? 'de lectura' : 'read'}` : ''}
                     </span>
                     <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
                   </div>
                 </Link>
               ))}
             </div>
+
+            {moreGuides.length > 0 && (
+              <nav aria-label={es ? 'Más guías por país' : 'More market guides'} style={{ marginTop: '56px', paddingTop: '32px', borderTop: '1px solid var(--border)' }}>
+                <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--dim)', marginBottom: '16px' }}>
+                  {es ? 'Más guías por país' : 'More market guides'}
+                </h2>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexWrap: 'wrap', gap: '8px 20px' }}>
+                  {moreGuides.map((g) => (
+                    <li key={g.href}>
+                      <Link href={g.href} style={{ fontSize: '13px', color: 'var(--muted)', textDecoration: 'none' }}>
+                        {g.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
         </section>
 
