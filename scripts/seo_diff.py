@@ -22,7 +22,7 @@ Usage:
 """
 from __future__ import annotations
 import argparse, glob, json, os, re, subprocess, sys, collections
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -896,14 +896,22 @@ def render(d):
         if gd.get('ai_weekly'):
             ser = gd['ai_weekly']
             vals = [v for _, v in ser]
-            a(f"\n**AI weekly series (13w):** " + " · ".join(str(v) for v in vals[:-1])
-              + f" · _{vals[-1]}*_")
-            # The final bucket is the week in progress. Averaging a partial week in
-            # manufactures a decline that does not exist -- the exact G9 failure this
-            # series was added to prevent. Drop it from the trend, keep it visible.
-            complete = vals[:-1]
-            a(f"> _*last bucket ({ser[-1][0]}) is the week in progress and is excluded "
-              f"from the trend below._")
+            # The final bucket is the week in progress, unless the data ends on a Sunday
+            # (a Monday run): then it is a complete ISO week and belongs in the trend (PIPE-8).
+            # Averaging a partial week in manufactures a decline that does not exist -- the
+            # exact G9 failure this series was added to prevent.
+            y = datetime.now().date() - timedelta(days=1)
+            iy, iw, idow = y.isocalendar()
+            partial = ser[-1][0] == f"{iy}W{iw:02d}" and idow != 7
+            if partial:
+                a(f"\n**AI weekly series (13w):** " + " · ".join(str(v) for v in vals[:-1])
+                  + f" · _{vals[-1]}*_")
+                complete = vals[:-1]
+                a(f"> _*last bucket ({ser[-1][0]}) is the week in progress and is excluded "
+                  f"from the trend below._")
+            else:
+                a(f"\n**AI weekly series (13w, all complete weeks):** " + " · ".join(str(v) for v in vals))
+                complete = vals
             if len(complete) >= 6:
                 peak = max(complete)
                 recent = sum(complete[-3:]) / 3; early = sum(complete[-6:-3]) / 3

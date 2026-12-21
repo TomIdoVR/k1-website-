@@ -1,3 +1,20 @@
+## [v2.467] – 2026-12-21 — Weekly SEO + GEO report 2026-12-21; last-week label fix in the comparison script
+
+**Added**
+- `SEO/weekly-report-2026-12-21.md` with charts (`SEO/charts/2026-12-21/`, `SEO/audits/rolling-2026-12-21.json`) and
+  `SEO/gsc-fresh-2026-12-21.json`. Clicks 639 (+9.4%), CAD comparison page 31 → 49 clicks. GEO named per 60:
+  Gemini 17, Perplexity 16, Claude 16 (one run), ChatGPT 7.5.
+
+**Fixed**
+- **`scripts/seo_diff.py`** (PIPE-8): on a Monday run the last weekly AI-visit bucket is a complete ISO week, but it
+  was labelled "week in progress" and left out of the trend. It is now partial only when it is yesterday's week and
+  yesterday was not a Sunday. Verified by running: W51 (16) is counted.
+
+**Changed**
+- `SEO/carry-over.md`: GEO-5 gets the list sites' reply (paid inclusion, priced) and the govtechlist status; new OPS-7
+  (Anthropic API credit ran out mid-run), OPS-8 (scheduled analyst stopped at the login check), GEO-12 (ChatGPT block F).
+- `SEO/outcomes.csv`: OUT-3 graded inconclusive.
+
 ## [v2.466] – 2026-12-15 — Fix: three SEO measurement bugs (Claude repeat runs, branch counts, week numbering)
 
 **Fixed**
