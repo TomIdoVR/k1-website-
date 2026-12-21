@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 
 // Both forms are stubbed at the network layer: the suite must never create a real
 // lead in Formspree or send a real application to Slack/email.

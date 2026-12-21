@@ -74,12 +74,8 @@ export function softwareApplicationSchema(
     applicationCategory,
     url,
     operatingSystem: 'Web-based',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      description: 'Contact for pricing',
-    },
+    // No `offers`: pricing is by quote. A price of 0 told Google the products are free
+    // (SEO audit 2026-12-21). Losing SoftwareApplication rich-result eligibility is accepted.
     publisher: {
       '@type': 'Organization',
       name: 'Kabat One',

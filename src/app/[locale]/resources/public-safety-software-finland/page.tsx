@@ -201,7 +201,7 @@ export default async function PublicSafetySoftwareFinlandPage({
             <Link href="/demo" style={{ background: ACCENT, color: '#fff', padding: '12px 28px', borderRadius: 8, fontWeight: 700, textDecoration: 'none', fontSize: 15 }}>
               {es ? 'Solicitar Demo' : 'Request Demo'}
             </Link>
-            <Link href={es ? '/es/resources/' : '/resources/'} style={{ border: '1px solid #475569', color: '#cbd5e1', padding: '12px 28px', borderRadius: 8, fontWeight: 600, textDecoration: 'none', fontSize: 15 }}>
+            <Link href={'/resources/'} style={{ border: '1px solid #475569', color: '#cbd5e1', padding: '12px 28px', borderRadius: 8, fontWeight: 600, textDecoration: 'none', fontSize: 15 }}>
               {es ? 'Ver Todos los Recursos' : 'View All Resources'}
             </Link>
           </div>
@@ -332,12 +332,12 @@ export default async function PublicSafetySoftwareFinlandPage({
           </h2>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             {[
-              { href: es ? '/es/resources/public-safety-software-sweden/' : '/resources/public-safety-software-sweden/', label: es ? 'Suecia' : 'Sweden' },
-              { href: es ? '/es/resources/public-safety-software-norway/' : '/resources/public-safety-software-norway/', label: es ? 'Noruega' : 'Norway' },
-              { href: es ? '/es/resources/public-safety-software-denmark/' : '/resources/public-safety-software-denmark/', label: es ? 'Dinamarca' : 'Denmark' },
-              { href: es ? '/es/resources/public-safety-software-germany/' : '/resources/public-safety-software-germany/', label: es ? 'Alemania' : 'Germany' },
-              { href: es ? '/es/resources/public-safety-software-poland/' : '/resources/public-safety-software-poland/', label: es ? 'Polonia' : 'Poland' },
-              { href: es ? '/es/resources/public-safety-software-netherlands/' : '/resources/public-safety-software-netherlands/', label: es ? 'Países Bajos' : 'Netherlands' },
+              { href: '/resources/public-safety-software-sweden/', label: es ? 'Suecia' : 'Sweden' },
+              { href: '/resources/public-safety-software-norway/', label: es ? 'Noruega' : 'Norway' },
+              { href: '/resources/public-safety-software-denmark/', label: es ? 'Dinamarca' : 'Denmark' },
+              { href: '/resources/public-safety-software-germany/', label: es ? 'Alemania' : 'Germany' },
+              { href: '/resources/public-safety-software-poland/', label: es ? 'Polonia' : 'Poland' },
+              { href: '/resources/public-safety-software-netherlands/', label: es ? 'Países Bajos' : 'Netherlands' },
             ].map((link) => (
               <Link
                 key={link.href}

@@ -2,7 +2,7 @@
 
 **Focus:** The four list sites that Claude builds its CAD answers from replied: they are one company and inclusion is paid
 ($325 to $1,000 per list, per site, per year). That turns GEO-5, open 11 weeks, into one decision for Omer: buy a small
-test or close the item. Search improved (clicks +9.4% on 3% fewer impressions, the CAD
+test or close the item. Search improved modestly (clicks +4.4% on the previous 28 days, corrected below; the CAD
 comparison page 31 → 49 clicks). Two things went wrong in measurement: the Anthropic API credit ran out mid-run again,
 so Claude has one run this week, and ChatGPT stopped naming us on the other-LATAM-country questions (5 of 8 → 0 to 1 of 8).
 
@@ -85,14 +85,20 @@ Each cell: named / asked, all questions · block D, summed over the runs that da
 
 ## 2. Search
 
-| Metric (28d) | Now | Prior pull | Δ |
-|---|---|---|---|
-| Clicks | 639 | 584 | +9.4% |
-| Impressions | 165,123 | 170,199 | -3.0% |
-| CTR | 0.39% | 0.34% | |
-| Avg position | 12.7 | 12.5 | |
+> **Correction (2026-12-21, same day):** the first version of this table compared this pull with last week's
+> pull. Those two 28-day windows overlap by three weeks, so the change is one week's swing, not period growth,
+> and it was presented as growth (+9.4%). The like-for-like comparison is the previous, non-overlapping 28 days
+> (25 Oct to 21 Nov), from the external SEO audit of the same date and re-pulled from GSC to confirm: **clicks +4.4%,
+> impressions +1.4%**. The "fewer impressions" reading below holds only against last week's pull.
 
-- **Mechanism:** fewer impressions with more clicks means the lost impressions were low-rank ones that never clicked.
+| Metric (28d to 19 Dec) | Now | Previous 28 days | Δ | Last week's pull | Δ |
+|---|---|---|---|---|---|
+| Clicks | 639 | 612 | **+4.4%** | 584 | +9.4% |
+| Impressions | 165,123 | 162,853 | +1.4% | 170,199 | -3.0% |
+| CTR | 0.39% | 0.38% | | 0.34% | |
+| Avg position | 12.7 | 11.2 | | 12.5 | |
+
+- **Mechanism (against last week's pull):** fewer impressions with more clicks means the lost impressions were low-rank ones that never clicked.
   The gain is concentrated: `/resources/best-cad-dispatch-software` +18 clicks, `/es` +16, `/resources/cctv-video-analytics` +8.
   That is 42 of the 55 extra clicks on three pages.
 - **CAD page (our 2027 priority):** 49 clicks at position 11.3 on 12,024 impressions. `911 cad systems` moved 25.6 → 18.4

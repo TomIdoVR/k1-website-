@@ -1,3 +1,26 @@
+## [v2.468] – 2026-12-21 — Lead counts no longer include our own tests; Spanish links, resources directory, sitemap dates and product price fixed
+
+**Fixed**
+- **Lead events inflated by our own tests (OPS-9).** GA4 and GTM loaded on every host, and the nightly e2e suite
+  submits both contact forms on production. In the 28 days to 19 Dec, GA4 recorded 150 key events but only 60 on
+  kabatone.com; 49 of the 54 Direct lead events there fall within two hours of a nightly test run (all 24 runs
+  matched), and the other 90 came from Vercel preview hosts. Analytics now loads only on kabatone.com
+  (`src/lib/analytics-host.ts`, used by `GoogleAnalytics`, `GoogleTagManager` and `trackLead`), and every e2e spec
+  imports `test` from `e2e/fixtures.ts`, which blocks the analytics hosts. History in GA4 is not rewritten.
+- **49 links to `/es/es/` 404s** on seven Spanish market guides (Austria, Belgium, Denmark, Finland, Norway,
+  Portugal, Turkey). They passed `/es/...` paths to the locale-aware `Link`, which adds `/es` itself.
+- **Resources directories now match the sitemap.** The Spanish page linked 35 of its 74 sitemap articles plus 112
+  noindexed market guides (and 26 duplicate cards); the English page linked 60 of 74. The sitemap page list moved
+  to `src/lib/site-pages.ts`; the directory shows every sitemap article (hand-written cards first, the rest built
+  from the page metadata) and lists noindexed market guides in a compact "More market guides" list below.
+- **Sitemap `lastModified` removed.** Every URL carried the build time, so the date was never reliable.
+- **SoftwareApplication offer removed.** It declared price 0 USD, which tells Google the products are free.
+- **Weekly report 2026-12-21 click growth corrected (PIPE-9):** +9.4% compared overlapping windows; the
+  like-for-like change on the previous 28 days is +4.4% (639 vs 612, re-pulled from Search Console).
+
+**Added**
+- e2e guards: both directories link every sitemap article; no `/es/es` links; no `<lastmod>` in the sitemap.
+
 ## [v2.467] – 2026-12-21 — Weekly SEO + GEO report 2026-12-21; last-week label fix in the comparison script
 
 **Added**

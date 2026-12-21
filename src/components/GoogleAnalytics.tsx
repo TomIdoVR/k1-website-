@@ -1,10 +1,18 @@
 'use client'
 
+import { useSyncExternalStore } from 'react'
 import Script from 'next/script'
+import { isProductionHost } from '@/lib/analytics-host'
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA4_ID || 'G-5MB9CK1FGS'
 
+const noSubscribe = () => () => {}
+
 export default function GoogleAnalytics() {
+  /* The hostname is known only in the browser; the server render says no. */
+  const enabled = useSyncExternalStore(noSubscribe, isProductionHost, () => false)
+  if (!enabled) return null
+
   return (
     <>
       {/* lazyOnload, not afterInteractive. Measured on mobile against the
