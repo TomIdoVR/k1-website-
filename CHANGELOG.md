@@ -1,3 +1,15 @@
+## [v2.469] – 2026-12-21 — Spanish demo hub translated; Claude GEO run 2 for 2026-12-21
+
+**Fixed**
+- **`/es/demo` was in English** (SEO audit 2026-12-21). The scenario hub's headline, intro, lifecycle stages,
+  scenario cards, module labels, buttons and footer now render in Spanish on `/es/demo`; `/demo` is unchanged.
+  The footer privacy link points to `/es/privacy` on the Spanish page. The five scenario simulators behind the hub
+  keep their English interface for now.
+
+**Added**
+- Claude's second GEO run for 2026-12-21 (`SEO/geo/geo-results.csv`, `geo-sources.csv`), run after the API credit
+  was topped up. It had stopped at question 10 this morning (OPS-7).
+
 ## [v2.468] – 2026-12-21 — Lead counts no longer include our own tests; Spanish links, resources directory, sitemap dates and product price fixed
 
 **Fixed**
