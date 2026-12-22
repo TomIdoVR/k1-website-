@@ -59,6 +59,7 @@ SCOPES = [
 from seo_weekly_agent import (  # noqa: E402
     expected_ctr, business_value, assign_cluster, query_intent, is_serp_polling,
 )
+from ga4_production import production_only  # noqa: E402  GA4 reports count kabatone.com only
 
 
 # ── Auth ─────────────────────────────────────────────────────────────────────
@@ -120,7 +121,7 @@ def pull_ga4(creds, days):
         FilterExpression, Filter,
     )
 
-    client = BetaAnalyticsDataClient(credentials=creds)
+    client = production_only(BetaAnalyticsDataClient(credentials=creds))
     cur = DateRange(start_date=f'{days}daysAgo', end_date='yesterday')
     prior = DateRange(start_date=f'{days * 2}daysAgo', end_date=f'{days + 1}daysAgo')
     by_sessions = [OrderBy(metric=OrderBy.MetricOrderBy(metric_name='sessions'), desc=True)]

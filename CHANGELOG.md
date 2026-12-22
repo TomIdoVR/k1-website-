@@ -1,3 +1,22 @@
+## [v2.470] – 2026-12-22 — Audit follow-ups: production-only GA4 reports, comparison links, C5 next step, real 404s
+
+**Fixed**
+- **Weekly reports counted preview-site traffic.** All GA4 queries in the four report scripts now filter to
+  kabatone.com (`scripts/ga4_production.py`). 28-day Direct sessions drop from 3,017 to 2,127; Organic barely moves.
+- **Paths with a file extension served the homepage with HTTP 200** (e.g. `/llms-full.txt`). The middleware skips
+  dotted paths, so they reached `[locale]` as a fake locale. The homepage route now returns 404 for any locale other
+  than en/es.
+- **11 of 22 comparison pages had no link from the site.** The resources directory now lists every `/vs/*` page in
+  the sitemap, EN and ES.
+- **GEO tracker missed K-Connect and K-Traffic** as Kabat One mentions.
+
+**Added**
+- Mexico market guide (EN/ES): "Next steps for your evaluation" links to K-Dispatch, the municipal CAD and
+  public-safety guides, C5 requirements, the 911 standard and the CAD comparison. It linked only to contact before.
+- Both C5 explainers: a buyer next step with two paths, "Evaluar mi centro de mando" (CAD 911 technical annex) and
+  "Ver cómo K-Dispatch coordina una llamada al 911", each tagged `data-cta` for separate counting.
+- e2e tests for dotted-path 404s, comparison coverage, the C5 next step and the Mexico guide links.
+
 ## [v2.469] – 2026-12-21 — Spanish demo hub translated; Claude GEO run 2 for 2026-12-21
 
 **Fixed**

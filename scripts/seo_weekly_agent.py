@@ -17,6 +17,8 @@ import subprocess
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ga4_production import production_only  # GA4 reports count kabatone.com only
 
 REPO_ROOT = Path(__file__).parent.parent
 SEO_SKILLS = Path.home() / '.claude' / 'skills' / 'seo' / 'scripts'
@@ -238,7 +240,7 @@ def pull_ga4(days):
     from google_auth import get_oauth_credentials
 
     creds = get_oauth_credentials(['https://www.googleapis.com/auth/analytics.readonly'])
-    client = BetaAnalyticsDataClient(credentials=creds)
+    client = production_only(BetaAnalyticsDataClient(credentials=creds))
 
     def run(req):
         return client.run_report(req)

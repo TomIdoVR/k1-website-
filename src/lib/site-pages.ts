@@ -272,5 +272,6 @@ export function sitemapResourcePaths(): string[] {
   return pages
     .filter(keepInSitemap)
     .map((p) => p.path)
-    .filter((path) => path.startsWith('/resources/'))
+    // Comparisons (/vs/*) count too: 11 of 22 had no link from any sitemap page (SEO audit 2026-12-21).
+    .filter((path) => path.startsWith('/resources/') || path.startsWith('/vs/'))
 }

@@ -67,10 +67,10 @@ test('sitemap URLs resolve (sampled)', async ({ request }) => {
 for (const locale of ['', '/es']) {
   test(`resources directory links every sitemap article (${locale || 'EN'})`, async ({ page, request }) => {
     const xml = await (await request.get('/sitemap.xml')).text()
-    const prefix = `https://kabatone.com${locale}/resources/`
+    const prefixes = ['resources', 'vs'].map((s) => `https://kabatone.com${locale}/${s}/`)
     const inSitemap = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
       .map((m) => m[1])
-      .filter((u) => u.startsWith(prefix))
+      .filter((u) => prefixes.some((prefix) => u.startsWith(prefix)))
       .map((u) => u.replace('https://kabatone.com', ''))
     expect(inSitemap.length).toBeGreaterThan(50)
     await page.goto(`${locale}/resources`)
@@ -93,4 +93,24 @@ test('Spanish pages never link to /es/es/', async ({ page }) => {
 test('sitemap does not claim every page changed today', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text()
   expect(xml).not.toContain('<lastmod>')
+})
+
+test('paths with a file extension 404 instead of serving the homepage', async ({ request }) => {
+  for (const path of ['/llms-full.txt', '/not-a-real-file.txt']) {
+    expect((await request.get(path)).status(), path).toBe(404)
+  }
+  expect((await request.get('/llms.txt')).status()).toBe(200)
+})
+
+test('C5 explainers offer a buyer next step', async ({ page }) => {
+  await page.goto('/es/resources/que-es-un-c5')
+  await expect(page.locator('a[data-cta="que-es-un-c5:evaluate"]')).toHaveAttribute('href', '/es/resources/anexo-tecnico-cad-911')
+  await expect(page.locator('a[data-cta="que-es-un-c5:product"]')).toHaveAttribute('href', '/es/k-dispatch')
+})
+
+test('Mexico market guide links to the product and the municipal guide', async ({ page }) => {
+  await page.goto('/resources/public-safety-software-mexico')
+  for (const href of ['/k-dispatch', '/resources/cad-software-municipios-mexico']) {
+    expect(await page.locator(`main a[href="${href}"]`).count(), href).toBeGreaterThan(0)
+  }
 })

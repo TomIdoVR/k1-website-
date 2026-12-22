@@ -14,6 +14,8 @@ Direct and Unassigned are left out: both carry the bot signature (~1 session/use
 import argparse, collections, json, subprocess, sys
 from datetime import date, timedelta
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ga4_production import production_only  # GA4 reports count kabatone.com only
 
 HELPERS = Path.home() / '.claude' / 'skills' / 'seo' / 'scripts'
 GSC_PROPERTY = 'https://kabatone.com/'
@@ -37,6 +39,7 @@ def pull_ga4(start, end):
     from google_auth import get_oauth_credentials
     client = BetaAnalyticsDataClient(credentials=get_oauth_credentials(
         ['https://www.googleapis.com/auth/analytics.readonly']))
+    client = production_only(client)
     rep = client.run_report(RunReportRequest(
         property=GA4_PROPERTY, date_ranges=[DateRange(start_date=start, end_date=end)],
         dimensions=[Dimension(name='date'), Dimension(name='sessionDefaultChannelGroup')],

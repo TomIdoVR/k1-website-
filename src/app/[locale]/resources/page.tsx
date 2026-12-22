@@ -26,7 +26,9 @@ function cardFromMetadata(path: string, es: boolean): Card | null {
   ) as { title: string; description: string } | undefined
   if (!entry) return null
   const slug = path.replace('/resources/', '')
-  const category = slug.startsWith('public-safety-software-')
+  const category = path.startsWith('/vs/')
+    ? es ? 'Comparativa' : 'Comparison'
+    : slug.startsWith('public-safety-software-')
     ? es ? 'Guía de País' : 'Market Guide'
     : /^(best-|.*-alternatives$|.*-vs-)/.test(slug)
       ? es ? 'Comparativa' : 'Comparison'

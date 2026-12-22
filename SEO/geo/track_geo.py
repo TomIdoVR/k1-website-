@@ -86,7 +86,8 @@ COMPETITORS = ['genetec', 'milestone', 'motorola', 'avigilon', 'verkada', 'fusus
                'zetron', 'versaterm', 'spillman']
 
 # KabatOne's product names count as being named; the domain alone does not.
-_NAMED = re.compile(r'\bkabat\s?one\b|\bk-dispatch\b|\bk-safety\b|\bk-video\b', re.I)
+# K-Connect and K-Traffic added 2026-12-21 (SEO audit): a standalone product mention is a mention.
+_NAMED = re.compile(r'\bkabat\s?one\b|\bk-dispatch\b|\bk-safety\b|\bk-video\b|\bk-connect\b|\bk-traffic\b', re.I)
 _PROMPT = '{q} Recommend specific vendors/products and cite sources.'
 
 RESULT_FIELDS = ['date', 'engine', 'block', 'query', 'named_in_answer', 'in_source_set',

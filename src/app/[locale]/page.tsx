@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { routing } from '@/i18n/routing'
 import { generatePageMetadata } from '@/lib/metadata'
 import HomeComposition from '@/components/hero-lab/HomeComposition'
 
@@ -26,5 +28,9 @@ export default async function HomePage({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
+  /* The middleware skips any path containing a dot, so /llms-full.txt or /foo.txt
+     reached this route with locale "foo.txt" and served the homepage with HTTP 200
+     (a soft 404; SEO audit 2026-12-21). Only real locales render the homepage. */
+  if (!(routing.locales as readonly string[]).includes(locale)) notFound()
   return <HomeComposition es={locale === 'es'} />
 }

@@ -28,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from seo_weekly_agent import expected_ctr, business_value, query_intent, assign_cluster  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ga4_production import production_only  # GA4 reports count kabatone.com only
 
 MOVER_MIN_DELTA = 1.5
 MOVER_MIN_IMPR = 50
@@ -305,7 +307,7 @@ def ga4_detail(days=28):
 
         creds = get_oauth_credentials(
             ['https://www.googleapis.com/auth/analytics.readonly'])
-        client = BetaAnalyticsDataClient(credentials=creds)
+        client = production_only(BetaAnalyticsDataClient(credentials=creds))
 
         def run(dims, start, end, limit=200):
             req = RunReportRequest(
