@@ -30,24 +30,27 @@ export async function generateMetadata({
 /* ── data ── */
 
 const MODULES = [
-  { icon: 'videocam', label: 'Video & Analytics' },
-  { icon: 'emergency', label: '911 & Dispatch' },
-  { icon: 'event', label: 'Event Management' },
-  { icon: 'map', label: 'GIS' },
-  { icon: 'hub', label: 'Integrations' },
-  { icon: 'smartphone', label: 'Responder Apps' },
-  { icon: 'shield', label: 'Citizen Safety' },
-  { icon: 'psychology', label: 'AI Engine' },
-  { icon: 'bar_chart', label: 'BI' },
+  { icon: 'videocam', label: 'Video & Analytics', labelEs: 'Video y Analítica' },
+  { icon: 'emergency', label: '911 & Dispatch', labelEs: '911 y Despacho' },
+  { icon: 'event', label: 'Event Management', labelEs: 'Gestión de Eventos' },
+  { icon: 'map', label: 'GIS', labelEs: 'GIS' },
+  { icon: 'hub', label: 'Integrations', labelEs: 'Integraciones' },
+  { icon: 'smartphone', label: 'Responder Apps', labelEs: 'Apps para Respondientes' },
+  { icon: 'shield', label: 'Citizen Safety', labelEs: 'Seguridad Ciudadana' },
+  { icon: 'psychology', label: 'AI Engine', labelEs: 'Motor de IA' },
+  { icon: 'bar_chart', label: 'BI', labelEs: 'BI' },
 ]
 
 const LIFECYCLE = ['DETECT', 'UNDERSTAND', 'DECIDE', 'ACT', 'LEARN'] as const
+const LIFECYCLE_ES = ['DETECTAR', 'COMPRENDER', 'DECIDIR', 'ACTUAR', 'APRENDER'] as const
 
 const SCENARIOS = [
   {
     num: '01',
     title: 'STOLEN VEHICLE',
     desc: 'LPR detection · AI verification · unit dispatch',
+    titleEs: 'VEHÍCULO ROBADO',
+    descEs: 'Detección LPR · verificación con IA · despacho de unidades',
     image: '/demo/hub/scenario-01.jpg',
     href: '/demo/lpr',
     live: true,
@@ -56,6 +59,8 @@ const SCENARIOS = [
     num: '02',
     title: 'VIOLENCE DETECTION',
     desc: 'AI video analytics · threat assessment · response',
+    titleEs: 'DETECCIÓN DE VIOLENCIA',
+    descEs: 'Analítica de video con IA · evaluación de amenaza · respuesta',
     image: '/demo/hub/scenario-02.jpg',
     href: '/demo/violence',
     live: true,
@@ -64,6 +69,8 @@ const SCENARIOS = [
     num: '03',
     title: '911 MEDICAL EMERGENCY',
     desc: 'Call intake · geo-location · priority dispatch',
+    titleEs: 'EMERGENCIA MÉDICA 911',
+    descEs: 'Recepción de llamada · geolocalización · despacho prioritario',
     image: '/demo/hub/scenario-03.jpg',
     href: '/demo/medical',
     live: true,
@@ -72,6 +79,8 @@ const SCENARIOS = [
     num: '04',
     title: 'SCHOOL PANIC BUTTON',
     desc: 'Instant lockdown · camera sweep · responder brief',
+    titleEs: 'BOTÓN DE PÁNICO ESCOLAR',
+    descEs: 'Cierre inmediato · barrido de cámaras · informe para respondientes',
     image: '/demo/hub/scenario-04.jpg',
     href: '/demo/school',
     live: true,
@@ -80,6 +89,8 @@ const SCENARIOS = [
     num: '05',
     title: 'ACCESS CONTROL',
     desc: 'Face recognition · watchlist match · gate denial',
+    titleEs: 'CONTROL DE ACCESO',
+    descEs: 'Reconocimiento facial · coincidencia en lista de vigilancia · acceso denegado',
     image: '/demo/hub/scenario-05.jpg',
     href: '/demo/access-control',
     live: true,
@@ -90,6 +101,7 @@ const SCENARIOS = [
 
 export default async function DemoHubPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
+  const es = locale === 'es'
   return (
     <div
       style={{
@@ -151,7 +163,7 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
                 paddingBottom: 4,
               }}
             >
-              Scenarios
+              {es ? 'Escenarios' : 'Scenarios'}
             </span>
           </nav>
         </div>
@@ -179,14 +191,14 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
               marginBottom: 16,
             }}
           >
-            THE UNIFIED OPERATING SYSTEM{' '}
+            {es ? 'EL SISTEMA OPERATIVO UNIFICADO' : 'THE UNIFIED OPERATING SYSTEM'}{' '}
             <span
               style={{
                 color: '#adc6ff',
                 textShadow: '0 0 30px rgba(173,198,255,0.25)',
               }}
             >
-              FOR PUBLIC SAFETY
+              {es ? 'PARA LA SEGURIDAD PÚBLICA' : 'FOR PUBLIC SAFETY'}
             </span>
           </h1>
           <p
@@ -199,7 +211,9 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
               lineHeight: 1.6,
             }}
           >
-            Detect, understand, decide, act, and learn — all from a single command centre. No vendor fragmentation. No delayed response.
+            {es
+              ? 'Detecta, comprende, decide, actúa y aprende desde un solo centro de mando. Sin fragmentación de proveedores. Sin retrasos en la respuesta.'
+              : 'Detect, understand, decide, act, and learn — all from a single command centre. No vendor fragmentation. No delayed response.'}
           </p>
         </section>
 
@@ -215,7 +229,9 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
               marginBottom: 16,
             }}
           >
-            Incident Lifecycle — every scenario follows these five stages
+            {es
+              ? 'Ciclo de vida del incidente: cada escenario sigue estas cinco etapas'
+              : 'Incident Lifecycle — every scenario follows these five stages'}
           </p>
           <div
             className="scrollbar-hide"
@@ -268,7 +284,7 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
                       whiteSpace: 'nowrap',
                     }}
                   >
-                    {stage}
+                    {es ? LIFECYCLE_ES[i] : stage}
                   </span>
                 </div>
                 {/* Connector arrow */}
@@ -367,7 +383,7 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
                       color: '#adc6ff',
                     }}
                   >
-                    Scenario {s.num}
+                    {es ? 'Escenario' : 'Scenario'} {s.num}
                   </span>
                   <h3
                     style={{
@@ -380,7 +396,7 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
                       textShadow: '0 1px 4px rgba(0,0,0,0.6)',
                     }}
                   >
-                    {s.title}
+                    {es ? s.titleEs : s.title}
                   </h3>
                   <p
                     style={{
@@ -391,7 +407,7 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
                       marginTop: 2,
                     }}
                   >
-                    {s.desc}
+                    {es ? s.descEs : s.desc}
                   </p>
                   <div
                     style={{
@@ -405,7 +421,7 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
                       color: s.live ? '#adc6ff' : '#7a8ea0',
                     }}
                   >
-                    {s.live ? 'START' : 'COMING SOON'}
+                    {s.live ? (es ? 'INICIAR' : 'START') : es ? 'PRÓXIMAMENTE' : 'COMING SOON'}
                     {s.live && (
                       <span
                         className="material-symbols-outlined group-hover:translate-x-1"
@@ -448,7 +464,9 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
               marginBottom: 12,
             }}
           >
-            Platform Modules — the building blocks powering every scenario
+            {es
+              ? 'Módulos de la plataforma: los componentes detrás de cada escenario'
+              : 'Platform Modules — the building blocks powering every scenario'}
           </p>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 'max-content' }}>
             {MODULES.map((m) => (
@@ -472,7 +490,7 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
                 <span className="material-symbols-outlined" style={{ color: '#adc6ff', fontSize: 20 }}>
                   {m.icon}
                 </span>
-                {m.label}
+                {es ? m.labelEs : m.label}
               </div>
             ))}
           </div>
@@ -504,14 +522,16 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
           }}
         >
           <span style={{ color: '#475569' }}>
-            © 2025 Kabat One Command &amp; Control. All Systems Operational.
+            {es
+              ? '© 2025 Kabat One Command & Control. Todos los sistemas en operación.'
+              : '© 2025 Kabat One Command & Control. All Systems Operational.'}
           </span>
           <div style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
             <Link
-              href="/privacy"
+              href={es ? '/es/privacy' : '/privacy'}
               style={{ color: '#475569', textDecoration: 'none', transition: 'color 0.2s' }}
             >
-              Privacy Protocol
+              {es ? 'Protocolo de privacidad' : 'Privacy Protocol'}
             </Link>
             <span style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#adc6ff' }}>
               <span
@@ -523,7 +543,7 @@ export default async function DemoHubPage({ params }: { params: Promise<{ locale
                   animation: 'pulse 2s infinite',
                 }}
               />
-              System Status
+              {es ? 'Estado del sistema' : 'System Status'}
             </span>
           </div>
         </div>
