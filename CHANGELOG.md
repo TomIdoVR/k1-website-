@@ -1,3 +1,19 @@
+## [v2.470] – 2026-12-21 — Weekly SEO report 2026-12-21
+
+**Changed**
+- **`SEO/weekly-report-2026-12-21.md`, evening revision** (scheduled analyst, 22:13 ET). The 28-day GA4 figures were
+  re-pulled by hostname: 884 of 4,129 sessions and 90 of 153 key events were on preview sites or localhost. The Slack
+  brief's "Direct +40%" headline is 741 of the 864 added sessions from those hosts; Direct on kabatone.com rose 6%.
+  Organic and AI Assistant traffic are unaffected. Claude's GEO run 2 (PR #83) is included: 13 of 60, mean 14.5, flat
+  on last week. `cctv video analytics` is shown as excluded again (answer on the results page, refuted 11-30 and
+  12-07). The Slack brief's +0.3% clicks is reconciled: tonight's data gives +3.7% for the same window. Charts redrawn
+  by `scripts/seo_charts.py` with the week ending 12-20.
+- `SEO/carry-over.md`: new PIPE-10 (GA4 pulls have no hostname filter) and OPS-10 (the scheduled analyst re-ran a
+  week that had already been reported by hand). OPS-7 moved to watching (credit topped up); OPS-8 and GEO-5 updated.
+- `SEO/outcomes.csv`: OUT-6 (v2.468 analytics gating, check 2027-01-04) and OUT-7 (v2.468 resources directories,
+  check 2027-01-18). No row was due ungraded.
+- Version is v2.470 because the open PR #83 already uses v2.469.
+
 ## [v2.468] – 2026-12-21 — Lead counts no longer include our own tests; Spanish links, resources directory, sitemap dates and product price fixed
 
 **Fixed**
