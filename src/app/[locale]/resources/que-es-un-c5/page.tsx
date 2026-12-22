@@ -4,6 +4,7 @@ import { articleSchema, faqPageSchema, breadcrumbSchema } from '@/lib/schema'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CTASection from '@/components/CTASection'
+import ProcurementNextStep from '@/components/ProcurementNextStep'
 import CadLeadForm from '@/components/CadLeadForm'
 import CadVendorFacts from '@/components/CadVendorFacts'
 import { Link } from '@/i18n/navigation'
@@ -187,6 +188,8 @@ export default async function QueEsUnC5Page({ params }: { params: Promise<{ loca
             ))}
           </div>
         </section>
+
+        <ProcurementNextStep es={es} source="que-es-un-c5" />
 
         {/* How it works */}
         <section style={{ background: '#0c1526', padding: '60px 24px' }}>

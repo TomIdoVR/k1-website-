@@ -4,6 +4,7 @@ import { articleSchema, faqPageSchema, breadcrumbSchema } from '@/lib/schema'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CTASection from '@/components/CTASection'
+import ProcurementNextStep from '@/components/ProcurementNextStep'
 import CadLeadForm from '@/components/CadLeadForm'
 import CadVendorFacts from '@/components/CadVendorFacts'
 import { Link } from '@/i18n/navigation'
@@ -403,6 +404,8 @@ export default async function C5CommandCentersPage({ params }: { params: Promise
             ))}
           </div>
         </section>
+
+        <ProcurementNextStep es={es} source="how-c5-command-centers-work" />
 
         {/* -- SECTION: The Role of Software Platforms -- */}
         <section style={{ maxWidth: '820px', margin: '0 auto', padding: '0 40px 48px' }}>

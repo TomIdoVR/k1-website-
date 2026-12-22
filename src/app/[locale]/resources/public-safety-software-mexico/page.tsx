@@ -3,6 +3,7 @@ import { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import CTASection from '@/components/CTASection'
+import { Link } from '@/i18n/navigation'
 import { articleSchema, faqPageSchema, breadcrumbSchema } from '@/lib/schema'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -311,6 +312,32 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Related: products, municipal guide and comparisons (SEO audit 2026-12-21:
+            this guide linked only to contact in its main content). */}
+        <section style={{ background: '#f9fafb', padding: '48px 24px' }}>
+          <div style={{ maxWidth: 896, margin: '0 auto' }}>
+            <h2 style={{ fontSize: 24, fontWeight: 700, color: '#111827', margin: '0 0 24px' }}>
+              {es ? 'Siguientes pasos para su evaluación' : 'Next steps for your evaluation'}
+            </h2>
+            <ul style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', listStyle: 'none', padding: 0, margin: 0 }}>
+              {[
+                { href: '/k-dispatch', label: es ? 'K-Dispatch: CAD y despacho 911' : 'K-Dispatch: CAD and 911 dispatch' },
+                { href: '/resources/cad-software-municipios-mexico', label: es ? 'Software CAD para municipios de México' : 'CAD software for Mexican municipalities' },
+                { href: '/resources/public-safety-software-municipalities-mexico', label: es ? 'Seguridad pública para municipios de México' : 'Public safety software for Mexican municipalities' },
+                { href: '/resources/c5-command-centers-mexico-2026', label: es ? 'Plataforma para C5: qué debe tener el software' : 'C5 platform: software requirements' },
+                { href: '/resources/norma-tecnica-911', label: es ? 'Norma Técnica 9-1-1: requisitos del CAD' : 'Mexico 911 Standard: CAD requirements' },
+                { href: '/resources/best-cad-dispatch-software', label: es ? 'Comparativa: mejores software CAD' : 'Comparison: best CAD dispatch software' },
+              ].map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} style={{ display: 'block', borderRadius: 8, border: '1px solid #e5e7eb', background: '#fff', padding: '12px 16px', color: '#166534', fontWeight: 500, textDecoration: 'none' }}>
+                    {label} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
