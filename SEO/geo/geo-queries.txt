@@ -99,3 +99,24 @@ software de despacho 911 para provincias y municipios en Argentina
 software de despacho de emergencias para Guatemala, Honduras y El Salvador
 software de videovigilancia y despacho para municipios en Ecuador
 mejor plataforma de seguridad ciudadana para municipios en Latinoamérica
+
+# ── G. Spanish CAD questions asked from Mexico (added 2026-12-23) ──
+#   Asked from Mexico City (track_geo.PLACES): without a location most of these read 0. Does NOT feed
+#   the legacy line or the trend chart.
+mejores sistemas de despacho 911
+Soy director de un centro de atención de emergencias 911 estatal; ¿qué empresas ofrecen software de despacho con recomendación automática de unidades?
+Coordino la modernización del C4 de un municipio mediano en México; ¿qué proveedores de CAD se integran con nuestros radios y sistema 911 actuales?
+Soy jefe de tecnología de una secretaría de seguridad estatal; ¿qué empresas pueden reemplazar nuestro sistema de despacho antiguo sin detener la operación?
+Soy responsable de compras de un gobierno estatal; ¿qué empresas venden plataformas 911 con auditoría completa de llamadas y despachos?
+¿Cuáles son las alternativas a Motorola Solutions para software de despacho 911?
+¿Qué alternativas hay a Genetec para centros de mando de seguridad pública?
+¿Cuáles son las alternativas a Hexagon para software de seguridad pública y gestión de incidentes?
+
+# ── H. United States CAD buyer questions (added 2026-12-23) ──
+#   Asked from the US (track_geo.PLACES). Does NOT feed the legacy line or the trend chart.
+911 dispatch software with multilingual support for Spanish-speaking callers
+CAD vendors with an AI assistant for 911 call takers and dispatchers
+unified platform for 911 dispatch, live video and sensors for a US city
+on-premise or hybrid CAD software vendors for county 911 centers
+We are a mid-size US city replacing a legacy CAD system. Which vendors should we shortlist?
+new computer aided dispatch vendors entering the US market

@@ -588,8 +588,17 @@ def outcomes(live=True):
                 now, as_of = _geo_named_mean(geo, block=r['target'])
             elif t == 'geo_engine':
                 now, as_of = _geo_named_mean(geo, engine=r['target'])
+            elif t == 'geo_query':       # one buyer question, percent named; graded by geo_gaps.py
+                import geo_gaps
+                now, as_of = geo_gaps.current(r['target'])
         due = not graded and r['check_after'] <= today
-        out.append(dict(r, now=now, as_of=as_of or '', graded=graded, due=due))
+        note = ''
+        if t == 'geo_query' and not graded:
+            rows_ = geo_gaps.load()
+            g = geo_gaps.grade(rows_, r, {x['target'] for x in rows if x['target_type'] == t},
+                               geo_gaps.live_since(r))
+            note, due = geo_gaps.describe(g), g['suggest'] in geo_gaps.VERDICTS
+        out.append(dict(r, now=now, as_of=as_of or '', graded=graded, due=due, grade=note))
     return {'available': True, 'rows': out, 'errors': errors,
             'due': [o for o in out if o['due']],
             'open': [o for o in out if not o['graded']]}
@@ -1096,6 +1105,8 @@ def render(d):
             else:
                 now = '—' if o['now'] is None else f"{o['now']} ({o['as_of']})"
                 status = '⏰ **due — grade it**' if o['due'] else 'waiting'
+                if o.get('grade'):
+                    status += f". {o['grade']}"
             a(f"| {o['id']} | {o['change'][:48]} | {o['target_type']} `{tgt}` · {o['metric']} | "
               f"{o['expected']} | {o['baseline']} | {now} | {o['check_after']} | {status} |")
         for e in oc['errors']:

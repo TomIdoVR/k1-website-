@@ -88,6 +88,22 @@ COMPETITORS = ['genetec', 'milestone', 'motorola', 'avigilon', 'verkada', 'fusus
 # KabatOne's product names count as being named; the domain alone does not.
 # K-Connect and K-Traffic added 2026-12-21 (SEO audit): a standalone product mention is a mention.
 _NAMED = re.compile(r'\bkabat\s?one\b|\bk-dispatch\b|\bk-safety\b|\bk-video\b|\bk-connect\b|\bk-traffic\b', re.I)
+# A Spanish question asked from nowhere is answered for nowhere. 2026-12-23, three
+# questions: ChatGPT named us 0 of 30 without a location and 12 of 18 from Mexico City; Gemini 3 of 30
+# and 14 of 18. Block G is therefore asked from Mexico. A-F stay as they were: moving them would break
+# their trend, so read Spanish questions in D and E that name no country as a low estimate.
+PLACES = {'G': 'MX', 'H': 'US'}
+_LOCATION = {'MX': {'type': 'approximate', 'country': 'MX', 'city': 'Mexico City', 'region': 'Mexico City',
+                    'timezone': 'America/Mexico_City'},
+             'US': {'type': 'approximate', 'country': 'US'}}
+_IN_WORDS = {'MX': ' Estoy en México.', 'US': ' I am in the United States.', '': ''}
+
+
+def _ask_text(q, place):
+    """Gemini and Perplexity get the location in words; Claude and OpenAI have a setting for it."""
+    return _PROMPT.format(q=q + _IN_WORDS[place])
+
+
 _PROMPT = '{q} Recommend specific vendors/products and cite sources.'
 
 RESULT_FIELDS = ['date', 'engine', 'block', 'query', 'named_in_answer', 'in_source_set',
@@ -318,7 +334,7 @@ def make_claude(model):
     # pinned -- ANTHROPIC_BASE_URL may point at the local headroom proxy on purpose.
     client = anthropic.Anthropic(api_key=key, timeout=120.0, max_retries=2)
 
-    def ask(q):
+    def ask(q, place=''):
         try:
             # GEO-10: streamed on purpose. The local proxy caches non-streaming responses for an
             # hour keyed on (messages, model), so run 2 replayed run 1 verbatim (same message id,
@@ -326,7 +342,8 @@ def make_claude(model):
             # cache and still routes through the proxy; the prompt is unchanged.
             with client.messages.stream(
                     model=model, max_tokens=1024,
-                    tools=[{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': 3}],
+                    tools=[{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': 3,
+                            **({'user_location': _LOCATION[place]} if place else {})}],
                     messages=[{'role': 'user', 'content': _PROMPT.format(q=q)}]) as stream:
                 resp = stream.get_final_message()
         except Exception as e:
@@ -354,11 +371,11 @@ def make_openai(model):
     import openai
     client = openai.OpenAI(api_key=key, timeout=240.0, max_retries=1)
 
-    def ask(q):
+    def ask(q, place=''):
         try:
             # Sources are returned only when asked for; without `include`, in_source_set
             # was always N for OpenAI (verified 2026-10-12: 0 sources vs 160 with it).
-            resp = client.responses.create(model=model, tools=[{'type': 'web_search'}],
+            resp = client.responses.create(model=model, tools=[{'type': 'web_search', **({'user_location': _LOCATION[place]} if place else {})}],
                                            include=['web_search_call.action.sources'],
                                            reasoning={'effort': 'low'},   # default effort timed out 3 of 10 at 120s
                                            input=_PROMPT.format(q=q))
@@ -390,8 +407,8 @@ def make_perplexity(model):
     if not key:
         return None
 
-    def ask(q):
-        body = json.dumps({'preset': model, 'input': _PROMPT.format(q=q)})
+    def ask(q, place=''):
+        body = json.dumps({'preset': model, 'input': _ask_text(q, place)})
         req = urllib.request.Request('https://api.perplexity.ai/v1/agent',
                                      data=body.encode(), method='POST',
                                      headers={'Authorization': f'Bearer {key}',
@@ -424,8 +441,8 @@ def make_gemini(model):
     if not key:
         return None
 
-    def ask(q):
-        body = json.dumps({'model': model, 'input': _PROMPT.format(q=q),
+    def ask(q, place=''):
+        body = json.dumps({'model': model, 'input': _ask_text(q, place),
                            'tools': [{'type': 'google_search'}]})
         req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions',
                                      data=body.encode(), method='POST',
@@ -464,12 +481,26 @@ def make_gemini(model):
 
 ENGINES = {'claude': make_claude, 'openai': make_openai, 'perplexity': make_perplexity,
            'gemini': make_gemini}
+# One definition of the model per engine: deep_sample.py must ask the same models as the weekly run.
+MODELS = {'claude': 'claude-sonnet-4-6', 'openai': 'gpt-6.1-terra', 'gemini': 'gemini-3.8-flash',
+          'perplexity': 'fast'}
 KEY_FILES = {'claude': 'anthropic-api-key', 'openai': 'openai-api-key',
              'perplexity': 'perplexity-api-key', 'gemini': 'gemini-api-key'}
 
 
+def ask_checked(ask, q, place='', tries=3):
+    """Ask, and ask again if the reply is empty or cut off. An empty reply is a failed call; scoring
+    it as "not named" would quietly lower our numbers."""
+    for _ in range(tries):
+        text, urls = ask(q, place)
+        if len((text or '').strip()) >= 40:
+            return text, urls
+    raise RuntimeError('empty answer')
+
+
 def classify(text, urls):
-    named = bool(_NAMED.search(text or ''))
+    # A link is a source, not a mention: "([kabatone.com](https://...))" must not count as named.
+    named = bool(_NAMED.search(re.sub(r'https?://\S+|\b(www\.)?kabatone\.com\S*', '', text or '', flags=re.I)))
     hits = [u for u in urls if 'kabatone.com' in (u or '').lower()]
     low = (text or '').lower()
     comps = sorted({c for c in COMPETITORS if re.search(rf'\b{re.escape(c)}\b', low)})
@@ -480,10 +511,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--engines', default='claude,openai,gemini,perplexity')
     ap.add_argument('--blocks', default='', help='e.g. D or A,B,C (default: all)')
-    ap.add_argument('--model', default='claude-sonnet-4-6', help='Claude model')
-    ap.add_argument('--openai-model', default='gpt-6.1-terra')  # gpt-5-mini retired 2026-12-11 (GEO-11); terra ~$0.025/answer measured 2026-12-14
-    ap.add_argument('--gemini-model', default='gemini-3.8-flash')
-    ap.add_argument('--perplexity-model', default='fast', help='Agent API preset')
+    ap.add_argument('--model', default=MODELS['claude'], help='Claude model')
+    ap.add_argument('--openai-model', default=MODELS['openai'])  # gpt-5-mini retired 2026-12-11 (GEO-11); terra ~$0.025/answer measured 2026-12-14
+    ap.add_argument('--gemini-model', default=MODELS['gemini'])
+    ap.add_argument('--perplexity-model', default=MODELS['perplexity'], help='Agent API preset')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--no-write', action='store_true')
     ap.add_argument('--runs', type=int, default=2, help='samples per query per engine (GEO-8)')
@@ -555,7 +586,7 @@ def main():
             searches0, spent0 = getattr(ask, 'searches', 0), getattr(ask, 'spent', 0)
             for i, (block, q) in enumerate(queries):
                 try:
-                    text, urls = ask(q)
+                    text, urls = ask_checked(ask, q, PLACES.get(block, ''))
                 except FatalEngineError as e:
                     print(f'  [FATAL] {str(e)[:200]}\n  Aborting {name}: applies to every remaining query.')
                     failed += len(queries) - i

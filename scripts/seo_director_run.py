@@ -37,6 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from claude_headless import CLAUDE, KEYCHAIN_SERVICE, auth_ok, env as claude_env  # noqa: E402
+import codex_headless  # noqa: E402
 
 JOB_REPO = Path.home() / 'dev' / 'k1-website'           # the data jobs' checkout (stays on main)
 WORKTREE = Path.home() / 'dev' / 'k1-director'
@@ -186,6 +187,21 @@ Trend charts: {chart_line}
 Also: grade every outcome-ledger row that seo_diff marks as due."""
 
 
+def second_opinion(date):
+    """Codex reads the finished report and argues with it. Goes into the PR text for Omer, not into
+    the report: the analyst owns the plan, this is the other view. Never blocks the run."""
+    out, err = codex_headless.codex(
+        f'Read SEO/weekly-report-{date}.md, written by another AI, and check it against the data files '
+        'it cites. Is the number one action the right one? What did it miss, overstate or get wrong? '
+        'Give file and figure for every objection. If it is sound, say so briefly instead of inventing '
+        'faults. answer = your verdict in at most four sentences.', codex_headless.OPINION, WORKTREE)
+    if not out:
+        log(f'codex second opinion: {err}')
+        return f'\n**Second opinion (Codex):** did not run ({err[:120]})\n'
+    return (f"\n**Second opinion (Codex, {out['confidence']} confidence):** {out['answer']}\n\n"
+            f"Strongest objection: {out['strongest_objection']}\n")
+
+
 def gh_account_ok():
     out = sh([GH, 'auth', 'status', '--active'], cwd=WORKTREE)
     return EXPECTED_GH_ACCOUNT in (out.stdout + out.stderr)
@@ -301,6 +317,7 @@ def main():
             f"- Data jobs: GEO latest {pre['geo_latest']}, traffic snapshot "
             f"{'yes' if pre['traffic_ok'] else 'MISSING'}, keyword snapshot {'yes' if pre['keywords_ok'] else 'MISSING'}\n"
             + (f'- Files the analyst changed outside its allowed paths (not committed): {stray}\n' if stray else '')
+            + second_opinion(date)
             + '\nScheduled Monday director run. Nothing in this PR changes the site; merging it '
               'records the report, carry-over and outcome grades. Actions in the plan need their '
               'own approval.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)')
