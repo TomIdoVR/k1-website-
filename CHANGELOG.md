@@ -1,3 +1,10 @@
+## [v2.472] – 2026-12-23 — Genetec alternatives page answers the buyer's exact question
+
+**Changed**
+- Target question: "¿Qué alternativas hay a Genetec para centros de mando de seguridad pública?". Named in 4 of 20 AI answers before this change.
+- Assistants read Kabat One in 11 of 20 answers but named it in only 4, mostly after reading the homepage, while the page that answers this question had no observed reads. It now opens with the buyer's exact question, names Kabat One and K-Dispatch in the first two sentences and says who each competitor suits, and /vs/genetec now links to it.
+- Graded in 6 weeks against untouched questions (OUT-6).
+
 ## [v2.471] – 2026-12-23 — GEO agent, with Codex as the independent second opinion
 
 **Added**

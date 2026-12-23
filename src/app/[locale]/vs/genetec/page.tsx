@@ -456,6 +456,15 @@ export default async function VsGenetecPage({
               {es ? 'Artículos Relacionados' : 'Related Resources'}
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <Link href="/resources/genetec-alternatives" style={{
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                padding: '16px 20px', borderRadius: '8px',
+                border: '1px solid var(--border)', textDecoration: 'none',
+                color: 'var(--dim)', fontSize: '15px',
+              }}>
+                <span>{es ? 'Alternativas a Genetec para centros de mando de seguridad pública' : 'Genetec Alternatives for Public Safety Command Centers'}</span>
+                <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
+              </Link>
               <Link href="/resources/psim-vs-unified-platform" style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                 padding: '16px 20px', borderRadius: '8px',
