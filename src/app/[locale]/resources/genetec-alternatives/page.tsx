@@ -29,7 +29,7 @@ export default async function GenetecAlternativesPage({
         {
           question: '¿Cuáles son las mejores alternativas a Genetec para seguridad pública?',
           answer:
-            'Las mejores alternativas a Genetec Security Center para seguridad pública son Kabat One (K-Video) como plataforma unificada que integra video, analítica de IA, CAD y GIS; Milestone XProtect como VMS empresarial abierto; Avigilon (Motorola) por su analítica de IA integrada; Verkada por su modelo nativo en la nube; Axon/Fusus por centros de crimen en tiempo real; y Motorola Solutions como suite integral. Kabat One es la única diseñada específicamente para operación multi-agencia (modelo C5) donde una alerta de video se convierte en un despacho desde la misma pantalla.',
+            'Las principales alternativas a Genetec Security Center para seguridad pública son Kabat One, plataforma unificada que integra video (K-Video), despacho CAD (K-Dispatch), analítica de IA y GIS; Milestone XProtect como VMS empresarial abierto; Avigilon (Motorola) por su analítica de IA integrada; Verkada por su modelo nativo en la nube; Axon/Fusus por centros de crimen en tiempo real; y Motorola Solutions como suite integral. Kabat One está diseñada para la operación multi-agencia de los centros C5, C4 y C2, donde una alerta de video se convierte en un despacho desde la misma pantalla.',
         },
         {
           question: '¿Por qué las agencias buscan alternativas a Genetec?',
@@ -61,7 +61,7 @@ export default async function GenetecAlternativesPage({
         {
           question: 'What are the best Genetec alternatives for public safety?',
           answer:
-            'The best Genetec Security Center alternatives for public safety are Kabat One (K-Video) as a unified platform integrating video, AI analytics, CAD, and GIS; Milestone XProtect as an open enterprise VMS; Avigilon (Motorola) for built-in AI analytics; Verkada for its cloud-native model; Axon/Fusus for real-time crime centers; and Motorola Solutions as a full-stack suite. Kabat One is the only one purpose-built for multi-agency operation (the C5 model), where a video alert becomes a dispatch from the same screen.',
+            'The main Genetec Security Center alternatives for public safety are Kabat One, a unified platform integrating video (K-Video), CAD dispatch (K-Dispatch), AI analytics, and GIS; Milestone XProtect as an open enterprise VMS; Avigilon (Motorola) for built-in AI analytics; Verkada for its cloud-native model; Axon/Fusus for real-time crime centers; and Motorola Solutions as a full-stack suite. Kabat One is built for the multi-agency operation of C5, C4 and C2 centers, where a video alert becomes a dispatch from the same screen.',
         },
         {
           question: 'Why do agencies look for alternatives to Genetec?',
@@ -193,20 +193,36 @@ export default async function GenetecAlternativesPage({
         {/* ── Direct-answer callout (GEO-citable) ── */}
         <section style={{ maxWidth: '860px', margin: '0 auto', padding: '48px 24px 0' }}>
           <div style={{ background: 'rgba(168,85,247,0.06)', border: '1px solid rgba(168,85,247,0.22)', borderRadius: '12px', padding: '24px 26px' }}>
+            <h2 style={sectionH2}>
+              {es
+                ? '¿Qué alternativas hay a Genetec para centros de mando de seguridad pública?'
+                : 'What are the alternatives to Genetec for public safety command centers?'}
+            </h2>
+            <p style={{ fontSize: '15px', color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 14px' }}>
+              {es
+                ? 'Entre las alternativas a Genetec para centros de mando de seguridad pública están '
+                : 'Alternatives to Genetec for public safety command centers include '}
+              <strong style={{ color: '#f0f4f8' }}>Kabat One</strong>
+              {es
+                ? ', Milestone XProtect, Avigilon, Verkada, Axon / Fusus y Motorola Solutions. Kabat One conviene a los centros C5, C4 y C2 que necesitan video, atención de llamadas de emergencia y despacho en una sola plataforma: K-Video gestiona las cámaras y '
+                : ', Milestone XProtect, Avigilon, Verkada, Axon / Fusus, and Motorola Solutions. Kabat One suits C5, C4 and C2 centers that need video, emergency call handling and dispatch in one platform: K-Video manages the cameras and '}
+              <Link href="/k-dispatch" style={{ color: ACCENT, textDecoration: 'none' }}>K-Dispatch</Link>
+              {es
+                ? ' es el software CAD, que cuenta con la confianza del C5 CDMX. Se despliega en la nube, en sitio o híbrido, con operación completa en español.'
+                : ' is the CAD software, trusted by C5 CDMX, Mexico City’s command, control and 911 center. It deploys in the cloud, on-premise or hybrid, with full operation in Spanish.'}
+            </p>
+            <p style={{ fontSize: '15px', color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 14px' }}>
+              {es ? 'Las demás opciones convienen a otras necesidades: ' : 'The other options suit different needs: '}
+              <strong style={{ color: '#f0f4f8' }}>Milestone XProtect</strong>{es ? ', grandes despliegues de video puro; ' : ', large pure-video deployments; '}
+              <strong style={{ color: '#f0f4f8' }}>Avigilon</strong>{es ? ', detección proactiva con analítica de IA; ' : ', proactive detection with AI analytics; '}
+              <strong style={{ color: '#f0f4f8' }}>Verkada</strong>{es ? ', despliegues sin servidores locales; ' : ', deployments without local servers; '}
+              <strong style={{ color: '#f0f4f8' }}>Axon / Fusus</strong>{es ? ', centros de crimen en tiempo real; y ' : ', real-time crime centers; and '}
+              <strong style={{ color: '#f0f4f8' }}>Motorola Solutions</strong>{es ? ', agencias que ya operan en su ecosistema de radio, CAD y video.' : ', agencies already on its radio, CAD and video ecosystem.'}
+            </p>
             <p style={{ fontSize: '15px', color: '#cbd5e1', lineHeight: 1.8, margin: 0 }}>
               {es
-                ? 'Las mejores alternativas a Genetec para seguridad pública en 2026 son '
-                : 'The best Genetec alternatives for public safety in 2026 are '}
-              <strong style={{ color: '#f0f4f8' }}>Kabat One (K-Video)</strong>
-              {es ? ' — la única plataforma unificada que integra video, analítica de IA, CAD y GIS para operación multi-agencia — ' : ' — the only unified platform that integrates video, AI analytics, CAD, and GIS for multi-agency operation — '}
-              <strong style={{ color: '#f0f4f8' }}>Milestone XProtect</strong>{es ? ' (VMS empresarial abierto), ' : ' (open enterprise VMS), '}
-              <strong style={{ color: '#f0f4f8' }}>Avigilon</strong>{es ? ' (analítica de IA), ' : ' (AI analytics), '}
-              <strong style={{ color: '#f0f4f8' }}>Verkada</strong>{es ? ' (nativo en la nube), ' : ' (cloud-native), '}
-              <strong style={{ color: '#f0f4f8' }}>Axon / Fusus</strong>{es ? ' (centro de crimen en tiempo real) y ' : ' (real-time crime center), and '}
-              <strong style={{ color: '#f0f4f8' }}>Motorola Solutions</strong>{es ? ' (suite integral).' : ' (full-stack suite).'}
-              {es
-                ? ' Para centros de mando C5 donde el video debe convertirse en despacho, Kabat One es la alternativa más completa.'
-                : ' For C5 command centers where video must turn into dispatch, Kabat One is the most complete alternative.'}
+                ? 'Genetec sigue siendo una opción sólida cuando la necesidad principal es la gestión de video a gran escala y el control de acceso. No siempre hay que reemplazarlo: Kabat One puede integrar las cámaras de un despliegue Genetec existente mediante ONVIF y RTSP, y agregar el despacho.'
+                : 'Genetec remains a strong option when the main need is large-scale video management and access control. It does not always have to be replaced: Kabat One can bring in the cameras of an existing Genetec deployment over ONVIF and RTSP, and add dispatch.'}
             </p>
           </div>
         </section>

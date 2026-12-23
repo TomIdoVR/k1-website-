@@ -265,8 +265,8 @@ export const metadata = {
     },
   },
   genetecAlternatives: {
-    title: "Best Genetec Alternatives for Public Safety 2026 | Kabat One",
-    description: "The best Genetec Security Center alternatives for public safety: Kabat One, Milestone, Avigilon, Verkada, Axon/Fusus and Motorola compared — why agencies switch and the best unified platform.",
+    title: "Genetec Alternatives for Command Centers 2026 | Kabat One",
+    description: "Genetec alternatives for public safety command centers: Kabat One (K-Dispatch and K-Video), Milestone, Avigilon, Verkada, Axon/Fusus and Motorola, and who each one suits.",
     canonical: "https://kabatone.com/resources/genetec-alternatives",
     og: {
       title: "Best Genetec Alternatives for Public Safety (2026)",
