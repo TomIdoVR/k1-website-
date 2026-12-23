@@ -326,6 +326,73 @@ def _():
     expect(named('**Kabat One** ([kabatone.com](https://kabatone.com))'), 'a real mention was missed')
 
 
+@case('R23', 'cost review 2026-12-23', "Claude's batch loses or mislabels an answer when something goes wrong")
+def _():
+    import contextlib, io
+    from types import SimpleNamespace as N
+    import track_geo as tg
+    use = N(input_tokens=1_000_000, output_tokens=0, server_tool_use=N(web_search_requests=2))
+    msg = lambda t, stop='end_turn': N(content=[N(type='text', text=t + ' ' + 'x' * 50, citations=None)],
+                                       stop_reason=stop, usage=use)
+
+    class Fake:
+        """Answers name their question; `mode` decides how the batch misbehaves."""
+        def __init__(self, mode):
+            self.mode, self.live, self.reqs, self.cancelled = mode, [], [], False
+            self.messages, self.downloads = self, 0
+            self.batches = N(create=self.create, retrieve=self.retrieve, results=self.results, cancel=self.cancel)
+        def with_options(self, **kw):
+            expect(kw == {'max_retries': 0}, 'a resent batch could be paid for twice')
+            return self
+        def create(self, requests):
+            if self.mode == 'refused':
+                raise RuntimeError('no batch today')
+            self.reqs = requests
+            return N(id='b1')
+        def retrieve(self, _):
+            return N(processing_status='ended' if self.mode != 'late' or self.cancelled else 'in_progress')
+        def cancel(self, _):
+            self.cancelled = True
+        def results(self, _):
+            out = [(r['custom_id'], r['params']['messages'][0]['content'].split()[0]) for r in self.reqs]
+            self.downloads += 1
+            for n, (cid, q) in enumerate(reversed(out)):       # results come back in any order
+                if self.mode == 'dropped' and self.downloads == 1 and n == 2:
+                    raise ConnectionError('cut off half way')
+                if self.mode == 'late' or (self.mode == 'partial' and cid == 'q0'):
+                    yield N(custom_id=cid, result=N(type='canceled'))
+                elif self.mode == 'partial' and cid == 'q1':
+                    yield N(custom_id=cid, result=N(type='succeeded', message=msg('half', 'pause_turn')))
+                else:
+                    yield N(custom_id=cid, result=N(type='succeeded', message=msg(f'batch:{q}:{cid}')))
+        def stream(self, **kw):
+            q = kw['messages'][0]['content'].split()[0]
+            self.live.append(q)
+            return contextlib.nullcontext(N(get_final_message=lambda: msg('live:' + q)))
+
+    expect(tg.domain_of('https://[bad') == '', 'a malformed link would crash the run')
+    pairs = [('q1', 'MX'), ('q2', '')] * 2
+    for mode, live_calls in (('good', 0), ('dropped', 0), ('partial', 2), ('late', 4), ('refused', 4)):
+        fake = Fake(mode)
+        with contextlib.redirect_stdout(io.StringIO()):
+            ask = tg.make_claude('claude-sonnet-4-6', client=fake)
+            ask.submit(pairs)
+            ask.collect(limit=-1 if mode == 'late' else 5, poll=0, grace=0.2)
+            words = [ask(q, place)[0].split()[0].split(':') for q, place in pairs]
+        got = [w[1] for w in words]
+        expect(got == [q for q, _ in pairs], f'{mode}: answers matched to the wrong question: {got}')
+        expect(len(fake.live) == live_calls, f'{mode}: {len(fake.live)} live calls, expected {live_calls}')
+        if mode in ('good', 'dropped'):
+            expect([w[2] for w in words] == ['q0', 'q1', 'q2', 'q3'], f'{mode}: runs swapped: {words}')
+            expect(abs(ask.spent - 4 * (1.5 + 0.02)) < 1e-6, f'batch cost wrong: {ask.spent}')
+            tools = [r['params']['tools'][0].get('user_location', {}).get('country') for r in fake.reqs]
+            expect(tools == ['MX', None, 'MX', None], f'location lost in the batch: {tools}')
+        if mode == 'partial':
+            expect([w[0] for w in words] == ['live', 'live', 'batch', 'batch'], f'run 2 answers moved into run 1: {words}')
+        if mode == 'refused':
+            expect(abs(ask.spent - 4 * (3 + 0.02)) < 1e-6, f'live cost wrong: {ask.spent}')
+
+
 @case('R20', 'Codex test 2026-12-23', 'a read-only Codex run has no account connectors')
 def _():
     import codex_headless as cx
