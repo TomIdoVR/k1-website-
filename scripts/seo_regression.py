@@ -22,6 +22,7 @@ import csv
 import hashlib
 import importlib.util
 import json
+import os
 import re
 import sys
 from datetime import datetime
@@ -218,6 +219,122 @@ def _():
         expect(swa.query_intent(q) != 'buyer', f'{q!r} -> {swa.query_intent(q)}')
     for q in ('911 cad', 'software de despacho 911', 'sistema 911'):
         expect(swa.query_intent(q) == 'buyer', f'buyer query {q!r} -> {swa.query_intent(q)}')
+
+
+# ── GEO agent: what it may touch, claim and conclude ─────────────────────────────────────
+
+def _answers(q, day, k, n, block='D', engines=('claude', 'openai')):
+    return [dict(date=day, engine=e, block=block, query=q, named_in_answer='Y' if i < k else 'N',
+                 in_source_set='Y', kabatone_url='', competitors='', run=str(i), domains='')
+            for e in engines for i in range(n)]
+
+
+@case('R17', 'GEO agent', 'a fix "worked" when every untouched question rose just as much')
+def _():
+    import geo_gaps as gg
+    o, B, A = dict(id='X', target='t', shipped='2026-01-31', verdict=''), '2026-01-20', '2026-03-20'
+    def full(rows, **k):
+        return gg.grade(rows, o, {'t'}, **{'live': '2026-01-31', 'today': '2026-06-01', **k})
+    g = lambda rows, **k: full(rows, **k)['suggest']
+    ctl = lambda k1, k2, days=(A,), **e: [r for i in range(10) for r in _answers(f'c{i}', B, k1, 10, **e)
+                                          + [x for d in days for x in _answers(f'c{i}', d, k2, 10, **e)]]
+    tgt = lambda k1, k2, **e: _answers('t', B, k1, 10, **e) + _answers('t', A, k2, 20, **e)
+    expect(g(tgt(1, 12) + ctl(1, 6)) == 'no lift', 'a rising tide was credited to the fix')
+    expect(g(tgt(1, 12) + ctl(1, 1)) == 'worked', 'a real lift was missed')
+    expect(g(tgt(0, 0) + ctl(3, 1)) != 'worked', 'never named, yet "worked" because the others fell')
+    expect(g(tgt(1, 12)) not in gg.VERDICTS, 'graded with no untouched questions')
+    expect(g(tgt(1, 12) + ctl(1, 1), today='2026-02-20') == 'too early', 'graded before six weeks')
+    expect(g(tgt(1, 12) + ctl(1, 1), live='2026-03-15') not in gg.VERDICTS, 'counted answers from before it went live')
+    expect(g(tgt(1, 12) + ctl(1, 1), live=None) == 'not live yet', 'graded without knowing the live date')
+    # Pooled by answers, c0 would drag the comparison to about +80 points. Counted once in ten: +9.
+    pts = full(tgt(1, 12) + ctl(1, 1) + _answers('c0', A, 200, 200))['control_points']
+    expect(pts < 10, f'one heavily sampled control question outweighed the rest: {pts}')
+    # Every question does equally well on the strong day; only the target was sampled more that day.
+    S = '2026-03-27'
+    strong = (_answers('t', B, 1, 10) + _answers('t', A, 1, 10) + _answers('t', S, 90, 100)
+              + ctl(1, 1) + [r for i in range(10) for r in _answers(f'c{i}', S, 9, 10)])
+    expect(full(strong)['net_points'] == 0, f'extra samples on a strong day became a win: {full(strong)}')
+    # openai improved for everyone, but its untouched questions were never asked there.
+    one = dict(engines=('claude',))
+    split = tgt(1, 2, **one) + tgt(1, 18, engines=('openai',)) + ctl(1, 1, **one)
+    expect(full(split)['engines'] == ['claude'], 'an engine with no untouched questions took part')
+
+
+@case('R21', 'Codex review 2026-12-23', 'a fix is live from the day its PR was written')
+def _():
+    import subprocess
+    import tempfile
+    import geo_gaps as gg
+    with tempfile.TemporaryDirectory() as tmp:
+        def git(*a, day='2026-01-05'):
+            subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.test', '-c', 'core.hooksPath=/dev/null', *a],
+                           cwd=tmp, check=True, capture_output=True,
+                           env=dict(os.environ, GIT_AUTHOR_DATE=f'{day}T12:00:00', GIT_COMMITTER_DATE=f'{day}T12:00:00'))
+        f = Path(tmp) / 'SEO' / 'outcomes.csv'
+        f.parent.mkdir()
+        f.write_text('id,shipped\n')
+        git('init', '-q', '-b', 'main'); git('add', '.'); git('commit', '-qm', 'a')
+        git('checkout', '-qb', 'fix')
+        f.write_text('id,shipped\nOUT-7,2026-01-10\n')
+        git('commit', '-qam', 'fix', day='2026-01-10')
+        git('checkout', '-q', 'main')
+        o = dict(id='OUT-7', shipped='2026-01-10')
+        expect(gg.live_since(o, tmp, 'main') is None, 'an unmerged fix counted as live')
+        git('merge', '-q', '--no-ff', '-m', 'merge', 'fix', day='2026-02-20')
+        got = gg.live_since(o, tmp, 'main')
+        expect(got == '2026-02-20', f'live date {got}, merged 2026-02-20')
+
+
+@case('R18', 'GEO agent', 'keep rewriting a page whose fix is pending or already failed')
+def _():
+    import geo_gaps as gg
+    rows = _answers('t', '2026-01-20', 0, 10)
+    row = lambda v: [dict(target='t', verdict=v)]
+    expect(gg.gaps(rows, row(''))[0]['score'] == 0, 'a question with a pending fix was picked again')
+    expect(gg.gaps(rows, row('no lift'))[0]['cause'] == 'offsite_only', 'failed on-site fix would be repeated')
+
+
+@case('R19', 'GEO agent', 'an unattended change with a new number, a deletion or a stray file is fine')
+def _():
+    import geo_agent_run as ga
+    bad = ['<p>Reduces response time by 35%</p>', '<p>Es el líder del mercado</p>', '<p>KabatOne is</p>', '<li>2x faster</li>']
+    for b in bad:
+        expect(ga.claim_problems([('f', b)]), f'not caught: {b}')
+    ok = ['<div style={{ width: "100%" }}>', "<div className=\"w-[50%]\">", 'https://kabatone.com/x', 'C5 CDMX, 911 y C4']
+    for g in ok:
+        expect(not ga.claim_problems([('f', g)]), f'false alarm: {g}')
+    expect(ga.path_problems([('M', 'src/app/api/x.ts')]), 'edit outside allowed folders passed')
+    expect(ga.path_problems([('D', 'src/content/x.ts')]), 'deletion passed')
+    expect(not ga.path_problems([('M', 'src/content/x.ts')]), 'allowed edit refused')
+    r = ga.clean_result({'change': None, 'page': 3})
+    expect(r['change'] and r['page'] == '' and not r['complete'], 'a malformed reply would crash the ledger')
+
+
+@case('R22', 'location test 2026-12-23', '"Mexican buyers never see us" from questions asked without a location')
+def _():
+    import geo_gaps as gg
+    import track_geo as tg
+    expect(tg.PLACES == {'G': 'MX', 'H': 'US'}, 'G or H is no longer asked from its own market')
+    import geo_agent_run as ga
+    two = gg.gaps(_answers('mx question', '2026-01-20', 0, 10, block='G') + _answers('us question', '2026-01-20', 5, 10, block='H')
+                  + _answers('us two', '2026-01-20', 2, 10, block='H'), [])
+    expect(ga.pick(two, 'us')['market'] == 'us', 'the US never gets its turn')
+    es = gg.gaps(_answers('alternativas a Motorola para despacho de emergencias 911', '2026-01-20', 0, 10), [])
+    expect(es[0]['score'] == 0, 'the agent would work on a gap measured from nowhere')
+    named = lambda t: tg.classify(t, [])[0]
+    expect(not named('Consider Motorola ([kabatone.com](https://kabatone.com/es)).'), 'a bare link counted as named')
+    expect(named('**Kabat One** ([kabatone.com](https://kabatone.com))'), 'a real mention was missed')
+
+
+@case('R20', 'Codex test 2026-12-23', 'a read-only Codex run has no account connectors')
+def _():
+    import codex_headless as cx
+    flags = ' '.join(cx.LOCKDOWN)
+    for f in ('-s read-only', '--ignore-user-config', '--disable apps', '--disable plugins'):
+        expect(f in flags, f'{f} missing from LOCKDOWN')
+    for f in (ROOT / 'scripts').glob('*.py'):
+        if f.name not in ('codex_headless.py', 'seo_regression.py'):
+            expect("'exec'" not in f.read_text(), f'{f.name} may call codex exec without the lockdown')
 
 
 def _fixture_brief(opps):

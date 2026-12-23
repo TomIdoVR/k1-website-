@@ -1,3 +1,26 @@
+## [v2.471] – 2026-12-23 — GEO agent, with Codex as the independent second opinion
+
+**Added**
+- **GEO agent** (`scripts/geo_agent_run.py`, described in `SEO/geo/GEO-AGENT.md`): picks the CAD buyer question
+  where AI assistants most often leave Kabat One out, makes one change, has it reviewed and opens a pull request. It
+  cannot merge, send outreach or spend money, and it keeps one PR open at a time.
+- **Gap diagnosis and grading** (`scripts/geo_gaps.py`): each fix is graded after 6 weeks against questions nobody
+  touched, so a general rise in AI mentions is not credited to our page.
+- **10 answers per engine** on the questions being worked on (`SEO/geo/deep_sample.py`, data in `geo-deep.csv`).
+- **8 more Spanish CAD questions** in the weekly monitor (block G). They do not feed the trend lines.
+- **Codex second opinion** (`scripts/codex_headless.py`): diagnoses each gap before seeing Claude's view, reviews and
+  can block the change, and argues with the Monday SEO report in its PR text. Runs with connectors, network and file
+  writes switched off: the read-only sandbox alone does not cover account connectors.
+- **Mexico and US viewpoints:** block G is asked from Mexico City and the new US block H from the US. Without a location
+  ChatGPT named us 0 of 30 times on three questions it answers with our name 12 of 18 times from Mexico. Blocks A to F
+  are unchanged, so trends hold; Spanish questions there that name no country read low.
+- The agent works two weeks on Latin America, then one on the US.
+- Six regression checks (R17 to R22): grading, picking, claims filter, Codex lockdown, live date, viewpoint.
+
+**Fixed**
+- A bare link to kabatone.com no longer counts as being named (0 of 42 re-asked answers were affected), and an empty AI
+  reply is retried instead of scored as "not named".
+
 ## [v2.470] – 2026-12-22 — Audit follow-ups: production-only GA4 reports, comparison links, C5 next step, real 404s
 
 **Fixed**
