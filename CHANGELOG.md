@@ -1,3 +1,14 @@
+## [v2.473] – 2026-12-23 — Claude's weekly AI-answer questions run at half the token price
+
+**Changed**
+- The weekly tracker sends Claude's questions as one batch, which Anthropic bills at half the token price. Same questions,
+  model, searches and number of answers, so trends hold. Search fees ($10 per 1,000) are not discounted.
+- Anything the batch brings back late, empty or failed is asked live, so a slow batch costs money, never data.
+
+**Added**
+- Each run prints Claude's cost. The old "$0.01-0.03 per answer" note was never measured and was too low.
+- Regression check R23: a good, partial, late and refused batch all end with the right answer on the right question.
+
 ## [v2.472] – 2026-12-23 — Genetec alternatives page answers the buyer's exact question
 
 **Changed**

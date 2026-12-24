@@ -58,7 +58,9 @@ Usage:
   python3.11 track_geo.py --blocks D            # one block (e.g. the CAD block)
   python3.11 track_geo.py --no-write --limit 3  # cheap smoke test
 
-Cost: one web-search-enabled request per query per engine. Claude ~$0.01-0.03; OpenAI gpt-5 measured
+Cost: one web-search-enabled request per query per engine. Claude is sent as a batch (half the token
+price; --live turns that off) and prints its cost each run. The earlier "~$0.01-0.03 per answer" here was never
+measured and is too low: search results alone run to thousands of input tokens. OpenAI gpt-5 measured
 ~$0.16 (1.2M tokens for 31 answers, 2026-10-12), so the default was gpt-5-mini. OpenAI shut gpt-5-mini down
 2026-12-11; the default is now gpt-6.1-terra (OpenAI's recommended replacement), measured 2026-12-14 at
 ~12.6K input + ~840 output tokens per answer = ~$0.025/answer at $1/$5 per 1M + $10/1K searches.
@@ -79,6 +81,9 @@ KEY_DIR = Path.home() / '.config' / 'claude-seo'
 
 # Blocks that feed the legacy trend line. Adding a block must never move that line.
 LEGACY_BLOCKS = {'A', 'B', 'C'}
+
+# How long to wait for Claude's batch. Most finish within an hour; the 09:30 report waits for us.
+BATCH_WAIT = 75 * 60
 
 COMPETITORS = ['genetec', 'milestone', 'motorola', 'avigilon', 'verkada', 'fusus',
                'axon', 'hexagon', 'mark43', 'tyler technologies', 'centralsquare',
@@ -131,7 +136,10 @@ def domain_of(url):
         return ''
     if '://' not in u:
         u = 'https://' + u
-    host = (urllib.parse.urlsplit(u).hostname or '').lower()
+    try:
+        host = (urllib.parse.urlsplit(u).hostname or '').lower()
+    except ValueError:              # one malformed link must not lose the whole run
+        return ''
     host = host[4:] if host.startswith('www.') else host
     return host if '.' in host else ''
 
@@ -324,43 +332,129 @@ def _fatal(msg):
 
 # ── engines: each factory returns ask(q) -> (answer_text, [urls]), or None if no key ──
 
-def make_claude(model):
+# $ per 1M tokens (input, output); searches $10 per 1,000. Checked 2026-12-23. A model missing here
+# reports searches and tokens but no dollar figure.
+CLAUDE_PRICES = {'claude-sonnet-4-6': (3.0, 15.0), 'claude-sonnet-5-6': (2.0, 10.0)}
+CLAUDE_SEARCH = 0.01
+
+
+def _claude_params(model, q, place):
+    return dict(model=model, max_tokens=1024,
+                tools=[{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': 3,
+                        **({'user_location': _LOCATION[place]} if place else {})}],
+                messages=[{'role': 'user', 'content': _PROMPT.format(q=q)}])
+
+
+def _read_claude(resp):
+    """Claude message -> (answer text, [urls])."""
+    text, urls = [], []
+    for b in resp.content:
+        t = getattr(b, 'type', '')
+        if t == 'text':
+            text.append(b.text or '')
+            urls += [c.url for c in (getattr(b, 'citations', None) or []) if getattr(c, 'url', None)]
+        elif t == 'web_search_tool_result':
+            found = getattr(b, 'content', None)
+            urls += [i.url for i in (found if isinstance(found, list) else []) if getattr(i, 'url', None)]
+    return ' '.join(text), urls
+
+
+def _claude_cost(model, usage, batched):
+    """Dollars for one answer. Batch halves the tokens, not the search fee."""
+    n = lambda o, k: getattr(o, k, 0) or 0
+    fee = CLAUDE_SEARCH * n(getattr(usage, 'server_tool_use', None), 'web_search_requests')
+    if model not in CLAUDE_PRICES:
+        return 0
+    pin, pout = CLAUDE_PRICES[model]
+    tokens = (n(usage, 'input_tokens') * pin + n(usage, 'cache_read_input_tokens') * pin * 0.1
+              + n(usage, 'cache_creation_input_tokens') * pin * 1.25 + n(usage, 'output_tokens') * pout) / 1e6
+    return tokens * (0.5 if batched else 1) + fee
+
+
+def make_claude(model, client=None):
     key = _key('anthropic-api-key', 'ANTHROPIC_API_KEY')
-    if not key:
+    if not key and client is None:
         return None
-    import anthropic
-    # Timeout is load-bearing: launchd won't start a second instance while one runs, so a
-    # wedged request would silently block every later Monday. base_url is deliberately NOT
-    # pinned -- ANTHROPIC_BASE_URL may point at the local headroom proxy on purpose.
-    client = anthropic.Anthropic(api_key=key, timeout=120.0, max_retries=2)
+    if client is None:
+        import anthropic
+        # Timeout is load-bearing: launchd won't start a second instance while one runs, so a
+        # wedged request would silently block every later Monday. base_url is deliberately NOT
+        # pinned -- ANTHROPIC_BASE_URL may point at the local headroom proxy on purpose.
+        client = anthropic.Anthropic(api_key=key, timeout=120.0, max_retries=2)
+    ready = collections.defaultdict(list)      # (question, place) -> answers the batch brought back
+    job = {}
 
     def ask(q, place=''):
+        got = ready[(q, place)].pop(0) if ready[(q, place)] else None
+        if got:
+            return got
         try:
             # GEO-10: streamed on purpose. The local proxy caches non-streaming responses for an
             # hour keyed on (messages, model), so run 2 replayed run 1 verbatim (same message id,
             # 0.3 s; verified 2026-12-15, 60/60 identical pairs every week). Streaming skips that
             # cache and still routes through the proxy; the prompt is unchanged.
-            with client.messages.stream(
-                    model=model, max_tokens=1024,
-                    tools=[{'type': 'web_search_20250305', 'name': 'web_search', 'max_uses': 3,
-                            **({'user_location': _LOCATION[place]} if place else {})}],
-                    messages=[{'role': 'user', 'content': _PROMPT.format(q=q)}]) as stream:
+            with client.messages.stream(**_claude_params(model, q, place)) as stream:
                 resp = stream.get_final_message()
         except Exception as e:
             if _fatal(str(e)):
                 raise FatalEngineError(str(e))
             raise
-        text, urls = [], []
-        for b in resp.content:
-            t = getattr(b, 'type', '')
-            if t == 'text':
-                text.append(b.text or '')
-                urls += [c.url for c in (getattr(b, 'citations', None) or [])
-                         if getattr(c, 'url', None)]
-            elif t == 'web_search_tool_result':
-                urls += [i.url for i in (getattr(b, 'content', None) or [])
-                         if getattr(i, 'url', None)]
-        return ' '.join(text), urls
+        ask.spent += _claude_cost(model, resp.usage, False)
+        return _read_claude(resp)
+
+    def submit(pairs):
+        """Send every (question, place) as one batch at half the token price. If it cannot be sent,
+        ask() simply asks live."""
+        pairs = list(pairs)
+        try:
+            # No automatic retry: a timeout can hide an accepted batch, and a resend would pay twice.
+            b = client.with_options(max_retries=0).messages.batches.create(requests=[
+                {'custom_id': f'q{i}', 'params': _claude_params(model, q, place)}
+                for i, (q, place) in enumerate(pairs)])
+        except Exception as e:
+            print(f'[claude] batch not sent, asking live at full price: {str(e)[:160]}')
+            return
+        job.update(id=b.id, pairs=pairs, sent=time.time())
+        print(f'[claude] batch {b.id}: {len(pairs)} questions at half the token price')
+
+    def collect(limit=BATCH_WAIT, poll=30, grace=300):
+        """Wait for the batch and keep its usable answers. Whatever is late, empty or failed is
+        asked live by ask(), so a slow batch costs money, never data."""
+        if not job:
+            return
+        # Counted from sending, so slow engines before us do not push the 09:30 report back.
+        end, cancelled = max(job['sent'] + limit, time.time() + grace), False
+        answers = {}                    # request number -> message; a repeated download cannot double it
+        while True:
+            try:
+                if client.messages.batches.retrieve(job['id']).processing_status == 'ended':
+                    for r in client.messages.batches.results(job['id']):
+                        if r.result.type == 'succeeded':
+                            answers[int(r.custom_id[1:])] = r.result.message
+                    break
+                if time.time() > end and not cancelled:
+                    print('[claude] batch is late; cancelling the rest')
+                    client.messages.batches.cancel(job['id'])
+                    cancelled, end = True, time.time()
+            except Exception as e:      # a network blip is not a reason to pay for everything again
+                print(f'[claude] batch check failed, trying again: {str(e)[:120]}')
+            if time.time() > end + grace:
+                print('[claude] giving up on the batch; asking the rest live')
+                break
+            time.sleep(poll)
+        got = 0
+        for i, pair in enumerate(job['pairs']):    # any order in, asking order out
+            answer, msg = None, answers.get(i)
+            if msg:
+                ask.spent += _claude_cost(model, msg.usage, True)
+                text, urls = _read_claude(msg)
+                if msg.stop_reason in ('end_turn', 'max_tokens') and len(text.strip()) >= 40:
+                    answer, got = (text, urls), got + 1
+            ready[pair].append(answer)             # an empty slot is asked live, in its own run
+        print(f"[claude] batch returned {got} of {len(job['pairs'])} usable answers")
+        job.clear()
+
+    ask.spent, ask.submit, ask.collect = 0, submit, collect
     return ask
 
 
@@ -517,6 +611,7 @@ def main():
     ap.add_argument('--perplexity-model', default=MODELS['perplexity'], help='Agent API preset')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--no-write', action='store_true')
+    ap.add_argument('--live', action='store_true', help='ask Claude live at full price instead of by batch')
     ap.add_argument('--runs', type=int, default=2, help='samples per query per engine (GEO-8)')
     ap.add_argument('--force', action='store_true',
                     help='run even if today already has results (adds further run numbers)')
@@ -568,9 +663,20 @@ def main():
               'perplexity': args.perplexity_model, 'gemini': args.gemini_model}
 
     all_rows, claude_complete, exit_code = [], False, 0
-    for name in [e.strip() for e in args.engines.split(',') if e.strip()]:
+    names = [e.strip() for e in args.engines.split(',') if e.strip()]
+    claude = None
+    if 'claude' in names and not args.live:
+        # Sent first and read last: the batch runs while the other engines are asked.
         try:
-            ask = ENGINES[name](models[name])
+            claude = make_claude(models['claude'])
+        except ImportError:
+            pass
+        if claude:
+            claude.submit([(q, PLACES.get(b, '')) for _ in range(args.runs) for b, q in queries])
+            names = [n for n in names if n != 'claude'] + ['claude']
+    for name in names:
+        try:
+            ask = claude if name == 'claude' and claude else ENGINES[name](models[name])
         except ImportError as e:
             print(f'\n[{name}] skipped: library missing ({e})')
             continue
@@ -579,6 +685,8 @@ def main():
             if name == 'claude':
                 exit_code = 1
             continue
+        if name == 'claude' and claude:
+            claude.collect()
         first = runs_on(today, name) + 1
         for run in range(first, first + args.runs):
             print(f'\n[{name}] run {run}: {len(queries)} queries')
@@ -612,7 +720,7 @@ def main():
             spent = getattr(ask, 'spent', 0) - spent0
             if searches:
                 print(f'[{name}] {searches} grounded searches ({searches / max(n, 1):.1f} per answer); free tier 5,000/month, then $14 per 1,000')
-            if spent:
+            if spent and name != 'claude':
                 print(f'[{name}] reported cost ${spent:.3f} (${spent / max(n, 1):.4f} per answer)')
             if failed:
                 print(f'[{name}] {failed}/{len(queries)} failed — a partial run distorts the trend.')
@@ -624,6 +732,9 @@ def main():
             all_rows += rows
             if name == 'claude' and not failed and run == 1:
                 claude_complete = True
+
+        if name == 'claude' and ask.spent:
+            print(f'[claude] cost ${ask.spent:.2f} for all runs, batch and live (from reported tokens and searches)')
 
     if args.no_write or not all_rows:
         sys.exit(exit_code)

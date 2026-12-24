@@ -356,6 +356,20 @@
 
     <div class="timeline">
 
+      <!-- v2.473 -->
+      <div class="tl-entry feat" id="v2.473">
+        <div class="version-header">
+          <div class="tl-meta"><span class="tl-ver">v2.473</span><span class="tl-date">2026-12-23</span></div>
+          <h3 class="tl-title">Claude's weekly AI-answer questions run at half the token price</h3>
+        </div>
+        <div class="tl-body">
+          <p><strong>Changed:</strong> the weekly tracker sends Claude's questions as one batch, billed at half the token price. Same questions, model, searches and number of answers, so trends hold. Search fees are not discounted.</p>
+          <p>Anything the batch brings back late, empty or failed is asked live, so no data is lost.</p>
+          <p><strong>Added:</strong> each run prints Claude's cost, and a regression check covers good, partial, late and refused batches.</p>
+        </div>
+      </div>
+
+
       <!-- v2.472 -->
       <div class="tl-entry feat" id="v2.472">
         <div class="version-header">
