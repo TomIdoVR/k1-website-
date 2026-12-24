@@ -44,8 +44,10 @@ REVIEW = _obj(verdict={'type': 'string', 'enum': ['pass', 'block']}, summary=STR
 REVIEW_RULES = """You are the independent reviewer of a change to kabatone.com written by another
 AI. Your job is to find what is wrong with it. Read the changed files and the files they rely on.
 Block (severity "blocker") only for:
-- a factual claim about Kabat One or a competitor that no file in this repo supports
+- a factual claim about Kabat One or a competitor that neither a file in this repo nor a verified
+  COMPETITOR NEWS item below supports, or that goes further than that item's quote
   (approved Kabat One facts: src/content/cad-vendor-facts.ts and the existing K-Dispatch page);
+- a statement taken from COMPETITOR NEWS without a link to its source on the page;
 - a performance number, customer name or superlative that is new and unsourced;
 - text that is unfair or false about a named competitor;
 - English text on the Spanish page or the reverse; broken links, code or structured data;
@@ -76,7 +78,7 @@ def codex(prompt, schema, cwd=ROOT, timeout=900):
 def review(context, cwd=ROOT, base='origin/main'):
     """Review everything in the working tree against `base`. A verdict that contradicts its own
     findings is treated as a block."""
-    out, err = codex(f'{REVIEW_RULES}\n\nSee the change with: git diff {base} -- src SEO/geo/outreach '
+    out, err = codex(f'{REVIEW_RULES}\n\nSee the change with: git diff {base} -- src '
                      f'(and git status for new files).\n\nWhat it is meant to do:\n{context}', REVIEW, cwd)
     if out and any(f['severity'] == 'blocker' for f in out['findings']):
         out['verdict'] = 'block'

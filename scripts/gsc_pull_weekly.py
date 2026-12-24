@@ -23,7 +23,10 @@ def q(prop, start, end, dims, limit):
          '--start-date', start, '--end-date', end,
          '--dimensions', dims, '--limit', str(limit), '--json'],
         capture_output=True, text=True, check=True)
-    return json.loads(r.stdout).get('rows', [])
+    out = json.loads(r.stdout)
+    if out.get('error'):                # the helper exits 0 on an API error; no rows is not zero clicks
+        raise RuntimeError(f"Search Console: {str(out['error'])[:200]}")
+    return out.get('rows', [])
 
 
 def main():

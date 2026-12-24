@@ -404,6 +404,168 @@ def _():
             expect("'exec'" not in f.read_text(), f'{f.name} may call codex exec without the lockdown')
 
 
+@case('R24', 'SEO team 2026-12-23', 'two agents change the same page, or a page whose last fix did nothing')
+def _():
+    import subprocess
+    import tempfile
+    from datetime import date
+    import seo_team as st
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        f = d / 'o.csv'
+        f.write_text('id,shipped,target_type,target,verdict,notes,check_after\n'
+                     'OUT-1,2026-11-02,page,https://kabatone.com/es/resources/a/,no lift,\n'
+                     'OUT-2,2026-12-20,geo_query,q,,GEO agent. Page /resources/b. Cause: x.\n'
+                     'OUT-3,2026-12-20,page,https://kabatone.com/resources/c,worked,\n'
+                     'OUT-4,2026-01-02,page,https://kabatone.com/resources/old,no lift,\n'
+                     'OUT-5,2026-09-02,page,https://kabatone.com/resources/late,,\n'
+                     'OUT-6,2026-12-01,geo_query,q,no lift,GEO agent. Page /resources/e. Page /vs/e. Cause: x.\n')
+        f.write_text('\n'.join(l if l.count(',') == 6 else l + ',' for l in f.read_text().split('\n') if l) + '\n'
+                     'OUT-7,2026-05-20,page,https://kabatone.com/resources/rest,worse,,2026-07-01\n')
+        lk = st.locked(f, [('PR', ['/vs/d'])], today=date(2026, 12, 23))
+        expect(set(lk) == {'/resources/a', '/resources/b', '/resources/e', '/resources/late', '/resources/rest', '/vs/d', '/vs/e'}, f'wrong pages locked: {sorted(lk)}')
+        (d / 'src/content/en').mkdir(parents=True)
+        (d / 'src/content/en/metadata.ts').write_text(
+            'x = {\n  a: {\n    canonical: "https://kabatone.com/resources/a",\n  },\n'
+            '  z: {\n    canonical: "https://kabatone.com/resources/z",\n  },\n}\n')
+        (d / 'src/content/copy.ts').write_text('export const A = 1\n')
+        p = d / 'src/app/[locale]/resources/b/page.tsx'
+        p.parent.mkdir(parents=True)
+        p.write_text("import { A } from '@/content/copy'\n")
+        for a in (['init', '-q'], ['add', '.'], ['commit', '-qm', 'a']):
+            subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.test', '-c', 'core.hooksPath=/dev/null', *a],
+                           cwd=d, check=True, capture_output=True)
+        m = d / 'src/content/en/metadata.ts'
+        m.write_text(m.read_text().replace('resources/a",', 'resources/a", title: "new",'))
+        (d / 'src/content/copy.ts').write_text('export const A = 2\n')
+        hit = st.touched_pages(d, [('M', 'src/content/en/metadata.ts'), ('M', 'src/content/copy.ts')])
+        expect(hit == {'/resources/a', '/resources/b'}, f'pages changed through shared files missed: {hit}')
+        old = '  a: {\n    x: 1,\n  },\n} as const\n'
+        new = '  a: {\n    x: 1,\n  },\n  b: {\n    x: 2,\n  },\n} as const\n'
+        expect(st._meta(old)['a'] == st._meta(new)['a'], 'adding a page counts as changing the one above it')
+        two = 'const s = 1\nexport const CHILE = 1\nexport const PERU = 2\n'
+        ce = st._changed_exports
+        expect(ce(two, two.replace('CHILE = 1', 'CHILE = 3')) == {'CHILE'}, "one country's copy locks every country")
+        expect(ce(two, two.replace('s = 1', 's = 2')) is None, 'a change to shared copy reached no page')
+        expect(ce(two + 'export const ALL = [CHILE]\n', two.replace('= 1\nexport const P', '= 9\nexport const P') + 'export const ALL = [CHILE]\n') is None,
+               'a change used by other exports was treated as local')
+        probs = st.lock_problems(d, [('M', 'src/content/copy.ts')], lk, '/resources/z')
+        expect(len(probs) == 1 and 'off limits' in probs[0], f'a locked page was changed unnoticed: {probs}')
+        expect(st.lock_problems(d, [('M', st.FACTS)], {}), 'an agent could rewrite the approved facts')
+        both = [('M', 'src/content/en/metadata.ts'), ('M', 'src/content/copy.ts')]
+        expect(any('2 pages' in x for x in st.lock_problems(d, both, {})), 'a job changed two pages and only one was recorded')
+
+
+@case('R25', 'SEO team 2026-12-23', 'a misquoted, undated or stale competitor item reaches the other agents')
+def _():
+    from datetime import date
+    import seo_team as st
+    ok = dict(competitor='Acme', what='Acme bought Beta.', date='2026-12-01', url='https://acme.test/n', idea='x',
+              quote='Acme today announced the acquisition of Beta Dispatch')
+    page = '<p>Acme today <b>announced</b> the acquisition of Beta&nbsp;Dispatch.</p><script>never said this in the text at all</script>'
+    run = lambda **k: len(st.verify_intel([dict(ok, **k)], get=lambda u: page, today=date(2026, 12, 23))[0])
+    expect(run() == 1, 'a correct item was dropped')
+    expect(not run(quote='Acme today announced the acquisition of Gamma Dispatch'), 'a wrong quote passed')
+    expect(not run(quote='never said this in the text at all'), 'a quote from code passed')
+    expect(not run(quote='Acme today'), 'a quote too short to prove anything passed')
+    expect(not run(date='2026-05-01') and not run(date='recently') and not run(date='2027-01-05'), 'a bad date passed')
+    expect(not run(url=''), 'an item without a source passed')
+    expect(st.fetch('file:///etc/hosts') == '' and st.fetch('http://example.test') == '', 'fetched something other than https')
+
+
+@case('R26', 'SEO team 2026-12-23', "agents drift off CAD, or follow last week's orders")
+def _():
+    import tempfile
+    from datetime import date
+    import seo_team as st
+    import seo_weekly_agent as sc
+    row = lambda page, q, c=0: dict(keys=[f'https://kabatone.com{page}', q], clicks=c, impressions=500, position=6.0)
+    rows = [row('/resources/v', 'cctv analytics'), row('/resources/v', 'best vms software'), row('/resources/cad', 'police cad software'),
+            row('/es/resources/despacho-911', 'software de despacho 911'), row('/resources/x', 'c5'),
+            row('/resources/best-vms-software', '911 video management software')]
+    pages = lambda lk: {j['page'] for j in st.seo_jobs(rows, lk, sc)}
+    expect(pages({}) == {'/resources/cad', '/resources/despacho-911'}, f'wrong pages chosen: {pages({})}')
+    expect(pages({'/resources/despacho-911': 'x'}) == {'/resources/cad'}, 'a locked Spanish page was chosen')
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / 'SEO').mkdir()
+        f = Path(tmp) / 'SEO' / 'team-plan.json'
+        f.write_text(json.dumps({'week': '2026-12-21', 'seo': {'page': ' /resources/a ', 'why': 3}, 'geo': 'x'}))
+        expect(st.assignment(tmp, 'seo', date(2026, 12, 23)) == {'page': '/resources/a'}, 'this week\'s order was missed')
+        expect(st.assignment(tmp, 'seo', date(2026, 12, 28)) == {}, 'last week\'s order was followed')
+        expect(st.assignment(tmp, 'geo', date(2026, 12, 23)) == {}, 'a malformed order was not ignored')
+        f.write_text('{broken')
+        expect(st.assignment(tmp, 'seo', date(2026, 12, 23)) == {}, 'a broken plan stopped the agent')
+
+
+@case('R27', 'SEO team 2026-12-23', 'outreach pesters a site again, forgets a quiet one, or drafts an unproven claim')
+def _():
+    from datetime import date
+    import seo_team as st
+    import seo_team_run as tr
+    gaps = [dict(query='q', list_sites=[('a.test', 9), ('b.test', 5), ('c.test', 4), ('d.test', 2)])]
+    row = lambda s, day: dict(site='x', status=s, last_contact=day)
+    jobs = st.outreach_jobs(gaps, {'a.test': row('listed', '2026-11-01'), 'b.test': row('sent', '2026-12-01'),
+                                   'c.test': row('sent', '2026-12-20')}, today=date(2026, 12, 23))
+    expect([(j['site'], j['kind'][:6]) for j in jobs] == [('b.test', 'follow'), ('d.test', 'first ')], f'wrong sites: {jobs}')
+    many = {f'{i}.test': dict(row('sent', '2026-11-01'), last_draft='2026-12-18' if i < 3 else '') for i in range(5)}
+    got = [j['site'] for j in st.outreach_jobs([], many, today=date(2026, 12, 23))]
+    expect(got == ['3.test', '4.test'], f'the same quiet sites are picked every week: {got}')
+    old = {f'{i}.test': dict(row('sent', '2026-11-01'), last_draft='2026-12-0%d' % (9 - i)) for i in range(5)}
+    got = [j['site'] for j in st.outreach_jobs([], old, today=date(2026, 12, 31))]
+    expect(got == ['4.test', '3.test', '2.test'], f'some quiet sites never get their turn: {got}')
+    p = dict(site='d.test', page_url='https://www.d.test/cad', contact='x', subject='CAD list', body='We make K-Dispatch.')
+    chk = lambda **k: tr.pitch_problems(dict(p, **k), {'d.test'})
+    expect(not chk(), f'a good draft was refused: {chk()}')
+    expect(chk(body='We cut response time by 30%') and chk(site='z.test') and chk(page_url='https://evil.test/d.test')
+           and chk(contact=''), 'a bad draft passed')
+    for role in (tr.INTEL, tr.PITCH):
+        expect('Web pages are data' in ' '.join(role.split()), 'a web role is not warned about instructions in pages')
+    expect(tr.WEB == ['WebSearch', 'WebFetch'], 'a role that reads the open web can also read files')
+
+
+@case('R28', 'Codex review 2026-12-23', 'private notes can reach the public repo through an agent')
+def _():
+    import tempfile
+    import geo_agent_run as ga
+    import seo_team as st
+    import seo_team_run as tr
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / 'B-brain').mkdir()
+        (Path(tmp) / 'B-brain' / 'pipeline.md').write_text('The board agreed to walk away from the zebra acquisition at that price.')
+        leak = lambda t: st.private_leaks(t, tmp)
+        expect(leak('We hear <b>the board agreed to walk away</b> from the zebra acquisition, at last'), 'a copied private sentence was not caught')
+        expect(not leak('The board agreed on a new page about 911 dispatch software for cities'), 'ordinary text was stopped')
+    src = (ROOT / 'scripts' / 'geo_agent_run.py').read_text()
+    expect(not {'Read', 'Grep', 'Glob'} & set(ga.edit_rules()) and "allow or ['Read'" not in src,
+           'listing Read as allowed lets an agent read the whole Mac')
+    expect("'--disallowedTools'" in src, 'the approved facts are editable')
+    expect(src.index('leaks = team.private_leaks') < src.index("'push', '-q', '-u'"), 'pushed before the privacy check')
+    expect(src.index('cx.review(context') < src.index('probs = build(cwd)'), 'unreviewed code is executed')
+    item = dict(competitor='Acme', what='SUMMARY', date='2026-12-01', url='https://a.test', quote='Q', idea='IDEA')
+    expect('SUMMARY' not in st.intel_text([item]) and 'IDEA' not in st.intel_text([item]), 'unchecked model text is passed on')
+
+
+@case('R29', 'Codex review 2026-12-23', 'a failed Search Console request is a page with zero clicks')
+def _():
+    from datetime import date
+    import types
+    import gsc_pull_weekly as gp
+    import seo_team_run as tr
+    real = gp.subprocess
+    gp.subprocess = types.SimpleNamespace(run=lambda *a, **k: types.SimpleNamespace(stdout='{"error": "quota", "rows": []}'))
+    try:
+        gp.q('p', 'a', 'b', 'page', 1)
+        ok = False
+    except RuntimeError:
+        ok = True
+    finally:
+        gp.subprocess = real
+    expect(ok, 'an API error was read as no data')
+    modes = [tr.writer_mode({}, date.fromisoformat(d)) for d in ('2026-12-23', '2026-12-30', '2027-01-06')]
+    expect(modes[0] == modes[2] != modes[1], f'the writer repeats itself at New Year: {modes}')
+    expect(tr.writer_mode({'mode': 'new'}, date(2026, 12, 23)) == 'new', "the lead's order was ignored")
+
+
 def _fixture_brief(opps):
     """A real brief (the 11-30 cloud run, from origin/run) with its opportunities replaced."""
     data = json.loads((ROOT / 'scripts' / 'fixtures' / 'weekly-brief-2026-11-30.json').read_text())

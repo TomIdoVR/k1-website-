@@ -544,7 +544,10 @@ def _gsc_live(dim, days=28, lag=2, limit=5000):
                         '--start-date', start, '--end-date', end, '--dimensions', dim,
                         '--limit', str(limit), '--json'],
                        capture_output=True, text=True, timeout=180, check=True)
-    return {x['keys'][0]: x for x in json.loads(r.stdout).get('rows', [])}, f'{start}→{end}'
+    d = json.loads(r.stdout)
+    if d.get('error') or not d.get('rows'):      # the helper exits 0 on an API error: that is no data, not zero clicks
+        raise RuntimeError(str(d.get('error') or 'no rows returned'))
+    return {x['keys'][0]: x for x in d['rows']}, f'{start}→{end}'
 
 
 def outcomes(live=True):
@@ -591,7 +594,11 @@ def outcomes(live=True):
             elif t == 'geo_query':       # one buyer question, percent named; graded by geo_gaps.py
                 import geo_gaps
                 now, as_of = geo_gaps.current(r['target'])
-        due = not graded and r['check_after'] <= today
+        due = not graded and r['check_after'] <= today and (t not in ('page', 'query') or not live or t in gsc)
+        if due and t == 'page' and re.match(r'OUT-(seo|writer)-', r['id']):
+            import geo_gaps          # six weeks from the merge: the PR may have waited, with the old page still up
+            merged = geo_gaps.live_since(r)
+            due = bool(merged) and (datetime.fromisoformat(merged) + timedelta(weeks=geo_gaps.CHECK_WEEKS)).strftime('%Y-%m-%d') <= today
         note = ''
         if t == 'geo_query' and not graded:
             rows_ = geo_gaps.load()

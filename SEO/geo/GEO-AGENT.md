@@ -8,7 +8,7 @@ and English. Real leads are the check on whether that matters.
 | Measure | `track_geo.py`, `deep_sample.py` | 74 questions weekly on four engines; 10 answers per engine on the questions being worked on |
 | Diagnose | `scripts/geo_gaps.py` (no model) | Ranks the gaps, names the cause: engines do not read us, or read us and name others |
 | Disagree | Codex | Its own diagnosis of the gap, before it has seen Claude's |
-| Act | Claude | One change to one gap, plus outreach drafts for the list sites behind the answer |
+| Act | Claude | One change to one gap. List sites belong to the outreach agent |
 | Check | scripts, then Codex | Allowed folders, no new numbers or superlatives, types, lint, build; Codex can block; one repair round |
 | Learn | `scripts/geo_gaps.py` | After 6 weeks, the change is compared with questions nobody touched. "No lift" ends on-site work on that question |
 
@@ -16,11 +16,11 @@ and English. Real leads are the check on whether that matters.
 from Mexico and block H from the US: without a location, ChatGPT named us 0 of 30 times on three questions it
 answers with our name 12 of 18 times from Mexico City.
 
-**Omer decides:** merging the PR (publishes the change), sending an outreach draft, paying for a listing.
-The agent cannot do any of the three. It keeps one PR open at a time.
+**Omer decides:** merging the PR, which publishes the change. It keeps one PR open at a time.
 
 **Owner of the plan:** still the Monday SEO director. This agent executes on one kind of gap and records
-it in `SEO/outcomes.csv`, which the director reads. It does not write a plan of its own.
+it in `SEO/outcomes.csv`, which the director reads. It does not write a plan of its own. The rest of the team and
+the shared rules: `SEO/SEO-TEAM.md`.
 
 ## Codex, the other point of view
 `scripts/codex_headless.py` is the only way jobs call it: no connectors, no network, read-only.
