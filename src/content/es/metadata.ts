@@ -1256,6 +1256,11 @@ export const metadata = {
     description: "Qué debe hacer un CAD para bomberos y urgencias médicas: clasificación por protocolo, primeros auxilios por teléfono, recomendación por capacidad, coordinación con el CRUM y tiempos.",
     canonical: "https://kabatone.com/es/resources/fire-ems-dispatch-software",
   },
+  integratedDispatchSystems: {
+    title: "Sistemas de Despacho Integrado: Qué Deben Conectar | Kabat One",
+    description: "Qué debe conectar un sistema de despacho integrado: llamadas al 911, CAD, mapa, unidades, video en vivo y sensores. Preguntas para cada proveedor y cómo probarlo.",
+    canonical: "https://kabatone.com/es/resources/integrated-dispatch-systems",
+  },
   estadisticas911: {
     title: "Estadísticas del 911 en México 2026: Llamadas por Estado | Kabat One",
     description: "Llamadas al 9-1-1 de enero a septiembre de 2026: 41.1 millones, 71.85 % improcedentes, emergencias más reportadas y datos de los 32 estados, con datos oficiales del SESNSP.",
