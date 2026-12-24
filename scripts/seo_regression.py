@@ -525,15 +525,18 @@ def _():
 
 @case('R28', 'Codex review 2026-12-23', 'private notes can reach the public repo through an agent')
 def _():
+    import random
     import tempfile
     import geo_agent_run as ga
     import seo_team as st
     import seo_team_run as tr
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / 'B-brain').mkdir()
-        (Path(tmp) / 'B-brain' / 'pipeline.md').write_text('The board agreed to walk away from the zebra acquisition at that price.')
+        # Made up at run time: a sentence written here is public once merged, and public text is no leak.
+        w = [''.join(random.choices('abcdefghijklmnop', k=9)) for _ in range(12)]
+        (Path(tmp) / 'B-brain' / 'pipeline.md').write_text(' '.join(w) + '.')
         leak = lambda t: st.private_leaks(t, tmp)
-        expect(leak('We hear <b>the board agreed to walk away</b> from the zebra acquisition, at last'), 'a copied private sentence was not caught')
+        expect(leak(f"We hear <b>{' '.join(w[:6])}</b> {' '.join(w[6:])}, at last"), 'a copied private sentence was not caught')
         expect(not leak('The board agreed on a new page about 911 dispatch software for cities'), 'ordinary text was stopped')
     src = (ROOT / 'scripts' / 'geo_agent_run.py').read_text()
     expect(not {'Read', 'Grep', 'Glob'} & set(ga.edit_rules()) and "allow or ['Read'" not in src,
