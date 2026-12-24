@@ -1,3 +1,8 @@
+## [v2.476] – 2026-12-24 — The privacy check's own test no longer fails after a merge
+
+**Changed**
+- The test used a fixed "private" sentence. Once merged it was public, so the check rightly ignored it and the test failed. The sentence is now made up on each run. The check itself did not change.
+
 ## [v2.475] – 2026-12-23 — New page: integrated dispatch systems, in English and Spanish
 
 **Changed**
