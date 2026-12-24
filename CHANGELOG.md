@@ -1,3 +1,13 @@
+## [v2.474] – 2026-12-23 — An SEO team with one lead and five specialists
+
+**Added / Fixed**
+- SEO is now a team: a lead that sets the weekly plan, and specialists for GEO, search, content, outreach and competitor intelligence. Each does one job a week; every page change is a pull request (SEO/SEO-TEAM.md).
+- The Writer rewrites a page one week and writes a new one the next. The Intel scan feeds every other agent with competitor quotes a script has found on the source page.
+- One owner per page: a changed page is off limits until its result is graded, and a page whose fix did nothing rests for six months. Picks are limited to 911, CAD and command centers.
+- Fixed: the page-editing agents could read files outside the repo. They now read only their own copy, and nothing is pushed if it shares a passage with private notes.
+- Fixed: a failed Search Console request was counted as zero clicks, in choosing work and in grading it.
+- Fixed: pages built on the CAD template can state their own publication date, and Spanish pages have a Spanish image description when shared.
+
 ## [v2.473] – 2026-12-23 — Claude's weekly AI-answer questions run at half the token price
 
 **Changed**

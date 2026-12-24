@@ -4,13 +4,13 @@
     measure   weekly monitor (track_geo.py), then 10 answers per engine on the top candidates
     diagnose  geo_gaps.py ranks the gaps and names the cause (no model involved)
     disagree  Codex diagnoses the same gap WITHOUT seeing Claude's view
-    act       Claude makes one on-site change and drafts outreach for the list sites
+    act       Claude makes one on-site change (list sites belong to the outreach agent)
     check     scripted gates, then Codex reviews the change and can block it (one repair round)
     record    a row in SEO/outcomes.csv, so geo_gaps.py can grade the fix six weeks later
     hand over a pull request. Draft if any check failed.
 
 What it cannot do: merge, deploy, send a message, create an account or spend on placements. Omer
-merging the PR is the approval; outreach drafts are text files for him to send or not. It holds one
+merging the PR is the approval. It holds one
 open PR at a time, so unanswered work never piles up.
 
     python3.11 scripts/geo_agent_run.py --dry-run     # pick the gap and print the plan inputs
@@ -31,6 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import codex_headless as cx  # noqa: E402
 import geo_gaps  # noqa: E402
+import seo_team as team  # noqa: E402
 from claude_headless import CLAUDE, auth_ok, env as claude_env  # noqa: E402
 from seo_director_run import (EXPECTED_GH_ACCOUNT, GH, JOB_REPO, notify, sh, this_weeks_slot,  # noqa: E402
                               wait_for_network)
@@ -40,18 +41,34 @@ STATE = Path.home() / '.local' / 'state' / 'kabatone-seo' / 'geo-agent.last'
 LOG = Path.home() / 'Library' / 'Logs' / 'kabatone-geo-agent.log'
 MODEL = 'claude-opus-5-6'
 BRANCH = 'seo/geo-agent-'
+NAME = 'GEO agent'
 LOCK = STATE.with_name('geo-agent.lock')
 DEEP = 'SEO/geo/geo-deep.csv'
 DATA = ('SEO/geo/geo-',)            # the only files the sampler may send to main
 CHECK_WEEKS = geo_gaps.CHECK_WEEKS
 MAX_FILES = 6
 TOOL_LOGS = '.k1/'          # written by the K1 plugin, never part of a change
-ALLOWED = ('src/app/[locale]/resources/', 'src/app/[locale]/vs/', 'src/content/', 'SEO/geo/outreach/')
+ALLOWED = ('src/app/[locale]/resources/', 'src/app/[locale]/vs/', 'src/content/')
 # No shell and no web: it reads the repo and edits files, nothing else. --tools removes the rest.
+# Never list Read, Grep or Glob as allowed: unlisted they work inside the worktree only; listed, they
+# read the whole Mac, private notes included (tested 2026-12-23).
 TOOLS = ['Read', 'Grep', 'Glob', 'Edit', 'Write']
+LOCKS, TARGET = {}, ''      # pages other agents are being measured on; the one page a job may change
 # '[locale]' is a character class in a permission rule and matched nothing. path_problems() still
 # checks the exact folder afterwards.
-EDIT_RULES = [f"{t}({p.replace('[locale]', '*')}**)" for t in ('Edit', 'Write') for p in ALLOWED]
+def edit_rules():
+    return [f"{t}({p.replace('[locale]', '*')}{'**' if p.endswith('/') else ''})"
+            for t in ('Edit', 'Write') for p in ALLOWED]
+
+
+def configure(role, worktree, allowed=None, max_files=None):
+    """Point these helpers at another specialist's worktree, branch, log and limits (seo_team_run.py)."""
+    global WORKTREE, STATE, LOG, BRANCH, LOCK, ALLOWED, MAX_FILES, NAME
+    WORKTREE, BRANCH, NAME = worktree, f'seo/{role}-agent-', f'{role.capitalize()} agent'
+    STATE, LOCK = STATE.with_name(f'{role}-agent.last'), STATE.with_name(f'{role}-agent.lock')
+    LOG = LOG.with_name(f'kabatone-{role}-agent.log')
+    ALLOWED, MAX_FILES = allowed or ALLOWED, max_files or MAX_FILES
+
 
 DIAGNOSE = """AI assistants answer the buyer question below without naming Kabat One. Using the data and
 the repo (pages under src/app/[locale]/, approved facts in src/content/cad-vendor-facts.ts), say
@@ -74,15 +91,16 @@ A SECOND OPINION from another model, which has not seen your view. Weigh it; do 
 DO THIS
 1. Read SEO/carry-over.md (row GEO-5), the last 6 entries of CHANGELOG.md, and the pages that should
    answer this question. Do not repeat something already tried.
-2. {onsite}
-3. Outreach: if list_sites is not empty, write SEO/geo/outreach/{day}.md with, per site: the page to
-   get onto if known, why it matters for this question (use the counts), and a short pitch that is
-   ready to send. Skip sites the carry-over ledger says were already contacted; say so.
+2. Make the one change most likely to get us named. Prefer an existing page.
+
+{intel}
+
+PAGES YOU MUST NOT CHANGE (their last change is still being measured): {locks}
 
 RULES
 - Facts about Kabat One come only from src/content/cad-vendor-facts.ts or text already on the site.
-  Facts about a competitor come only from text already on the site. If a fact is missing, leave it
-  out. No new numbers, percentages, customer names or superlatives.
+  Facts about a competitor come only from text already on the site or from COMPETITOR NEWS below. If a
+  fact is missing, leave it out. No new numbers, percentages, customer names or superlatives.
 - Fair to competitors: say who each suits. A page that only praises us is not used as a source.
 - If the gap's market is "us": never imply a US customer or deployment, and never state or
   strengthen a certification, compliance or hosting claim (CJIS, NENA, FedRAMP, GovCloud), even if a
@@ -97,10 +115,6 @@ RULES
 Reply with ONLY a JSON object: {{"page": "/path changed", "change": "one line for the ledger, under
 120 characters", "why": "two sentences", "agreed_with_second_opinion": true or false,
 "disagreement": "what you did differently and why, or empty"}}"""
-ONSITE = 'On-site: make the one change most likely to get us named. Prefer an existing page.'
-NO_ONSITE = ('On-site: change NOTHING under src/. An on-site fix for this question was already graded '
-             '"no lift", so this run is outreach only.')
-
 # Added text that must never go out without a person noticing. The model reviews judge the rest.
 CLAIMS = [(re.compile(r'\d\s?%'), 'percentage'),
           (re.compile(r'\b\d+([.,]\d+)?\s?(x|veces)\b', re.I), 'multiplier'),
@@ -122,10 +136,11 @@ def turn(day):
     return 'us' if day.isocalendar().week % 3 == 1 else 'latam'
 
 
-def pick(gs, market):
-    """The biggest open gap in this week's market, or in the other one if this one has none."""
-    open_ = [g for g in gs if g['score'] > 0]
-    return next((g for g in open_ if g['market'] == market), open_[0] if open_ else None)
+def pick(gs, market, ordered=''):
+    """The biggest open gap in this week's market, or in the other one if this one has none. Gaps a page
+    cannot fix belong to the outreach agent. `ordered` is the question the lead assigned, if any."""
+    open_ = [g for g in gs if g['score'] > 0 and g['cause'] != 'offsite_only']
+    return next((g for g in open_ if g['query'] == ordered), None) or next((g for g in open_ if g['market'] == market), open_[0] if open_ else None)
 
 
 def first_json(text):
@@ -136,11 +151,12 @@ def first_json(text):
         return {}
 
 
-def claude(prompt, cwd, timeout=1800):
-    """(reply text, session id). Raises on failure."""
+def claude(prompt, cwd, timeout=1800, tools=None, allow=None):
+    """The reply text. Raises on failure."""
     r = sh([CLAUDE, '-p', prompt, '--model', MODEL, '--output-format', 'json', '--strict-mcp-config',
             '--setting-sources', 'project',     # no personal plugins: K1's wrote its logs into the change
-            '--tools', ','.join(TOOLS), '--allowedTools', 'Read', 'Grep', 'Glob', *EDIT_RULES],
+            '--tools', ','.join(tools or TOOLS), '--allowedTools',
+            *(allow or edit_rules()), '--disallowedTools', f'Edit({team.FACTS})', f'Write({team.FACTS})'],
            cwd=cwd, timeout=timeout, env=claude_env())
     d = json.loads(r.stdout) if r.stdout.strip().startswith('{') else {}
     if r.returncode or d.get('is_error') or not d:
@@ -190,9 +206,10 @@ def added_lines(cwd, files):
 
 
 def gates(cwd):
-    """Scripted checks. Cheap ones first; types and lint together; the build only if they pass."""
+    """Scripted checks that only read the change: paths, claims, page ownership, types and lint."""
     files = changed(cwd)
     probs = path_problems(files) + claim_problems(added_lines(cwd, files))
+    probs += team.lock_problems(cwd, files, LOCKS, TARGET)
     src = [p for s, p in files if p.startswith('src/') and p.endswith(('.ts', '.tsx')) and 'D' not in s]
     if not src or probs:
         return probs
@@ -203,15 +220,17 @@ def gates(cwd):
         out, _ = p.communicate(timeout=600)
         if p.returncode:
             probs.append(f'{n} failed: {out.strip()[-600:]}')
-    if not probs:
-        before = set(changed(cwd))
-        b = sh(['npm', 'run', 'build'], cwd=cwd, timeout=1500)
-        touched = [p for s, p in set(changed(cwd)) - before if s == 'M']
-        if touched:                       # next build rewrites next-env.d.ts / tsconfig.json
-            sh(['git', 'checkout', '--', *touched], cwd=cwd)
-        if b.returncode:
-            probs.append(f'build failed: {(b.stdout + b.stderr).strip()[-600:]}')
     return probs
+
+
+def build(cwd):
+    """The production build. It runs the changed code, so only after Codex has read and passed it."""
+    before = set(changed(cwd))
+    b = sh(['npm', 'run', 'build'], cwd=cwd, timeout=1500)
+    touched = [p for s, p in set(changed(cwd)) - before if s == 'M']
+    if touched:                           # next build rewrites next-env.d.ts / tsconfig.json
+        sh(['git', 'checkout', '--', *touched], cwd=cwd)
+    return [f'build failed: {(b.stdout + b.stderr).strip()[-600:]}'] if b.returncode else []
 
 
 def check(cwd, gap, result):
@@ -220,13 +239,16 @@ def check(cwd, gap, result):
     probs = gates(cwd)
     if not result['complete']:
         probs.append('the author did not say what it changed and why')
-    context = f"Get Kabat One named for: {gap['query']}\nThe author says: {json.dumps(result, ensure_ascii=False)}"
+    context = (f"{gap.get('goal') or 'Get Kabat One named for: ' + gap['query']}\n"
+               f"The author says: {json.dumps(result, ensure_ascii=False)}\n{gap.get('support', '')}")
     rev, err = cx.review(context, cwd, 'HEAD')
     if rev is None:
         probs.append(f'Codex review did not run: {err}')
     elif rev['verdict'] == 'block':
         probs += [f"Codex: {f['problem']} [{f['file']}] \"{f['evidence'][:160]}\" Fix: {f['fix']}"
                   for f in rev['findings'] if f['severity'] == 'blocker'] or [f"Codex: {rev['summary']}"]
+    if not probs:
+        probs = build(cwd)
     return probs, rev
 
 
@@ -234,7 +256,7 @@ def record(cwd, gap, result, day):
     """Outcome row: what should move, from what, checked when."""
     path = cwd / 'SEO' / 'outcomes.csv'
     rows = list(csv.DictReader(path.open(newline='')))
-    n = max(int(re.sub(r'\D', '', r['id']) or 0) for r in rows) + 1
+    n = max((int(r['id'][4:]) for r in rows if re.fullmatch(r'OUT-\d+', r['id'])), default=0) + 1
     row = dict.fromkeys(rows[0], '')
     row.update(id=f'OUT-{n}', shipped=day, change=result.get('change', '')[:160], target_type='geo_query',
                target=gap['query'], metric='named_pct', expected='up', baseline=round(100 * gap['share'], 1),
@@ -247,15 +269,11 @@ def record(cwd, gap, result, day):
     return row['id']
 
 
-def changelog(cwd, gap, result, day, oid):
+def changelog(cwd, title, items, day):
     md, page = cwd / 'CHANGELOG.md', cwd / 'changelog.html'
     s, h = md.read_text(), page.read_text()
     major, minor = map(int, re.search(r'^## \[v?(\d+)\.(\d+)\]', s, re.M).groups())
-    v, q = f'v{major}.{minor + 1}', gap['query']
-    title = 'GEO agent: ' + (result.get('change') or 'outreach drafts')
-    items = [f'Target question: "{q}". Named in {gap["named"]} of {gap["answers"]} AI answers before this change.',
-             result.get('why', ''), f'Graded in {CHECK_WEEKS} weeks against untouched questions'
-             + (f' ({oid}).' if oid else '.')]
+    v = f'v{major}.{minor + 1}'
     items = [i for i in items if i]
     at = re.search(r'^## \[', s, re.M).start()
     md.write_text(s[:at] + f'## [{v}] – {day} — {title}\n\n**Changed**\n' + ''.join(f'- {i}\n' for i in items) + '\n' + s[at:])
@@ -273,7 +291,7 @@ def changelog(cwd, gap, result, day, oid):
 def pr_body(gap, opinion, result, probs, rev, oid, first_round):
     lo, hi = gap['range']
     src = ', '.join(f'{d} ({n})' for d, n in gap['top_sources'][:6])
-    o = [f"**Buyer question:** {gap['query']}", '',
+    o = [f"**Buyer question:** {gap['query']}", '', gap['chosen'], '',
          f"AI answers name Kabat One in **{gap['named']} of {gap['answers']}** (likely range {lo:.0%} to {hi:.0%}). "
          f"They read our site in {gap['read_share']:.0%} of answers and a vendor list site in {gap['list_site_share']:.0%}.",
          f"By engine: {', '.join(f'{k} {v}' for k, v in gap['engines'].items())}. Built from: {src}.", '',
@@ -284,13 +302,12 @@ def pr_body(gap, opinion, result, probs, rev, oid, first_round):
           if opinion else 'No diagnosis this run.'),
          f"\nWhere Claude disagreed: {result.get('disagreement') or 'nowhere material'}", '', '### Checks']
     if first_round:
-        o.append(f'- First attempt had {len(first_round)} problem(s), sent back once:')
-        o += [f'  - {p[:300]}' for p in first_round]
+        o.append(f'- First attempt had {len(first_round)} problem(s), sent back once. Details are in the log on the Mac.')
     o += [f'- **Still open:** {p[:400]}' for p in probs] or ['- Paths, claims, types, lint and build pass.']
     if rev:
         o.append(f"- Codex review: **{rev['verdict']}**. {rev['summary']}")
         o += [f"  - Note: {f['problem']}" for f in rev['findings'] if f['severity'] == 'note'][:6]
-    o += ['', f'Merging publishes the page change. Outreach drafts, if any, are in `SEO/geo/outreach/`; nothing was sent.'
+    o += ['', 'Merging publishes the page change.'
           + (f' Result graded as {oid} in {CHECK_WEEKS} weeks.' if oid else ''), '',
           '🤖 Generated with [Claude Code](https://claude.com/claude-code)']
     return '\n'.join(o)
@@ -315,7 +332,7 @@ def park(reason):
     if changed(WORKTREE):
         br = sh(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=WORKTREE).stdout.strip()
         sh(['git', 'add', '-A'], cwd=WORKTREE, check=True)
-        sh(['git', 'commit', '-q', '-m', f'Unfinished GEO agent run, not for merge: {reason[:120]}'],
+        sh(['git', 'commit', '-q', '-m', f'Unfinished {NAME} run, not for merge: {reason[:120]}'],
            cwd=WORKTREE, check=True)
         log(f'unfinished edits kept on local branch {br}')
     sh(['git', 'checkout', '--', TOOL_LOGS], cwd=WORKTREE)
@@ -358,6 +375,56 @@ def publish(repo):
     return not ahead()
 
 
+def open_pr_pages():
+    """[(url, pages)] of open PRs, so nobody edits a page twice at once. PRs untouched for 30 days are
+    parked work, not work in progress, and would hold their pages forever."""
+    r = sh([GH, 'pr', 'list', '--state', 'open', '--limit', '50', '--json', 'number,url,updatedAt'], cwd=JOB_REPO, check=True)
+    since = (date.today() - timedelta(days=30)).isoformat()
+    out = []
+    for p in json.loads(r.stdout):
+        if p['updatedAt'][:10] >= since:
+            ref = f"refs/seo-team/pr-{p['number']}"
+            sh(['git', 'fetch', '-q', 'origin', f"+pull/{p['number']}/head:{ref}"], cwd=JOB_REPO, check=True)
+            base = sh(['git', 'merge-base', 'origin/main', ref], cwd=JOB_REPO, check=True).stdout.strip()
+            names = sh(['git', 'diff', '--name-only', base, ref, '--', 'src'], cwd=JOB_REPO, check=True).stdout.splitlines()
+            out.append((p['url'], team.touched_pages(JOB_REPO, [('M', n) for n in names], base, ref)))
+            sh(['git', 'update-ref', '-d', ref], cwd=JOB_REPO)
+    return out
+
+
+def ship(a, branch, keep, change, v, body, probs):
+    """Commit, push, open the PR. Draft if anything is still wrong. Never merges. Two things are never
+    pushed, not even as a draft, because the repo is public: private text, and edits to approved facts."""
+    day = date.today().isoformat()
+    if team.FACTS in keep:
+        raise RuntimeError('the change edits the approved facts; not published')
+    lines = '\n'.join(l for _, l in added_lines(WORKTREE, [f for f in changed(WORKTREE) if f[1] in keep]))
+    leaks = team.private_leaks('\n'.join([lines, body, change]))
+    if leaks:
+        raise RuntimeError(f'matches private notes, not published: {leaks}')
+    sh(['git', 'add', '--', *keep, 'CHANGELOG.md', 'changelog.html', 'SEO/outcomes.csv'], cwd=WORKTREE, check=True)
+    title = f"SEO: {change[:80]} ({v})"
+    sh(['git', 'commit', '-q', '-m', title + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'],
+       cwd=WORKTREE, check=True)
+    log(f'committed on {branch}: {title}; {len(probs)} open problem(s)')
+    text = LOG.with_name(f'{LOG.stem}-{day}.md')
+    text.write_text(body)
+    if a.local:
+        log(f'local run: not pushed. PR text: {text}')
+        return 0
+    who = sh([GH, 'auth', 'status', '--active'], cwd=WORKTREE)
+    if EXPECTED_GH_ACCOUNT not in who.stdout + who.stderr:
+        raise RuntimeError(f'gh is not signed in as {EXPECTED_GH_ACCOUNT}; work is on local branch {branch}')
+    sh(['git', 'push', '-q', '-u', 'origin', branch], cwd=WORKTREE, check=True)
+    pr = sh([GH, 'pr', 'create', '--base', 'main', '--head', branch, '--title', title, '--body', body]
+            + (['--draft'] if probs else []), cwd=WORKTREE)
+    if pr.returncode:
+        raise RuntimeError(f'{branch} is pushed but the PR was not created: {pr.stderr.strip()[:200]}')
+    log(f'PR: {pr.stdout.strip()}')
+    notify(NAME, f"{'Draft PR with open problems' if probs else 'PR ready'}: {title}")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     for f in ('--catch-up', '--dry-run', '--local'):
@@ -375,6 +442,8 @@ def main():
     except BlockingIOError:
         log('another GEO agent run is in progress')      # its worktree is not ours to touch
         return 0
+    if not a.dry_run:
+        team.wait_turn()
     try:
         rc = run(a)
         reason = f'exit {rc}'
@@ -448,22 +517,33 @@ def run(a):
             notify('GEO agent', 'New AI answers are saved on this Mac but did not reach GitHub. See the log.')
         branch = fresh()
     gs, _ = rank(where)
-    gap = pick(gs, market)
+    order = team.assignment(WORKTREE, 'geo')
+    gap = pick(gs, market, order.get('query', ''))
     if not gap:
         log('no open gap to work on')
         return 0
     log(f"gap: {gap['query']} ({gap['named']}/{gap['answers']}, {gap['cause']})")
+    want = order.get('query', '')
+    gap['chosen'] = ('Assigned by the lead.' if want == gap['query'] else f'The lead assigned "{want}", which is not an '
+                     'open gap a page can fix now, so the agent used its own ranking.' if want else
+                     "Chosen from the agent's own ranking: the lead had not assigned a question.")
     data = json.dumps(gap, ensure_ascii=False, indent=1)
+    global LOCKS
+    LOCKS = team.locked(WORKTREE / 'SEO' / 'outcomes.csv', open_pr_pages())
+    news = team.intel()
     if a.dry_run:
         print(data)
+        print('assigned by the lead:', order or 'nothing, using own ranking')
+        print('locked pages:', LOCKS, '\nverified competitor news:', len(news))
         return 0
 
     sh(['npm', 'ci', '--silent'], cwd=WORKTREE, timeout=900, check=True)
     opinion, err = cx.codex(DIAGNOSE.format(gap=data), DIAGNOSIS, WORKTREE)
     log(f"codex diagnosis: {'ok' if opinion else err}")
     prompt = BUILD.format(gap=data, opinion=json.dumps(opinion, ensure_ascii=False, indent=1) if opinion else 'none this run',
-                          onsite=NO_ONSITE if gap['cause'] == 'offsite_only' else ONSITE, day=day,
+                          intel=team.intel_text(news), locks=', '.join(LOCKS) or 'none',
                           max_files=MAX_FILES, allowed=', '.join(ALLOWED))
+    gap['support'] = team.intel_text(news)
     result = clean_result(first_json(claude(prompt, WORKTREE)))
     if not changed(WORKTREE):
         log('nothing changed; stopping')
@@ -472,7 +552,7 @@ def run(a):
     probs, rev = check(WORKTREE, gap, result)
     first = probs
     if probs:
-        log(f'{len(probs)} problem(s), one repair round')
+        log(f'{len(probs)} problem(s), one repair round: {probs}')
         reply = first_json(claude(prompt + '\n\nYour change is already in the files. A reviewer found these '
                                   'problems. Fix each one, or remove the text at issue; add nothing else. Then reply '
                                   'with the same JSON.\n- ' + '\n- '.join(probs), WORKTREE))
@@ -480,31 +560,19 @@ def run(a):
         probs, rev = check(WORKTREE, gap, result)
 
     keep = [p for _, p in changed(WORKTREE) if p.startswith(ALLOWED)]
+    pages = sorted(team.touched_pages(WORKTREE, changed(WORKTREE)))
+    if not pages:
+        log('the repair removed every change; nothing to hand over')
+        notify('GEO agent', 'No change made this week. See the log.')
+        return 1
+    result['page'] = ', Page '.join(pages)      # from the files, not from what the author says; all get locked
     onsite = any(p.startswith('src/') for p in keep)
     oid = record(WORKTREE, gap, result, day) if onsite else ''
-    v = changelog(WORKTREE, gap, result, day, oid)
+    v = changelog(WORKTREE, 'GEO agent: ' + result['change'], [
+        f'Target question: "{gap["query"]}". Named in {gap["named"]} of {gap["answers"]} AI answers before this change.',
+        result['why'], f'Graded in {CHECK_WEEKS} weeks against untouched questions' + (f' ({oid}).' if oid else '.')], day)
     body = pr_body(gap, opinion, result, probs, rev, oid, first)
-    sh(['git', 'add', '--', *keep, 'CHANGELOG.md', 'changelog.html', 'SEO/outcomes.csv'], cwd=WORKTREE, check=True)
-    title = f"SEO: {result['change'][:80]} ({v})"
-    sh(['git', 'commit', '-q', '-m', title + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'],
-       cwd=WORKTREE, check=True)
-    log(f'committed on {branch}: {title}; {len(probs)} open problem(s)')
-    text = LOG.parent / f'kabatone-geo-agent-{day}.md'
-    text.write_text(body)
-    if a.local:
-        log(f'local run: not pushed. PR text: {text}')
-        return 0
-    who = sh([GH, 'auth', 'status', '--active'], cwd=WORKTREE)
-    if EXPECTED_GH_ACCOUNT not in who.stdout + who.stderr:
-        raise RuntimeError(f'gh is not signed in as {EXPECTED_GH_ACCOUNT}; work is on local branch {branch}')
-    sh(['git', 'push', '-q', '-u', 'origin', branch], cwd=WORKTREE, check=True)
-    pr = sh([GH, 'pr', 'create', '--base', 'main', '--head', branch, '--title', title, '--body', body]
-            + (['--draft'] if probs else []), cwd=WORKTREE)
-    if pr.returncode:
-        raise RuntimeError(f'{branch} is pushed but the PR was not created: {pr.stderr.strip()[:200]}')
-    log(f'PR: {pr.stdout.strip()}')
-    notify('GEO agent', f"{'Draft PR with open problems' if probs else 'PR ready'}: {title}")
-    return 0
+    return ship(a, branch, keep, result['change'], v, body, probs)
 
 
 if __name__ == '__main__':

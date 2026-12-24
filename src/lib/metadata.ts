@@ -82,7 +82,7 @@ export function generatePageMetadata(
           url: 'https://kabatone.com/og-default.png',
           width: 1200,
           height: 630,
-          alt: 'Kabat One — Public Safety Platform',
+          alt: locale === 'es' ? 'Kabat One — Plataforma de seguridad pública' : 'Kabat One — Public Safety Platform',
         },
       ],
     },

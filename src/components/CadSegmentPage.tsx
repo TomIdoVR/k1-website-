@@ -35,8 +35,9 @@ export type SegmentCopy = {
   articleDescription: string
 }
 
-/** `download` (optional) renders after the requirements, e.g. a gated PDF of the page. */
-export default function CadSegmentPage({ es, c, download }: { es: boolean; c: SegmentCopy; download?: ReactNode }) {
+/** `download` (optional) renders after the requirements, e.g. a gated PDF of the page.
+    `published` is the page's first publication date (YYYY-MM-DD); the default is the first batch's. */
+export default function CadSegmentPage({ es, c, download, published = '2026-11-02' }: { es: boolean; c: SegmentCopy; download?: ReactNode; published?: string }) {
   const ACCENT = '#06b6d4'
   const base = 'https://kabatone.com' + (es ? '/es' : '')
   const url = `${base}/resources/${c.slug}`
@@ -51,7 +52,7 @@ export default function CadSegmentPage({ es, c, download }: { es: boolean; c: Se
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema(c.articleHeadline, c.articleDescription, url, '2026-11-02')) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema(c.articleHeadline, c.articleDescription, url, published)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema(c.faqs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(breadcrumbs)) }} />
       <Nav />

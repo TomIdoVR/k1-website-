@@ -38,6 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from claude_headless import CLAUDE, KEYCHAIN_SERVICE, auth_ok, env as claude_env  # noqa: E402
 import codex_headless  # noqa: E402
+import seo_team  # noqa: E402
 
 JOB_REPO = Path.home() / 'dev' / 'k1-website'           # the data jobs' checkout (stays on main)
 WORKTREE = Path.home() / 'dev' / 'k1-director'
@@ -71,6 +72,12 @@ RULES = """UNATTENDED SCHEDULED RUN. Nobody is watching this session; Omer reads
   since the last report), any data file a collector script writes under SEO/, and one new
   entry at the top of CHANGELOG.md and of changelog.html (next version after the top entry;
   title "Weekly SEO report {date}").
+- You lead a team (SEO/SEO-TEAM.md). Write this week's orders to SEO/team-plan.json, exactly:
+  {{"week": "{monday}", "geo": {{"query": "", "why": ""}}, "seo": {{"page": "", "why": ""}},
+  "writer": {{"mode": "refresh or new", "page": "", "topic": "", "why": ""}}, "outreach": {{"site": "", "why": ""}}}}
+  Leave a field empty to let that specialist choose. geo.query must be a question from
+  SEO/geo/geo-queries.txt. Never assign a page that has an ungraded row in SEO/outcomes.csv, or
+  one page to two specialists. State the orders and reasons in the report's plan section.
 - Do not git commit, push, open PRs or switch branches: the wrapper does that.
 - No claude.ai artifact this week (unattended); say so in the report's source line.
 - If a data pull fails, say so in the report and keep going with what you have. A report that
@@ -184,6 +191,8 @@ do not trust the affected figures. A FIXD line means an open carry-over item can
 
 Trend charts: {chart_line}
 
+{seo_team.intel_text(seo_team.intel())}
+
 Also: grade every outcome-ledger row that seo_diff marks as due."""
 
 
@@ -257,6 +266,7 @@ def main():
     log(f'prerequisites: {pre}')
 
     if not args.dry_run:
+        seo_team.wait_turn()
         STAMP.parent.mkdir(parents=True, exist_ok=True)
         STAMP.write_text(monday)          # written at start: a crash must not re-run all day
     make_worktree(branch, args.base)
@@ -266,7 +276,7 @@ def main():
     log(f"charts: {chart_err or 'ok'}")
     prompt = build_prompt(date, monday, pre, reg, chart_err)
     if args.dry_run:
-        print('\n--- PROMPT ---\n' + prompt + '\n--- RULES ---\n' + RULES.format(date=date))
+        print('\n--- PROMPT ---\n' + prompt + '\n--- RULES ---\n' + RULES.format(date=date, monday=monday))
         sh(['git', 'worktree', 'remove', '--force', str(WORKTREE)], cwd=JOB_REPO)
         sh(['git', 'branch', '-D', branch], cwd=JOB_REPO)
         return 0
@@ -275,7 +285,7 @@ def main():
     env = claude_env()
     try:
         r = sh([CLAUDE, '-p', prompt, '--model', MODEL, '--output-format', 'json',
-                '--append-system-prompt', RULES.format(date=date), '--allowedTools', *ANALYST_TOOLS],
+                '--append-system-prompt', RULES.format(date=date, monday=monday), '--allowedTools', *ANALYST_TOOLS],
                cwd=WORKTREE, timeout=ANALYST_TIMEOUT, env=env)
         result = json.loads(r.stdout) if r.stdout.strip().startswith('{') else {}
         log(f"analyst finished: exit {r.returncode}, turns {result.get('num_turns')}, "
@@ -289,6 +299,10 @@ def main():
         notify('SEO director run failed', f'No report for {date}. See {LOG}')
         return 1
 
+    orders = [r for r in ('geo', 'seo', 'writer', 'outreach')
+              if any(v for k, v in seo_team.assignment(WORKTREE, r).items() if k != 'why')]
+    log(f"orders for the team: {orders or 'none'}")
+
     # Only what the analyst was allowed to touch goes into the commit.
     sh(['git', 'add', '--', 'SEO', 'CHANGELOG.md', 'changelog.html'], cwd=WORKTREE, check=True)
     stray = sh(['git', 'status', '--porcelain'], cwd=WORKTREE).stdout
@@ -301,6 +315,13 @@ def main():
     sh(['git', 'commit', '-q', '-m', msg + '\n\nScheduled run (scripts/seo_director_run.py).\n\n'
         'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'], cwd=WORKTREE, check=True)
 
+    # The analyst has a shell and this repo is public: nothing from the private folder may go out.
+    added = '\n'.join(l for l in sh(['git', 'show', '--format=', 'HEAD'], cwd=WORKTREE).stdout.splitlines() if l.startswith('+'))
+    leaks = seo_team.private_leaks(added)
+    if leaks:
+        log(f'report matches private notes, not pushed: {leaks}')
+        notify('SEO director run stopped', f'The report matches private notes. It is on local branch {branch}.')
+        return 1
     if not gh_account_ok():
         log(f'gh active account is not {EXPECTED_GH_ACCOUNT}; committed locally, not pushed')
         notify('SEO director run', f'Report committed on {branch} but not pushed (gh account).')
@@ -317,6 +338,8 @@ def main():
             f"- Data jobs: GEO latest {pre['geo_latest']}, traffic snapshot "
             f"{'yes' if pre['traffic_ok'] else 'MISSING'}, keyword snapshot {'yes' if pre['keywords_ok'] else 'MISSING'}\n"
             + (f'- Files the analyst changed outside its allowed paths (not committed): {stray}\n' if stray else '')
+            + (f"- Orders for the team: {', '.join(orders)}\n" if orders else
+               '- **No orders for the team this week:** each specialist will use its own ranking.\n')
             + second_opinion(date)
             + '\nScheduled Monday director run. Nothing in this PR changes the site; merging it '
               'records the report, carry-over and outcome grades. Actions in the plan need their '
