@@ -1256,6 +1256,11 @@ export const metadata = {
     description: "What fire and EMS dispatch software must do: protocol triage, pre-arrival instructions, unit recommendation by capability, response plans, hospital coordination and time reporting.",
     canonical: "https://kabatone.com/resources/fire-ems-dispatch-software",
   },
+  integratedDispatchSystems: {
+    title: "Integrated Dispatch Systems: What to Connect and Check | Kabat One",
+    description: "What an integrated dispatch system should connect: 911 calls, CAD, map, units, live video and sensors. Questions for each vendor and how to test it in a demo.",
+    canonical: "https://kabatone.com/resources/integrated-dispatch-systems",
+  },
   estadisticas911: {
     title: "911 Statistics in Mexico 2026: Calls by State | Kabat One",
     description: "Mexico 9-1-1 calls, January to September 2026: 41.1 million, 71.85% not passed to an agency, the most reported emergencies and all 32 states, from official SESNSP data.",

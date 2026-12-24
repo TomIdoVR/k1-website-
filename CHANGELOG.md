@@ -1,3 +1,10 @@
+## [v2.475] – 2026-12-23 — New page: integrated dispatch systems, in English and Spanish
+
+**Changed**
+- The Writer's first page: what an integrated dispatch system should connect, what to ask each vendor and how to test it in a demonstration.
+- Google shows us for "integrated dispatch" searches around position 25, on a general definition page; this page answers them directly.
+- Clicks are compared six weeks after it goes live (OUT-writer-20261223).
+
 ## [v2.474] – 2026-12-23 — An SEO team with one lead and five specialists
 
 **Added / Fixed**
