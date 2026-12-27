@@ -1,3 +1,14 @@
+## [v2.477] – 2026-12-27 — The Intel agent watches competitors' new pages
+
+**Added**
+- `scripts/competitor_pages.py`: every Monday, compares the CAD and 911 pages in 13 competitors' public sitemaps with the last list and reports only new addresses. Edit dates are not used: they are often restamped in bulk. Sites that refuse automated readers are reported as not read.
+- The SEO agent, the Writer and the lead receive the new addresses as ideas, never as a source for a claim.
+- GINA Software is on the competitor watch list. It publishes "alternatives" pages for several CAD vendors.
+
+**Fixed**
+- Outreach now sees each site's contact notes, and a script drops a draft sent to an address in the tracker's new `bounced` column.
+- Regression test R30 covers both.
+
 ## [v2.476] – 2026-12-24 — The privacy check's own test no longer fails after a merge
 
 **Changed**
