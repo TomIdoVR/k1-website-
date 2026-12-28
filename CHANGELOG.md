@@ -8,6 +8,25 @@
 - /resources/cad-dispatch-software-latin-america no longer makes unsourced claims about named vendors (English only, no video view, 12 to 24 months). The column is now what to ask a vendor.
 - "Legacy" is gone where it described these vendors on /vs/cad and the United States guide.
 
+## [v2.479] – 2026-12-28 — Weekly SEO report 2026-12-28
+
+**Added**
+- `SEO/weekly-report-2026-12-28.md`, written by the unattended Monday director run. Analysis only: no site code changed,
+  nothing deploys. No claude.ai artifact this week.
+  - **Search clicks −5.3%** on the previous 28 days (590 vs 623). Dec 24–26 ran at 9 clicks a day against 24, which is
+    more than the whole gap: the holiday, not rankings.
+  - **GEO flat.** The question set grew 60 → 74 on 12-23; on the 60 shared questions Perplexity went 32 → 33, ChatGPT
+    15 → 15, Claude 29 → 26 of 120. CAD block 1 of 15 on every engine (1–2 for five weeks). Gemini not written (AI Studio monthly
+    spending cap).
+  - **#1 is still Omer's paid-list decision** (GEO-5, 12 weeks).
+- `SEO/team-plan.json`, the first weekly orders: GEO "NG911-ready CAD dispatch software"; SEO
+  `/resources/what-is-emergency-dispatch-software`; Writer refreshes `/resources/fire-ems-dispatch-software`; Outreach follows up
+  with govtechlist.com.
+- `SEO/outcomes.csv`: OUT-9 (v2.473 Claude batch: complete runs per Monday). No row was due. OUT-7 and OUT-8 now count from
+  12-28, the day PR #93 merged.
+- `SEO/carry-over.md`: new OPS-10 (Gemini spending cap) and PIPE-11 (Slack brief branch count is shallow again); OPS-8 closed.
+- Correction added at the top of the report: govtechlist also reaches Claude, so the free follow-up comes before the paid-list test.
+
 ## [v2.478] – 2026-12-27 — Hexagon and Tyler pages answer "CAD alternatives" with current facts
 
 **Changed**
