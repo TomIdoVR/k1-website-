@@ -38,7 +38,7 @@ export default async function VsCarbyneePage({
     },
     {
       question: '¿Carbyne incluye software de despacho CAD?',
-      answer: 'No. Carbyne se especializa en el manejo de llamadas de emergencia — enriquecimiento de datos del llamante, ubicación precisa y video en tiempo real. No incluye un módulo CAD para despachar unidades, rastrear respondedores en un mapa GIS ni gestionar el ciclo de vida del incidente. Las agencias que usan Carbyne necesitan un sistema CAD separado — como Motorola PremierOne o Hexagon HxGN OnCall — para el despacho. Kabat One incluye K-Dispatch como módulo CAD nativo.',
+      answer: 'No. Carbyne se especializa en el manejo de llamadas de emergencia — enriquecimiento de datos del llamante, ubicación precisa y video en tiempo real. No incluye un módulo CAD para despachar unidades, rastrear respondedores en un mapa GIS ni gestionar el ciclo de vida del incidente. Las agencias que usan Carbyne necesitan un sistema CAD separado — como Motorola PremierOne o Octave OnCall Dispatch (antes HxGN OnCall Dispatch) — para el despacho. Kabat One incluye K-Dispatch como módulo CAD nativo.',
     },
     {
       question: '¿Qué pasa después de la llamada en Carbyne vs Kabat One?',
@@ -63,7 +63,7 @@ export default async function VsCarbyneePage({
     },
     {
       question: 'Does Carbyne include CAD dispatch software?',
-      answer: 'No. Carbyne specializes in emergency call handling — caller data enrichment, precise location, and real-time video. It does not include a CAD module for dispatching units, tracking responders on a GIS map, or managing the incident lifecycle. Agencies using Carbyne need a separate CAD system — such as Motorola PremierOne or Hexagon HxGN OnCall — for dispatch. Kabat One includes K-Dispatch as a native CAD module.',
+      answer: 'No. Carbyne specializes in emergency call handling — caller data enrichment, precise location, and real-time video. It does not include a CAD module for dispatching units, tracking responders on a GIS map, or managing the incident lifecycle. Agencies using Carbyne need a separate CAD system — such as Motorola PremierOne or Octave OnCall Dispatch (formerly HxGN OnCall Dispatch) — for dispatch. Kabat One includes K-Dispatch as a native CAD module.',
     },
     {
       question: 'What happens after the call in Carbyne vs Kabat One?',

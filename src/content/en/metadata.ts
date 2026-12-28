@@ -276,11 +276,11 @@ export const metadata = {
   },
   psimAlternatives: {
     title: "Best PSIM Alternatives for Smart Cities 2026 | Kabat One",
-    description: "The best alternatives to a traditional PSIM for smart cities and public safety: Kabat One, Genetec, CNL IPSecurityCenter, Hexagon compared — why cities switch and the best unified platform.",
+    description: "The best alternatives to a traditional PSIM for smart cities and public safety: Kabat One, Genetec, CNL IPSecurityCenter, Octave (Hexagon) compared — why cities switch and the best unified platform.",
     canonical: "https://kabatone.com/resources/psim-alternatives",
     og: {
       title: "Best PSIM Alternatives for Smart Cities (2026)",
-      description: "Compare the real PSIM alternatives — Kabat One, Genetec, CNL IPSecurityCenter, Hexagon, Advancis, Motorola — and when a unified platform beats a correlation layer.",
+      description: "Compare the real PSIM alternatives — Kabat One, Genetec, CNL IPSecurityCenter, Octave (Hexagon), Advancis, Motorola — and when a unified platform beats a correlation layer.",
       image: "https://kabatone.com/images/og-default.jpg",
     },
   },
@@ -326,7 +326,7 @@ export const metadata = {
   },
   rtccSoftware: {
     title: "Best RTCC Software 2026: Real-Time Crime Center Vendors | Kabat One",
-    description: "Compare RTCC software vendors (Axon/Fusus, Genetec, Hexagon, Mark43, Milestone, Motorola, Verkada, Kabat One): what real-time crime center software is, selection criteria, cost.",
+    description: "Compare RTCC software vendors (Axon/Fusus, Genetec, Octave, Mark43, Milestone, Motorola, Verkada, Kabat One): what real-time crime center software is, selection criteria, cost.",
     canonical: "https://kabatone.com/resources/rtcc-software",
     og: {
       title: "Best RTCC Software: Real-Time Crime Center Platforms Compared",

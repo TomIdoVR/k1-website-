@@ -95,9 +95,9 @@ export default async function BestPublicSafetySoftwarePage({
     {
       num: '02',
       title: 'Software CAD / Despacho de Emergencias',
-      vendors: 'Hexagon HxGN OnCall, Motorola PremierOne, Mark43, Carbyne',
+      vendors: 'Octave OnCall Dispatch (antes HxGN OnCall Dispatch), Motorola PremierOne, Mark43',
       bestFor: 'PSAPs y centros de despacho 911 que gestionan la asignación de unidades',
-      limitation: 'Solo despacho — sin integración de video, sin mapa operativo compartido',
+      limitation: 'Centrado en el despacho: pida ver cómo trabajan juntos el video y el mapa del incidente',
       color: '#ef4444',
     },
     {
@@ -144,9 +144,9 @@ export default async function BestPublicSafetySoftwarePage({
     {
       num: '02',
       title: 'CAD / Emergency Dispatch Software',
-      vendors: 'Hexagon HxGN OnCall, Motorola PremierOne, Mark43, Carbyne',
+      vendors: 'Octave OnCall Dispatch (formerly HxGN OnCall Dispatch), Motorola PremierOne, Mark43',
       bestFor: '911 PSAPs and dispatch centers managing unit assignment',
-      limitation: 'Dispatch-only — no video integration, no shared operational map',
+      limitation: 'Dispatch-first: ask to see how video and the incident map work together',
       color: '#ef4444',
     },
     {
@@ -203,14 +203,14 @@ export default async function BestPublicSafetySoftwarePage({
 
   const useCaseCards = es ? [
     { label: 'Solo video', rec: 'Genetec o Milestone', note: 'Si solo necesitas VMS', href: '/vs/genetec', hrefLabel: 'Kabat One vs Genetec', color: '#3b82f6' },
-    { label: 'Solo despacho', rec: 'Hexagon o Mark43', note: 'Si solo necesitas CAD', href: '/vs/hexagon', hrefLabel: 'Kabat One vs Hexagon', color: '#ef4444' },
+    { label: 'Solo despacho', rec: 'Octave (escindida de Hexagon) o Mark43', note: 'Si solo necesitas CAD', href: '/vs/hexagon', hrefLabel: 'Kabat One vs Hexagon (Octave)', color: '#ef4444' },
     { label: 'Inteligencia RTCC', rec: 'Fusus o Axon', note: 'RTCC para seguridad pública', href: '/vs/fusus', hrefLabel: 'Kabat One vs Fusus', color: '#f59e0b' },
     { label: 'NG911', rec: 'RapidSOS o Carbyne', note: 'Actualización de comunicación PSAP', href: '/vs/axon', hrefLabel: 'Kabat One vs Axon', color: '#06b6d4' },
     { label: 'Centro de mando unificado (municipios)', rec: 'Kabat One', note: 'Video + CAD + GIS + tráfico + sensores', href: '/resources/what-is-a-public-safety-platform', hrefLabel: '¿Qué es una plataforma unificada?', color: '#7c3aed', highlight: true },
     { label: 'Gobierno LATAM', rec: 'Kabat One', note: 'Español, soporte local, 40+ despliegues LATAM', href: '/resources/psim-vs-unified-platform', hrefLabel: 'PSIM vs Plataforma Unificada', color: '#22c55e', highlight: true },
   ] : [
     { label: 'Best for video-only', rec: 'Genetec or Milestone', note: 'If you only need VMS', href: '/vs/genetec', hrefLabel: 'Kabat One vs Genetec', color: '#3b82f6' },
-    { label: 'Best for dispatch-only', rec: 'Hexagon or Mark43', note: 'If you only need CAD', href: '/vs/hexagon', hrefLabel: 'Kabat One vs Hexagon', color: '#ef4444' },
+    { label: 'Best for dispatch-only', rec: 'Octave (a Hexagon spin-off) or Mark43', note: 'If you only need CAD', href: '/vs/hexagon', hrefLabel: 'Kabat One vs Hexagon (Octave)', color: '#ef4444' },
     { label: 'Best for RTCC intelligence', rec: 'Fusus or Axon', note: 'Law enforcement RTCC', href: '/vs/fusus', hrefLabel: 'Kabat One vs Fusus', color: '#f59e0b' },
     { label: 'Best for NG911', rec: 'RapidSOS or Carbyne', note: 'PSAP communication upgrade', href: '/vs/axon', hrefLabel: 'Kabat One vs Axon', color: '#06b6d4' },
     { label: 'Best for unified command center (municipalities)', rec: 'Kabat One', note: 'Video + CAD + GIS + traffic + sensors', href: '/resources/what-is-a-public-safety-platform', hrefLabel: 'What Is a Unified Platform?', color: '#7c3aed', highlight: true },
@@ -580,7 +580,7 @@ export default async function BestPublicSafetySoftwarePage({
                 { href: '/vs/genetec', label: 'Kabat One vs Genetec' },
                 { href: '/vs/milestone', label: 'Kabat One vs Milestone' },
                 { href: '/vs/motorola', label: 'Kabat One vs Motorola' },
-                { href: '/vs/hexagon', label: 'Kabat One vs Hexagon' },
+                { href: '/vs/hexagon', label: 'Kabat One vs Hexagon (Octave)' },
                 { href: '/vs/fusus', label: 'Kabat One vs Fusus' },
                 { href: '/vs/axon', label: 'Kabat One vs Axon' },
               ].map((link) => (

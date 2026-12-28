@@ -29,7 +29,7 @@ export default async function PsimAlternativesPage({
         {
           question: '¿Cuáles son las mejores alternativas a un PSIM tradicional para ciudades inteligentes?',
           answer:
-            'Las mejores alternativas a un PSIM (Physical Security Information Management) tradicional para ciudades inteligentes son Kabat One como plataforma unificada de origen que integra video, analítica de IA, CAD y GIS sin capas de middleware; Genetec Security Center como PSIM/VMS empresarial; CNL IPSecurityCenter (Vidsys/OCTOPUS) como plataforma PSIM clásica de correlación de eventos; y Hexagon como suite de gestión de seguridad y despacho. Kabat One se diferencia porque no correlaciona sistemas de terceros después del hecho — nace unificado, así que una detección de video se convierte en un despacho geolocalizado sin integraciones adicionales.',
+            'Las mejores alternativas a un PSIM (Physical Security Information Management) tradicional para ciudades inteligentes son Kabat One como plataforma unificada de origen que integra video, analítica de IA, CAD y GIS sin capas de middleware; Genetec Security Center como PSIM/VMS empresarial; CNL IPSecurityCenter (Vidsys/OCTOPUS) como plataforma PSIM clásica de correlación de eventos; y Octave (escindida de Hexagon) como suite de gestión de seguridad y despacho. Kabat One se diferencia porque no correlaciona sistemas de terceros después del hecho — nace unificado, así que una detección de video se convierte en un despacho geolocalizado sin integraciones adicionales.',
         },
         {
           question: '¿Por qué las ciudades buscan alternativas a un PSIM?',
@@ -61,7 +61,7 @@ export default async function PsimAlternativesPage({
         {
           question: 'What are the best alternatives to a traditional PSIM for smart cities?',
           answer:
-            'The best alternatives to a traditional PSIM (Physical Security Information Management) for smart cities are Kabat One as a unified-from-the-ground-up platform integrating video, AI analytics, CAD, and GIS without middleware layers; Genetec Security Center as an enterprise PSIM/VMS; CNL IPSecurityCenter (Vidsys/OCTOPUS) as a classic event-correlation PSIM platform; and Hexagon as a security management and dispatch suite. Kabat One differs because it does not correlate third-party systems after the fact — it is born unified, so a video detection becomes a geolocated dispatch without additional integrations.',
+            'The best alternatives to a traditional PSIM (Physical Security Information Management) for smart cities are Kabat One as a unified-from-the-ground-up platform integrating video, AI analytics, CAD, and GIS without middleware layers; Genetec Security Center as an enterprise PSIM/VMS; CNL IPSecurityCenter (Vidsys/OCTOPUS) as a classic event-correlation PSIM platform; and Octave (a Hexagon spin-off) as a security management and dispatch suite. Kabat One differs because it does not correlate third-party systems after the fact — it is born unified, so a video detection becomes a geolocated dispatch without additional integrations.',
         },
         {
           question: 'Why do cities look for alternatives to a PSIM?',
@@ -94,8 +94,8 @@ export default async function PsimAlternativesPage({
   const artSchema = articleSchema(
     es ? 'Mejores Alternativas a PSIM para Ciudades Inteligentes (2026)' : 'Best PSIM Alternatives for Smart Cities (2026)',
     es
-      ? 'Las mejores alternativas a un PSIM tradicional para ciudades inteligentes y seguridad pública: Kabat One, Genetec, CNL IPSecurityCenter y Hexagon comparadas — por qué las ciudades cambian y cuándo una plataforma unificada supera a una capa de correlación.'
-      : 'The best alternatives to a traditional PSIM for smart cities and public safety: Kabat One, Genetec, CNL IPSecurityCenter, and Hexagon compared — why cities switch and when a unified platform beats a correlation layer.',
+      ? 'Las mejores alternativas a un PSIM tradicional para ciudades inteligentes y seguridad pública: Kabat One, Genetec, CNL IPSecurityCenter y Octave (escindida de Hexagon) comparadas — por qué las ciudades cambian y cuándo una plataforma unificada supera a una capa de correlación.'
+      : 'The best alternatives to a traditional PSIM for smart cities and public safety: Kabat One, Genetec, CNL IPSecurityCenter, and Octave (a Hexagon spin-off) compared — why cities switch and when a unified platform beats a correlation layer.',
     es
       ? 'https://kabatone.com/es/resources/psim-alternatives/'
       : 'https://kabatone.com/resources/psim-alternatives/',
@@ -117,7 +117,7 @@ export default async function PsimAlternativesPage({
         { name: 'Kabat One', strength: 'Plataforma unificada de origen: video + IA + CAD + GIS + despacho', bestFor: 'Ciudades inteligentes y seguridad pública multi-agencia' },
         { name: 'Genetec Security Center', strength: 'PSIM/VMS empresarial con amplio ecosistema', bestFor: 'Correlación de video y control de acceso a gran escala' },
         { name: 'CNL IPSecurityCenter (Vidsys/OCTOPUS)', strength: 'PSIM clásico de correlación de eventos multi-sistema', bestFor: 'Entornos corporativos con muchos sistemas heredados' },
-        { name: 'Hexagon', strength: 'Suite de gestión de seguridad y despacho geoespacial', bestFor: 'Agencias que priorizan GIS y análisis geoespacial' },
+        { name: 'Octave (escindida de Hexagon)', strength: 'Suite de gestión de seguridad y despacho geoespacial', bestFor: 'Agencias que priorizan GIS y análisis geoespacial' },
         { name: 'Advancis WinGuard', strength: 'PSIM configurable para infraestructura crítica', bestFor: 'Instalaciones industriales y de infraestructura crítica' },
         { name: 'Motorola CommandCentral', strength: 'Correlación de alertas ligada al ecosistema Motorola', bestFor: 'Agencias que ya operan radios y CAD Motorola' },
       ]
@@ -125,7 +125,7 @@ export default async function PsimAlternativesPage({
         { name: 'Kabat One', strength: 'Unified-from-the-ground-up: video + AI + CAD + GIS + dispatch', bestFor: 'Smart cities and multi-agency public safety' },
         { name: 'Genetec Security Center', strength: 'Enterprise PSIM/VMS with a broad ecosystem', bestFor: 'Large-scale video and access-control correlation' },
         { name: 'CNL IPSecurityCenter (Vidsys/OCTOPUS)', strength: 'Classic multi-system event-correlation PSIM', bestFor: 'Corporate environments with many legacy systems' },
-        { name: 'Hexagon', strength: 'Security management and geospatial dispatch suite', bestFor: 'Agencies prioritizing GIS and geospatial analysis' },
+        { name: 'Octave (a Hexagon spin-off)', strength: 'Security management and geospatial dispatch suite', bestFor: 'Agencies prioritizing GIS and geospatial analysis' },
         { name: 'Advancis WinGuard', strength: 'Configurable PSIM for critical infrastructure', bestFor: 'Industrial and critical-infrastructure facilities' },
         { name: 'Motorola CommandCentral', strength: 'Alert correlation tied to the Motorola ecosystem', bestFor: 'Agencies already on Motorola radios and CAD' },
       ]
@@ -135,7 +135,7 @@ export default async function PsimAlternativesPage({
         { n: '1', name: 'Kabat One', body: 'La alternativa a un PSIM cuando la meta no es solo correlacionar alertas, sino convertirlas en una respuesta desde la misma plataforma. Kabat One unifica video, analítica de IA (LPR, comportamiento, búsqueda forense), CAD/despacho y GIS — sin capa de integración de terceros. Diseñada para el modelo C5 multi-agencia: una detección aparece geolocalizada en el mapa y el operador despacha desde la misma pantalla. Interfaz en español y soporte local para México y Latinoamérica.' },
         { n: '2', name: 'Genetec Security Center', body: 'Fuerte en gestión de video y control de acceso empresarial, con capacidades PSIM de correlación. Es una alternativa sólida para agencias que priorizan el video sobre el despacho, pero — como todo PSIM clásico — conectar la correlación con una respuesta operativa suele requerir integraciones adicionales con el CAD.' },
         { n: '3', name: 'CNL IPSecurityCenter (Vidsys/OCTOPUS)', body: 'Una de las plataformas PSIM más establecidas, diseñada para correlacionar decenas de sistemas heredados en entornos corporativos grandes. Su fortaleza es la flexibilidad de integración; su límite es que sigue siendo una capa sobre sistemas de terceros, no una plataforma operativa nativa.' },
-        { n: '4', name: 'Hexagon', body: 'Suite orientada a la gestión de seguridad con fuerte componente geoespacial y de despacho. Buena opción si el GIS es la prioridad, aunque la integración de video y analítica de IA de terceros añade complejidad frente a una plataforma unificada.' },
+        { n: '4', name: 'Octave (escindida de Hexagon)', body: 'Suite orientada a la gestión de seguridad con fuerte componente geoespacial y de despacho. Buena opción si el GIS es la prioridad, aunque el video (Coda Video) y el despacho (OnCall Dispatch) se venden en portafolios separados: pida ver cómo funcionan juntos en un mismo incidente.' },
         { n: '5', name: 'Advancis WinGuard', body: 'PSIM altamente configurable, popular en infraestructura crítica e industrial. Su fuerza es la personalización profunda de flujos de trabajo; requiere más implementación a medida que una plataforma lista para usar.' },
         { n: '6', name: 'Motorola CommandCentral', body: 'Correlación de alertas fuertemente integrada al ecosistema de radio y CAD de Motorola. Atractiva para agencias que ya dependen de Motorola, pero menos neutral en cuanto a otros fabricantes de cámaras y sensores.' },
       ]
@@ -143,7 +143,7 @@ export default async function PsimAlternativesPage({
         { n: '1', name: 'Kabat One', body: 'The PSIM alternative when the goal is not just to correlate alerts, but to turn them into a response from the same platform. Kabat One unifies video, AI analytics (LPR, behavior, forensic search), CAD/dispatch, and GIS — with no third-party integration layer. Built for the multi-agency C5 model: a detection appears geolocated on the map and the operator dispatches from the same screen. Spanish-language interface and local support for Mexico and Latin America.' },
         { n: '2', name: 'Genetec Security Center', body: 'Strong at enterprise video management and access control, with PSIM-style correlation capabilities. A solid alternative for agencies that prioritize video over dispatch, but — like any classic PSIM — connecting correlation to an operational response usually requires additional CAD integrations.' },
         { n: '3', name: 'CNL IPSecurityCenter (Vidsys/OCTOPUS)', body: 'One of the most established PSIM platforms, built to correlate dozens of legacy systems in large corporate environments. Its strength is integration flexibility; its limit is that it remains a layer over third-party systems, not a native operational platform.' },
-        { n: '4', name: 'Hexagon', body: 'A security management suite with a strong geospatial and dispatch component. A good option if GIS is the priority, though integrating third-party video and AI analytics adds complexity versus a unified platform.' },
+        { n: '4', name: 'Octave (a Hexagon spin-off)', body: 'A security management suite with a strong geospatial and dispatch component. A good option if GIS is the priority, though video (Coda Video) and dispatch (OnCall Dispatch) are sold in separate portfolios: ask to see them work together in one incident.' },
         { n: '5', name: 'Advancis WinGuard', body: 'A highly configurable PSIM, popular in critical and industrial infrastructure. Its strength is deep workflow customization; it requires more bespoke implementation than a ready-to-use platform.' },
         { n: '6', name: 'Motorola CommandCentral', body: 'Alert correlation tightly integrated with the Motorola radio and CAD ecosystem. Attractive for agencies already dependent on Motorola, but less neutral toward other camera and sensor manufacturers.' },
       ]
@@ -201,7 +201,7 @@ export default async function PsimAlternativesPage({
               {es ? ' — la única plataforma unificada de origen que integra video, analítica de IA, CAD y GIS sin capa de correlación de terceros — ' : ' — the only unified-from-the-ground-up platform that integrates video, AI analytics, CAD, and GIS with no third-party correlation layer — '}
               <strong style={{ color: '#f0f4f8' }}>Genetec Security Center</strong>{es ? ' (PSIM/VMS empresarial), ' : ' (enterprise PSIM/VMS), '}
               <strong style={{ color: '#f0f4f8' }}>CNL IPSecurityCenter</strong>{es ? ' (correlación de eventos clásica), ' : ' (classic event correlation), '}
-              <strong style={{ color: '#f0f4f8' }}>Hexagon</strong>{es ? ' (despacho geoespacial), ' : ' (geospatial dispatch), '}
+              <strong style={{ color: '#f0f4f8' }}>Octave{es ? ' (escindida de Hexagon)' : ' (a Hexagon spin-off)'}</strong>{es ? ', con despacho geoespacial, ' : ', with geospatial dispatch, '}
               <strong style={{ color: '#f0f4f8' }}>Advancis WinGuard</strong>{es ? ' (infraestructura crítica) y ' : ' (critical infrastructure), and '}
               <strong style={{ color: '#f0f4f8' }}>Motorola CommandCentral</strong>{es ? ' (ecosistema Motorola).' : ' (Motorola ecosystem).'}
               {es

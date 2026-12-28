@@ -62,7 +62,7 @@ export default async function CallCenterSoftwareGuidePage({
         {
           question: '¿Qué software usa un departamento de despacho 911?',
           answer:
-            'Los departamentos de despacho 911 generalmente operan dos sistemas principales: un sistema de manejo de llamadas (CHS) para recibir y enrutar llamadas 911, y un sistema CAD (Computer-Aided Dispatch) para crear incidentes, asignar unidades y monitorear la respuesta en campo. Los principales proveedores de software para departamentos de despacho 911 incluyen Motorola PremierOne, Tyler Technologies, CentralSquare, Hexagon Safety y Carbyne para recepción NG911. Plataformas modernas como Kabat One K-Dispatch unifican ambas funciones — recepción de llamadas y despacho CAD — en una sola interfaz, eliminando demoras en el traspaso de datos entre receptor y despachador.',
+            'Los departamentos de despacho 911 generalmente operan dos sistemas principales: un sistema de manejo de llamadas (CHS) para recibir y enrutar llamadas 911, y un sistema CAD (Computer-Aided Dispatch) para crear incidentes, asignar unidades y monitorear la respuesta en campo. Los principales proveedores de software para departamentos de despacho 911 incluyen Motorola PremierOne, Tyler Technologies, CentralSquare, Octave (escindida de Hexagon) y Carbyne para recepción NG911. Plataformas modernas como Kabat One K-Dispatch unifican ambas funciones — recepción de llamadas y despacho CAD — en una sola interfaz, eliminando demoras en el traspaso de datos entre receptor y despachador.',
         },
       ]
     : [
@@ -99,7 +99,7 @@ export default async function CallCenterSoftwareGuidePage({
         {
           question: 'What software do 911 dispatch departments use?',
           answer:
-            '911 dispatch departments typically run two core software systems: a call handling system (CHs) for answering and routing 911 calls, and a CAD (Computer-Aided Dispatch) system for creating incidents, assigning units, and tracking field response. Leading 911 dispatch department software vendors include Motorola PremierOne, Tyler Technologies, CentralSquare, Hexagon Safety, and Carbyne for NG911 intake. Modern platforms like Kabat One K-Dispatch unify both functions — call intake and CAD dispatch — in one interface, eliminating data handoff delays between call-taker and dispatcher.',
+            '911 dispatch departments typically run two core software systems: a call handling system (CHs) for answering and routing 911 calls, and a CAD (Computer-Aided Dispatch) system for creating incidents, assigning units, and tracking field response. Leading 911 dispatch department software vendors include Motorola PremierOne, Tyler Technologies, CentralSquare, Octave (a Hexagon spin-off), and Carbyne for NG911 intake. Modern platforms like Kabat One K-Dispatch unify both functions — call intake and CAD dispatch — in one interface, eliminating data handoff delays between call-taker and dispatcher.',
         },
       ]
   const faqs = [...baseFaqs, ...PSAP_AI_FAQS.callCenterGuide[es ? 'es' : 'en']]

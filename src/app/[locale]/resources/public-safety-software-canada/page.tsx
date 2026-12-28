@@ -250,8 +250,8 @@ export default async function PublicSafetySoftwareCanadaPage({
                 </p>
                 <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.8 }}>
                   {es
-                    ? 'El mercado de software de seguridad pública en Canadá está dominado por los mismos proveedores que en EE.UU. — Motorola, Tyler Technologies, CentralSquare — con Hexagon Safety y algunos proveedores canadienses como Intergraph. La transición NG911 está abriendo oportunidades para plataformas modernas que soporten multimedia y coordinación multiagencia nativa.'
-                    : 'The Canadian public safety software market is dominated by the same vendors as the US — Motorola, Tyler Technologies, CentralSquare — with Hexagon Safety and some Canadian providers like Intergraph. The NG911 transition is opening opportunities for modern platforms that natively support multimedia and multi-agency coordination.'}
+                    ? 'Entre los proveedores de software de seguridad pública que pueden evaluar las agencias canadienses están Motorola, Tyler Technologies, CentralSquare y Octave (escindida de Hexagon), cuyo producto I/CAD era el CAD de Intergraph. La transición NG911 está abriendo oportunidades para plataformas modernas que soporten multimedia y coordinación multiagencia nativa.'
+                    : 'Public safety software vendors that Canadian agencies may evaluate include Motorola, Tyler Technologies, CentralSquare and Octave (a Hexagon spin-off), whose I/CAD product was Intergraph\'s CAD. The NG911 transition is opening opportunities for modern platforms that natively support multimedia and multi-agency coordination.'}
                 </p>
               </div>
               <div>

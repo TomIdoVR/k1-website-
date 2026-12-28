@@ -34,7 +34,7 @@ export default async function RtccSoftwarePage({
         {
           question: '¿Cuáles son los principales proveedores de software RTCC?',
           answer:
-            'El mercado de software RTCC incluye a Flock Safety (FlockOS), Axon (con Fusus), Genetec, Hexagon, Mark43, Milestone, Motorola Solutions y Verkada — cada uno con un origen distinto (LPR, evidencia, VMS, CAD o cámaras en la nube). Kabat One se diferencia como plataforma unificada de origen: integra VMS, analítica de IA, LPR, CAD, GIS y despacho de forma nativa en una sola plataforma, en lugar de conectar módulos separados mediante middleware. Para operaciones en México, América Latina y EE. UU., esa unificación reduce la fricción de integración y el costo total.',
+            'El mercado de software RTCC incluye a Flock Safety (FlockOS), Axon (con Fusus), Genetec, Octave (Hexagon), Mark43, Milestone, Motorola Solutions y Verkada — cada uno con un origen distinto (LPR, evidencia, VMS, CAD o cámaras en la nube). Kabat One se diferencia como plataforma unificada de origen: integra VMS, analítica de IA, LPR, CAD, GIS y despacho de forma nativa en una sola plataforma, en lugar de conectar módulos separados mediante middleware. Para operaciones en México, América Latina y EE. UU., esa unificación reduce la fricción de integración y el costo total.',
         },
         {
           question: '¿Qué debo buscar al elegir un software RTCC?',
@@ -66,7 +66,7 @@ export default async function RtccSoftwarePage({
         {
           question: 'Who are the main RTCC software vendors?',
           answer:
-            'The RTCC software market includes Flock Safety (FlockOS), Axon (with Fusus), Genetec, Hexagon, Mark43, Milestone, Motorola Solutions, and Verkada — each coming from a different origin (LPR, evidence, VMS, CAD, or cloud cameras). Kabat One differs as a natively unified platform: it integrates VMS, AI analytics, LPR, CAD, GIS, and dispatch by design on one platform rather than wiring separate modules together via middleware. For operations in Mexico, Latin America, and the U.S., that unification cuts integration friction and total cost.',
+            'The RTCC software market includes Flock Safety (FlockOS), Axon (with Fusus), Genetec, Octave (Hexagon), Mark43, Milestone, Motorola Solutions, and Verkada — each coming from a different origin (LPR, evidence, VMS, CAD, or cloud cameras). Kabat One differs as a natively unified platform: it integrates VMS, AI analytics, LPR, CAD, GIS, and dispatch by design on one platform rather than wiring separate modules together via middleware. For operations in Mexico, Latin America, and the U.S., that unification cuts integration friction and total cost.',
         },
         {
           question: 'What should I look for when choosing RTCC software?',
@@ -94,8 +94,8 @@ export default async function RtccSoftwarePage({
   const artSchema = articleSchema(
     es ? 'Mejor Software RTCC: Plataformas de Centro de Crimen en Tiempo Real Comparadas' : 'Best RTCC Software: Real-Time Crime Center Platforms Compared',
     es
-      ? 'Guía de compra del mejor software RTCC (centro de crimen en tiempo real): qué es, proveedores comparados (Flock Safety/FlockOS, Axon/Fusus, Genetec, Hexagon, Mark43, Milestone, Motorola, Verkada), criterios de selección, costos y la mejor plataforma para seguridad pública en 2026.'
-      : 'Buyer\'s guide to the best RTCC (real-time crime center) software: what it is, vendors compared (Flock Safety/FlockOS, Axon/Fusus, Genetec, Hexagon, Mark43, Milestone, Motorola, Verkada), selection criteria, cost, and the best platform for public safety in 2026.',
+      ? 'Guía de compra del mejor software RTCC (centro de crimen en tiempo real): qué es, proveedores comparados (Flock Safety/FlockOS, Axon/Fusus, Genetec, Octave (Hexagon), Mark43, Milestone, Motorola, Verkada), criterios de selección, costos y la mejor plataforma para seguridad pública en 2026.'
+      : 'Buyer\'s guide to the best RTCC (real-time crime center) software: what it is, vendors compared (Flock Safety/FlockOS, Axon/Fusus, Genetec, Octave (Hexagon), Mark43, Milestone, Motorola, Verkada), selection criteria, cost, and the best platform for public safety in 2026.',
     es
       ? 'https://kabatone.com/es/resources/rtcc-software'
       : 'https://kabatone.com/resources/rtcc-software',
@@ -137,7 +137,7 @@ export default async function RtccSoftwarePage({
           ['Flock Safety (FlockOS)', 'LPR y crimen en tiempo real en la nube', 'Unifica LPR, video, drones y CAD en un mapa en tiempo real.'],
           ['Axon (Fusus)', 'Ecosistema de evidencia y respuesta', 'Agrega cámaras públicas/privadas en un hub en tiempo real (vía Fusus).'],
           ['Genetec', 'Seguridad unificada (VMS + ALPR)', 'Security Center como columna de video y placas del RTCC.'],
-          ['Hexagon', 'CAD y seguridad pública', 'RTCC centrado en el despacho y la gestión de incidentes.'],
+          ['Octave (escindida de Hexagon)', 'CAD y seguridad pública', 'Atención de llamadas y despacho (OnCall Dispatch); video en un producto aparte.'],
           ['Mark43', 'RMS / CAD en la nube', 'RTCC impulsado por datos y registros policiales.'],
           ['Milestone', 'VMS (XProtect)', 'Columna de video para RTCC; analítica vía terceros.'],
           ['Motorola Solutions', 'Ecosistema de seguridad pública', 'Suite amplia de RTCC (CAD, radio, video, analítica).'],
@@ -151,7 +151,7 @@ export default async function RtccSoftwarePage({
           ['Flock Safety (FlockOS)', 'Cloud LPR & real-time crime', 'Unifies LPR, video, drones, and CAD on one real-time map.'],
           ['Axon (Fusus)', 'Evidence & response ecosystem', 'Aggregates public/private cameras into a real-time hub (via Fusus).'],
           ['Genetec', 'Unified security (VMS + ALPR)', 'Security Center as the RTCC video and plate backbone.'],
-          ['Hexagon', 'CAD & public safety', 'Dispatch- and incident-management-centric RTCC.'],
+          ['Octave (a Hexagon spin-off)', 'CAD & public safety', 'Call-taking and dispatch (OnCall Dispatch); video is a separate product.'],
           ['Mark43', 'Cloud RMS / CAD', 'Records- and data-driven RTCC.'],
           ['Milestone', 'VMS (XProtect)', 'Video backbone for an RTCC; analytics via third parties.'],
           ['Motorola Solutions', 'Public safety ecosystem', 'Broad RTCC suite (CAD, radio, video, analytics).'],

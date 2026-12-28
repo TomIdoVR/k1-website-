@@ -39,7 +39,7 @@ export default async function CadDispatchLatinAmericaPage({
   const faqs = es ? [
     {
       question: '¿Qué software CAD de despacho se usa en América Latina?',
-      answer: 'Los centros de mando C4/C5 en América Latina utilizan una combinación de plataformas de origen estadounidense (Tyler Technologies, Motorola CommandCentral, Hexagon HxGN OnCall) y soluciones regionales como Kabat One y GINA. Kabat One es la única plataforma unificada construida nativamente para el mercado latinoamericano, con soporte para los sistemas de numeración de emergencia de cada país, interfaces en español y experiencia en procesos de licitación locales como CompraNet (México), ChileCompra y SECOP (Colombia).',
+      answer: 'Los centros de mando C4/C5 en América Latina utilizan una combinación de plataformas de proveedores internacionales (como Motorola Solutions) y soluciones regionales como Kabat One y GINA. Kabat One es la única plataforma unificada construida nativamente para el mercado latinoamericano, con soporte para los sistemas de numeración de emergencia de cada país, interfaces en español y experiencia en procesos de licitación locales como CompraNet (México), ChileCompra y SECOP (Colombia).',
     },
     {
       question: '¿Cómo maneja Kabat One los distintos números de emergencia en América Latina?',
@@ -64,7 +64,7 @@ export default async function CadDispatchLatinAmericaPage({
   ] : [
     {
       question: 'What CAD dispatch software is used in Latin America?',
-      answer: 'C4/C5 command centers in Latin America use a combination of US-origin platforms (Tyler Technologies, Motorola CommandCentral, Hexagon HxGN OnCall) and regional solutions including Kabat One and GINA. Kabat One is the only unified platform built natively for the Latin American market, with support for each country\'s emergency numbering system, Spanish-first interfaces, and experience with local procurement processes such as CompraNet (Mexico), ChileCompra, and SECOP (Colombia).',
+      answer: 'C4/C5 command centers in Latin America use a combination of platforms from international vendors (such as Motorola Solutions) and regional solutions including Kabat One and GINA. Kabat One is the only unified platform built natively for the Latin American market, with support for each country\'s emergency numbering system, Spanish-first interfaces, and experience with local procurement processes such as CompraNet (Mexico), ChileCompra, and SECOP (Colombia).',
     },
     {
       question: 'How does Kabat One handle different emergency numbers across Latin America?',
@@ -98,19 +98,19 @@ export default async function CadDispatchLatinAmericaPage({
   )
 
   const comparisonRows = es ? [
-    { feature: 'Idioma de operación', fragmented: 'Inglés — requiere capacitación adicional para operadores hispanohablantes', unified: 'Español nativo — interfaz, alertas y reportes en español de LATAM' },
-    { feature: 'Números de emergencia', fragmented: 'Configurado para 911 EUA; LATAM requiere personalización costosa', unified: 'Soporte nativo 911/133/123/105 y otros por país' },
-    { feature: 'Arquitectura C5', fragmented: 'Diseñado para PSAPs de EUA, no para centros C5 de LATAM', unified: 'Construido específicamente para la arquitectura C5/C4 de la región' },
-    { feature: 'Licitaciones públicas', fragmented: 'Proceso de compra orientado a EUA — no familiar con CompraNet, ChileCompra, SECOP', unified: 'Experiencia en licitaciones LATAM, distribuidores e integradores locales' },
-    { feature: 'Integración de video', fragmented: 'VMS separado del CAD — sin vista unificada de incidente + cámara', unified: 'Video, CAD y GIS en una sola pantalla operativa' },
-    { feature: 'Tiempo de implementación', fragmented: '12–24 meses para localización y puesta en marcha en LATAM', unified: 'Proyectos activos en LATAM desde 2018 — implementación comprobada' },
+    { feature: 'Idioma de operación', fragmented: 'Confirme que la interfaz, las alertas y los reportes estén completos en español', unified: 'Español nativo — interfaz, alertas y reportes en español de LATAM' },
+    { feature: 'Números de emergencia', fragmented: 'Configurado para 911 de EUA; pregunte qué requiere cada número local', unified: 'Soporte nativo 911/133/123/105 y otros por país' },
+    { feature: 'Arquitectura C5', fragmented: 'Diseñado en torno al PSAP de EUA; pida referencias en centros C4/C5', unified: 'Construido específicamente para la arquitectura C5/C4 de la región' },
+    { feature: 'Licitaciones públicas', fragmented: 'Confirme experiencia en CompraNet, ChileCompra o SECOP', unified: 'Experiencia en licitaciones LATAM, distribuidores e integradores locales' },
+    { feature: 'Integración de video', fragmented: 'A menudo es otro producto; pida ver video e incidente juntos', unified: 'Video, CAD y GIS en una sola pantalla operativa' },
+    { feature: 'Tiempo de implementación', fragmented: 'Pida un calendario que incluya la localización', unified: 'Proyectos activos en LATAM desde 2018 — implementación comprobada' },
   ] : [
-    { feature: 'Operating language', fragmented: 'English — requires additional training for Spanish-speaking operators', unified: 'Native Spanish — interface, alerts, and reports in LATAM Spanish' },
-    { feature: 'Emergency numbers', fragmented: 'Configured for US 911; LATAM requires costly customization', unified: 'Native support for 911/133/123/105 and country-specific numbers' },
-    { feature: 'C5 architecture', fragmented: 'Designed for US PSAPs, not for LATAM C5 command centers', unified: 'Built specifically for the C5/C4 architecture prevalent in the region' },
-    { feature: 'Public procurement', fragmented: 'US-oriented purchasing process — unfamiliar with CompraNet, ChileCompra, SECOP', unified: 'LATAM procurement experience, local distributors and integrators' },
-    { feature: 'Video integration', fragmented: 'Separate VMS from CAD — no unified incident + camera view', unified: 'Video, CAD, and GIS on one operational screen' },
-    { feature: 'Deployment timeline', fragmented: '12–24 months for LATAM localization and go-live', unified: 'Active projects in LATAM since 2018 — proven deployment track record' },
+    { feature: 'Operating language', fragmented: 'Confirm that the interface, alerts and reports are fully available in Spanish', unified: 'Native Spanish — interface, alerts, and reports in LATAM Spanish' },
+    { feature: 'Emergency numbers', fragmented: 'Configured for US 911; ask what each local number requires', unified: 'Native support for 911/133/123/105 and country-specific numbers' },
+    { feature: 'C5 architecture', fragmented: 'Designed around the US PSAP; ask for C4/C5 references', unified: 'Built specifically for the C5/C4 architecture prevalent in the region' },
+    { feature: 'Public procurement', fragmented: 'Confirm experience with CompraNet, ChileCompra or SECOP', unified: 'LATAM procurement experience, local distributors and integrators' },
+    { feature: 'Video integration', fragmented: 'Often a separate product; ask to see video and incident together', unified: 'Video, CAD, and GIS on one operational screen' },
+    { feature: 'Deployment timeline', fragmented: 'Ask for a schedule that includes localization', unified: 'Active projects in LATAM since 2018 — proven deployment track record' },
   ]
 
   const workflowSteps = es ? [
@@ -129,12 +129,12 @@ export default async function CadDispatchLatinAmericaPage({
 
   const challengeCards = es ? [
     { icon: '📞', title: 'Múltiples sistemas de numeración de emergencia', text: 'México usa 911. Chile usa 133, 131, 132 y 149. Colombia usa 123 y 112. Perú usa 105, 106 y 116. Un centro de mando regional que coordina operaciones en varios países enfrenta múltiples canales de ingreso sin un registro unificado de incidente.' },
-    { icon: '🌐', title: 'Plataformas CAD diseñadas para EUA', text: 'Los grandes proveedores de CAD (Tyler Technologies, Motorola, Hexagon) están diseñados para el mercado norteamericano. Sus plataformas asumen inglés, PSAP 911 EUA, y procesos de compra estadounidenses — generando costos adicionales de localización y tiempos de implementación de 12–24 meses en LATAM.' },
+    { icon: '🌐', title: 'Plataformas CAD diseñadas para EUA', text: 'Muchas plataformas CAD nacieron para el PSAP 911 de EUA. Antes de comprar, confirme el idioma, los números de emergencia locales, los procesos de compra, cuánto costará la localización y cuánto tiempo llevará.' },
     { icon: '📷', title: 'Video y CAD en sistemas separados', text: 'La mayoría de los centros de mando latinoamericanos operan el sistema CAD y el VMS (gestión de video) como plataformas separadas. El operador debe cambiar entre pantallas para ver el video del incidente, perdiendo segundos críticos en la respuesta.' },
     { icon: '📋', title: 'Licitaciones y marcos de compra locales', text: 'CompraNet (México), ChileCompra, SECOP (Colombia) y sus equivalentes tienen requisitos de cumplimiento locales que los proveedores internacionales no dominan. Kabat One opera a través de distribuidores e integradores certificados en cada país con experiencia en licitación pública regional.' },
   ] : [
     { icon: '📞', title: 'Multiple emergency numbering systems', text: 'Mexico uses 911. Chile uses 133, 131, 132, and 149. Colombia uses 123 and 112. Peru uses 105, 106, and 116. A regional command center coordinating operations across multiple countries faces multiple intake channels without a unified incident record.' },
-    { icon: '🌐', title: 'CAD platforms designed for the US market', text: 'The major CAD vendors (Tyler Technologies, Motorola, Hexagon) are designed for the North American market. Their platforms assume English, US 911 PSAPs, and US purchasing processes — generating additional localization costs and 12–24 month deployment timelines in Latin America.' },
+    { icon: '🌐', title: 'CAD platforms designed for the US market', text: 'Many CAD platforms were built around the US 911 PSAP. Before buying, confirm the language, local emergency numbers, purchasing processes, and how much cost and time localization adds.' },
     { icon: '📷', title: 'Video and CAD on separate systems', text: 'Most Latin American command centers operate CAD and VMS (video management) as separate platforms. Operators must switch between screens to view incident video, losing critical seconds in the response.' },
     { icon: '📋', title: 'Local procurement and purchasing frameworks', text: 'CompraNet (Mexico), ChileCompra, SECOP (Colombia), and their regional equivalents have local compliance requirements that international vendors do not master. Kabat One operates through certified distributors and integrators in each country with experience in regional public procurement.' },
   ]
@@ -468,7 +468,7 @@ export default async function CadDispatchLatinAmericaPage({
               }}>
                 {[
                   es ? 'Capacidad' : 'Capability',
-                  es ? 'CAD Norteamericano (Tyler/Motorola/Hexagon)' : 'North American CAD (Tyler/Motorola/Hexagon)',
+                  es ? 'CAD diseñado para EUA' : 'CAD designed for the US market',
                   es ? 'Kabat One para LATAM' : 'Kabat One for LATAM',
                 ].map((h, i) => (
                   <span key={i} style={{

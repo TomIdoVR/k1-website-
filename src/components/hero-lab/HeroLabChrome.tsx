@@ -45,7 +45,7 @@ const INTEGRATIONS = [
 const COMPARISONS = [
   { href: '/vs/genetec', label: 'Genetec' }, { href: '/vs/milestone', label: 'Milestone' },
   { href: '/vs/vms', label: 'VMS' }, { href: '/vs/motorola', label: 'Motorola' },
-  { href: '/vs/hexagon', label: 'Hexagon' }, { href: '/vs/mark43', label: 'Mark43' },
+  { href: '/vs/hexagon', label: 'Octave (Hexagon)' }, { href: '/vs/mark43', label: 'Mark43' },
   { href: '/vs/axon', label: 'Axon' }, { href: '/vs/carbyne', label: 'Carbyne' },
   { href: '/vs/cad', label: 'CAD' }, { href: '/vs/fusus', label: 'Fusus' },
   { href: '/vs/prepared911', label: 'Prepared 911' },

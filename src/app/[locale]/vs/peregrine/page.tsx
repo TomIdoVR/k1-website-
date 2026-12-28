@@ -545,7 +545,7 @@ export default async function VsPeregrinePage({
                 border: '1px solid var(--border)', textDecoration: 'none',
                 color: 'var(--dim)', fontSize: '15px',
               }}>
-                <span>{es ? 'Kabat One vs Hexagon Safety' : 'Kabat One vs Hexagon Safety'}</span>
+                <span>{es ? 'Alternativas a Hexagon (Octave)' : 'Hexagon (Octave) CAD alternatives'}</span>
                 <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
               </Link>
               <Link href="/resources/ai-in-public-safety" style={{
