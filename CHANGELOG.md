@@ -1,3 +1,13 @@
+## [v2.480] – 2026-12-28 — Octave replaces Hexagon on the other pages
+
+**Fixed**
+- Hexagon's public safety business has been part of Octave, a separate company, since May 2026, and HxGN OnCall Dispatch is now Octave OnCall Dispatch. The other pages, their search descriptions, the shared 911 FAQ and `llms.txt` now say so.
+- /vs/mark43 no longer calls its CAD a decades-old on-premise system: Octave offers on-premise, customer-hosted and SaaS.
+- /resources/psim-alternatives no longer says it depends on third-party video: Octave sells its own video management software.
+- /resources/public-safety-software-canada no longer calls Intergraph a Canadian vendor. Octave's I/CAD product was Intergraph's CAD.
+- /resources/cad-dispatch-software-latin-america no longer makes unsourced claims about named vendors (English only, no video view, 12 to 24 months). The column is now what to ask a vendor.
+- "Legacy" is gone where it described these vendors on /vs/cad and the United States guide.
+
 ## [v2.478] – 2026-12-27 — Hexagon and Tyler pages answer "CAD alternatives" with current facts
 
 **Changed**

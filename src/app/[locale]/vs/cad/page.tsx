@@ -34,11 +34,11 @@ export default async function VsCadPage({
   const faqs = es ? [
     {
       question: '¿Cuál es la diferencia entre un sistema CAD y una plataforma de seguridad pública como Kabat One?',
-      answer: 'Un sistema CAD (Computer-Aided Dispatch) fue diseñado para una función específica: ayudar a los despachadores a asignar unidades a incidentes y registrar el historial de la llamada. Sistemas como Motorola PremierOne, Hexagon HxGN OnCall, Tyler Technologies New World CAD y CentralSquare son excelentes en esa función. Kabat One es una plataforma unificada de seguridad pública que incluye CAD (K-Dispatch) y lo conecta nativamente con video (K-Video), GIS (K-Safety), tráfico (K-Traffic) y video comunitario (K-Connect) en un solo flujo de respuesta. La diferencia es el alcance del ciclo de respuesta que cada sistema cubre.',
+      answer: 'Un sistema CAD (Computer-Aided Dispatch) fue diseñado para una función específica: ayudar a los despachadores a asignar unidades a incidentes y registrar el historial de la llamada. Sistemas como Motorola PremierOne, Octave OnCall Dispatch (antes HxGN OnCall Dispatch), Tyler Technologies New World CAD y CentralSquare son excelentes en esa función. Kabat One es una plataforma unificada de seguridad pública que incluye CAD (K-Dispatch) y lo conecta nativamente con video (K-Video), GIS (K-Safety), tráfico (K-Traffic) y video comunitario (K-Connect) en un solo flujo de respuesta. La diferencia es el alcance del ciclo de respuesta que cada sistema cubre.',
     },
     {
       question: '¿Qué sistemas CAD reemplaza o complementa Kabat One?',
-      answer: 'Kabat One puede reemplazar un stack CAD fragmentado — por ejemplo, un sistema CAD legacy como Motorola PremierOne, Hexagon HxGN OnCall, Tyler New World CAD o CentralSquare combinado con un VMS separado y un sistema de tráfico separado — con una plataforma unificada que cubre todas esas funciones nativamente. Para organizaciones con contratos CAD existentes, Kabat One puede integrarse como capa de coordinación adicional o reemplazar el stack completo en una renovación de contrato.',
+      answer: 'Kabat One puede reemplazar un stack CAD fragmentado — por ejemplo, un sistema CAD como Motorola PremierOne, Octave OnCall Dispatch (antes HxGN OnCall Dispatch), Tyler New World CAD o CentralSquare combinado con un VMS separado y un sistema de tráfico separado — con una plataforma unificada que cubre todas esas funciones nativamente. Para organizaciones con contratos CAD existentes, Kabat One puede integrarse como capa de coordinación adicional o reemplazar el stack completo en una renovación de contrato.',
     },
     {
       question: '¿Kabat One incluye software CAD de despacho?',
@@ -59,11 +59,11 @@ export default async function VsCadPage({
   ] : [
     {
       question: 'What is the difference between a CAD system and a public safety platform like Kabat One?',
-      answer: 'A CAD (Computer-Aided Dispatch) system was designed for a specific function: helping dispatchers assign units to incidents and log call history. Systems like Motorola PremierOne, Hexagon HxGN OnCall, Tyler Technologies New World CAD, and CentralSquare excel at that function. Kabat One is a unified public safety platform that includes CAD (K-Dispatch) and natively connects it to video (K-Video), GIS (K-Safety), traffic (K-Traffic), and community video (K-Connect) in one response workflow. The difference is the scope of the response cycle each system covers.',
+      answer: 'A CAD (Computer-Aided Dispatch) system was designed for a specific function: helping dispatchers assign units to incidents and log call history. Systems like Motorola PremierOne, Octave OnCall Dispatch (formerly HxGN OnCall Dispatch), Tyler Technologies New World CAD, and CentralSquare excel at that function. Kabat One is a unified public safety platform that includes CAD (K-Dispatch) and natively connects it to video (K-Video), GIS (K-Safety), traffic (K-Traffic), and community video (K-Connect) in one response workflow. The difference is the scope of the response cycle each system covers.',
     },
     {
       question: 'Which CAD systems does Kabat One replace or complement?',
-      answer: 'Kabat One can replace a fragmented CAD stack — for example, a legacy CAD system like Motorola PremierOne, Hexagon HxGN OnCall, Tyler New World CAD, or CentralSquare combined with a separate VMS and a separate traffic system — with a unified platform that covers all those functions natively. For organizations with existing CAD contracts, Kabat One can integrate as an additional coordination layer or replace the full stack at contract renewal.',
+      answer: 'Kabat One can replace a fragmented CAD stack — for example, a CAD system like Motorola PremierOne, Octave OnCall Dispatch (formerly HxGN OnCall Dispatch), Tyler New World CAD, or CentralSquare combined with a separate VMS and a separate traffic system — with a unified platform that covers all those functions natively. For organizations with existing CAD contracts, Kabat One can integrate as an additional coordination layer or replace the full stack at contract renewal.',
     },
     {
       question: 'Does Kabat One include CAD dispatch software?',
@@ -157,7 +157,7 @@ export default async function VsCadPage({
     },
   ]
 
-  const cadVendors = ['Motorola PremierOne', 'Hexagon HxGN OnCall', 'Tyler Technologies New World CAD', 'CentralSquare', 'Mark43']
+  const cadVendors = ['Motorola PremierOne', 'Octave OnCall Dispatch (Hexagon)', 'Tyler Technologies New World CAD', 'CentralSquare', 'Mark43']
 
   return (
     <>
@@ -207,8 +207,8 @@ export default async function VsCadPage({
           </h1>
           <p style={{ fontSize: '18px', fontWeight: 300, color: 'var(--dim)', lineHeight: 1.75 }}>
             {es
-              ? 'Los sistemas CAD fueron diseñados para una función crítica: conectar despachadores con unidades. Motorola PremierOne, Hexagon HxGN OnCall, Tyler Technologies New World CAD y CentralSquare hacen esa función bien. El problema es que el ciclo de respuesta moderno va mucho más allá del despacho — incluye video de cámaras de ciudad, conciencia situacional GIS a escala municipal, coordinación de tráfico durante emergencias y documentación de campo. Kabat One integra el CAD con todo eso en un solo sistema nativo.'
-              : 'CAD systems were designed for one critical function: connecting dispatchers with units. Motorola PremierOne, Hexagon HxGN OnCall, Tyler Technologies New World CAD, and CentralSquare do that function well. The problem is that the modern response cycle goes far beyond dispatch — it includes city camera video, municipal-scale GIS situational awareness, traffic coordination during emergencies, and field documentation. Kabat One integrates CAD with all of that in one native system.'}
+              ? 'Los sistemas CAD fueron diseñados para una función crítica: conectar despachadores con unidades. Motorola PremierOne, Octave OnCall Dispatch (antes HxGN OnCall Dispatch), Tyler Technologies New World CAD y CentralSquare hacen esa función bien. El problema es que el ciclo de respuesta moderno va mucho más allá del despacho — incluye video de cámaras de ciudad, conciencia situacional GIS a escala municipal, coordinación de tráfico durante emergencias y documentación de campo. Kabat One integra el CAD con todo eso en un solo sistema nativo.'
+              : 'CAD systems were designed for one critical function: connecting dispatchers with units. Motorola PremierOne, Octave OnCall Dispatch (formerly HxGN OnCall Dispatch), Tyler Technologies New World CAD, and CentralSquare do that function well. The problem is that the modern response cycle goes far beyond dispatch — it includes city camera video, municipal-scale GIS situational awareness, traffic coordination during emergencies, and field documentation. Kabat One integrates CAD with all of that in one native system.'}
           </p>
           {/* Short answer: the page's own first FAQ answer, lifted under the H1 so an AI
               answer engine finds a self-contained verdict at the top, not only in the FAQ.
@@ -241,8 +241,8 @@ export default async function VsCadPage({
             </h2>
             <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
               {es
-                ? 'Un sistema CAD (Computer-Aided Dispatch) es el software central de los centros de despacho 911 y centros de mando de seguridad pública. Gestiona el intake de llamadas de emergencia, registra los incidentes en una base de datos, recomienda unidades disponibles basándose en disponibilidad y proximidad, y rastrea el estado de cada unidad desde el despacho hasta el cierre. Los sistemas CAD líderes del mercado incluyen Motorola PremierOne, Hexagon HxGN OnCall, Tyler Technologies New World CAD, CentralSquare y Mark43.'
-                : 'A CAD (Computer-Aided Dispatch) system is the core software in 911 dispatch centers and public safety command centers. It manages emergency call intake, logs incidents in a database, recommends available units based on availability and proximity, and tracks the status of each unit from dispatch through closure. Market-leading CAD systems include Motorola PremierOne, Hexagon HxGN OnCall, Tyler Technologies New World CAD, CentralSquare, and Mark43.'}
+                ? 'Un sistema CAD (Computer-Aided Dispatch) es el software central de los centros de despacho 911 y centros de mando de seguridad pública. Gestiona el intake de llamadas de emergencia, registra los incidentes en una base de datos, recomienda unidades disponibles basándose en disponibilidad y proximidad, y rastrea el estado de cada unidad desde el despacho hasta el cierre. Los sistemas CAD líderes del mercado incluyen Motorola PremierOne, Octave OnCall Dispatch (antes HxGN OnCall Dispatch), Tyler Technologies New World CAD, CentralSquare y Mark43.'
+                : 'A CAD (Computer-Aided Dispatch) system is the core software in 911 dispatch centers and public safety command centers. It manages emergency call intake, logs incidents in a database, recommends available units based on availability and proximity, and tracks the status of each unit from dispatch through closure. Market-leading CAD systems include Motorola PremierOne, Octave OnCall Dispatch (formerly HxGN OnCall Dispatch), Tyler Technologies New World CAD, CentralSquare, and Mark43.'}
             </p>
             <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
               {es
@@ -532,7 +532,7 @@ export default async function VsCadPage({
                 border: '1px solid var(--border)', textDecoration: 'none',
                 color: 'var(--dim)', fontSize: '15px',
               }}>
-                <span>{es ? 'Kabat One vs Hexagon Safety (HxGN OnCall CAD)' : 'Kabat One vs Hexagon Safety (HxGN OnCall CAD)'}</span>
+                <span>{es ? 'Alternativas a Hexagon (Octave)' : 'Hexagon (Octave) CAD alternatives'}</span>
                 <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
               </Link>
               <Link href="/vs/mark43" style={{

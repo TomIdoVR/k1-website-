@@ -494,7 +494,7 @@ export default async function VsPalantirPage({
                 border: '1px solid var(--border)', textDecoration: 'none',
                 color: 'var(--dim)', fontSize: '15px',
               }}>
-                <span>{es ? 'Kabat One vs Hexagon (HxGN OnCall)' : 'Kabat One vs Hexagon (HxGN OnCall)'}</span>
+                <span>{es ? 'Alternativas a Hexagon (Octave)' : 'Hexagon (Octave) CAD alternatives'}</span>
                 <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
               </Link>
               <Link href="/vs/motorola" style={{

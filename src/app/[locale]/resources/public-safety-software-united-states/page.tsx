@@ -250,8 +250,8 @@ export default async function PublicSafetySoftwareUSAPage({
                 </p>
                 <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.8 }}>
                   {es
-                    ? 'El mercado de software de seguridad pública en EE.UU. está dominado por proveedores legacy: Motorola PremierOne, Tyler Technologies, CentralSquare y Hexagon Safety. La transición a NG911, la adopción de RTCCs (Real-Time Crime Centers) y la demanda de analítica de video IA están creando demanda de plataformas más modernas e integradas.'
-                    : 'The US public safety software market is dominated by legacy providers: Motorola PremierOne, Tyler Technologies, CentralSquare, and Hexagon Safety. The NG911 transition, RTCC adoption, and AI video analytics demand are creating openings for more modern, integrated platforms.'}
+                    ? 'El mercado de software de seguridad pública en EE.UU. incluye proveedores consolidados como Motorola Solutions, Tyler Technologies, CentralSquare y Octave (escindida de Hexagon). La transición a NG911, la adopción de RTCCs (Real-Time Crime Centers) y la demanda de analítica de video IA están creando demanda de plataformas más modernas e integradas.'
+                    : 'The US public safety software market includes established providers such as Motorola Solutions, Tyler Technologies, CentralSquare, and Octave (a Hexagon spin-off). The NG911 transition, RTCC adoption, and AI video analytics demand are creating openings for more modern, integrated platforms.'}
                 </p>
               </div>
               <div>
@@ -260,7 +260,7 @@ export default async function PublicSafetySoftwareUSAPage({
                     {es ? 'Tecnología Clave del Ecosistema EE.UU.' : 'Key US Ecosystem Technology'}
                   </p>
                   {[
-                    { label: 'CAD / 911 Dispatch', desc: es ? 'PremierOne, Tyler CAD, CentralSquare, Hexagon' : 'PremierOne, Tyler CAD, CentralSquare, Hexagon' },
+                    { label: 'CAD / 911 Dispatch', desc: es ? 'PremierOne, Tyler CAD, CentralSquare, Octave (Hexagon)' : 'PremierOne, Tyler CAD, CentralSquare, Octave (Hexagon)' },
                     { label: 'NG911 / ESInet', desc: es ? 'NENA i3, FirstNet, AT&T, Intrado' : 'NENA i3, FirstNet, AT&T, Intrado' },
                     { label: 'RTCC / Video Analytics', desc: es ? 'Fusus, Axon, Avigilon, Motorola Ava' : 'Fusus, Axon, Avigilon, Motorola Ava' },
                     { label: 'GIS / Mapping', desc: es ? 'Esri ArcGIS, Google Maps Platform' : 'Esri ArcGIS, Google Maps Platform' },

@@ -239,8 +239,8 @@ export default async function VsMark43Page({
             </h2>
             <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
               {es
-                ? 'Mark43 es una empresa de software de seguridad pública fundada en 2012 que construyó una plataforma CAD (Computer-Aided Dispatch) y RMS (Records Management System) nativa en la nube — en un mercado dominado por sistemas on-premise de décadas como Motorola PremierOne y Hexagon HxGN OnCall. Su propuesta principal es modernización: UX más limpia, arquitectura en la nube, actualizaciones continuas sin interrupciones del sistema.'
-                : 'Mark43 is a public safety software company founded in 2012 that built a cloud-native CAD (Computer-Aided Dispatch) and RMS (Records Management System) platform — in a market dominated by decades-old on-premise systems like Motorola PremierOne and Hexagon HxGN OnCall. Its core proposition is modernization: cleaner UX, cloud architecture, continuous updates without system downtime.'}
+                ? 'Mark43 es una empresa de software de seguridad pública fundada en 2012 que construyó una plataforma CAD (Computer-Aided Dispatch) y RMS (Records Management System) nativa en la nube — en un mercado con proveedores consolidados como Motorola Solutions (PremierOne) y Octave (OnCall Dispatch, antes HxGN OnCall Dispatch). Su propuesta principal es modernización: UX más limpia, arquitectura en la nube, actualizaciones continuas sin interrupciones del sistema.'
+                : 'Mark43 is a public safety software company founded in 2012 that built a cloud-native CAD (Computer-Aided Dispatch) and RMS (Records Management System) platform — in a market with established vendors such as Motorola Solutions (PremierOne) and Octave (OnCall Dispatch, formerly HxGN OnCall Dispatch). Its core proposition is modernization: cleaner UX, cloud architecture, continuous updates without system downtime.'}
             </p>
             <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
               {es
@@ -482,7 +482,7 @@ export default async function VsMark43Page({
                 border: '1px solid var(--border)', textDecoration: 'none',
                 color: 'var(--dim)', fontSize: '15px',
               }}>
-                <span>{es ? 'Kabat One vs Hexagon HxGN OnCall' : 'Kabat One vs Hexagon HxGN OnCall'}</span>
+                <span>{es ? 'Alternativas a Hexagon (Octave)' : 'Hexagon (Octave) CAD alternatives'}</span>
                 <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
               </Link>
               <Link href="/resources/what-is-a-public-safety-platform" style={{
