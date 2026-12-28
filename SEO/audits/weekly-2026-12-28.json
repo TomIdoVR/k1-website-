@@ -1,0 +1,1670 @@
+{
+  "generated": "2026-12-28T12:02:41",
+  "period": {
+    "start": "2026-11-30",
+    "end": "2026-12-27",
+    "days": 28
+  },
+  "ga4_property": "properties/530090453",
+  "gsc_property": "https://kabatone.com/",
+  "traffic": {
+    "channels": [
+      {
+        "channel": "Direct",
+        "sessions": 2037,
+        "users": 1955,
+        "engagement_rate": 14.0,
+        "key_events": 46,
+        "prior_sessions": 1970,
+        "delta_pct": 3.4,
+        "share_pct": 66.1
+      },
+      {
+        "channel": "Organic Search",
+        "sessions": 867,
+        "users": 636,
+        "engagement_rate": 52.2,
+        "key_events": 9,
+        "prior_sessions": 887,
+        "delta_pct": -2.3,
+        "share_pct": 28.1
+      },
+      {
+        "channel": "Referral",
+        "sessions": 61,
+        "users": 46,
+        "engagement_rate": 41.0,
+        "key_events": 0,
+        "prior_sessions": 91,
+        "delta_pct": -33.0,
+        "share_pct": 2.0
+      },
+      {
+        "channel": "AI Assistant",
+        "sessions": 60,
+        "users": 51,
+        "engagement_rate": 33.3,
+        "key_events": 0,
+        "prior_sessions": 37,
+        "delta_pct": 62.2,
+        "share_pct": 1.9
+      },
+      {
+        "channel": "Organic Social",
+        "sessions": 53,
+        "users": 52,
+        "engagement_rate": 28.3,
+        "key_events": 0,
+        "prior_sessions": 23,
+        "delta_pct": 130.4,
+        "share_pct": 1.7
+      },
+      {
+        "channel": "Unassigned",
+        "sessions": 5,
+        "users": 5,
+        "engagement_rate": 0.0,
+        "key_events": 0,
+        "prior_sessions": 6,
+        "delta_pct": -16.7,
+        "share_pct": 0.2
+      }
+    ],
+    "totals": {
+      "sessions": 3083,
+      "prior_sessions": 3014,
+      "delta_pct": 2.3
+    },
+    "organic": {
+      "sessions": 867,
+      "share_pct": 28.1
+    },
+    "ai_assistant": {
+      "sessions": 60,
+      "weekly": [
+        {
+          "year": "2026",
+          "week": "41",
+          "sessions": 6
+        },
+        {
+          "year": "2026",
+          "week": "42",
+          "sessions": 5
+        },
+        {
+          "year": "2026",
+          "week": "43",
+          "sessions": 9
+        },
+        {
+          "year": "2026",
+          "week": "44",
+          "sessions": 13
+        },
+        {
+          "year": "2026",
+          "week": "45",
+          "sessions": 12
+        },
+        {
+          "year": "2026",
+          "week": "46",
+          "sessions": 6
+        },
+        {
+          "year": "2026",
+          "week": "47",
+          "sessions": 8
+        },
+        {
+          "year": "2026",
+          "week": "48",
+          "sessions": 11
+        },
+        {
+          "year": "2026",
+          "week": "49",
+          "sessions": 17
+        },
+        {
+          "year": "2026",
+          "week": "50",
+          "sessions": 8
+        },
+        {
+          "year": "2026",
+          "week": "51",
+          "sessions": 16
+        },
+        {
+          "year": "2026",
+          "week": "52",
+          "sessions": 19
+        }
+      ],
+      "pages": [
+        {
+          "page": "/es/integrations/panic-buttons",
+          "sessions": 11
+        },
+        {
+          "page": "/resources/best-ng911-software",
+          "sessions": 8
+        },
+        {
+          "page": "(not set)",
+          "sessions": 6
+        },
+        {
+          "page": "/resources/best-ai-video-analytics-software",
+          "sessions": 6
+        },
+        {
+          "page": "/resources/best-public-safety-software",
+          "sessions": 5
+        },
+        {
+          "page": "/resources/best-cad-dispatch-software",
+          "sessions": 4
+        },
+        {
+          "page": "/es/integrations/drones",
+          "sessions": 3
+        },
+        {
+          "page": "/integrations/face-recognition",
+          "sessions": 3
+        },
+        {
+          "page": "/es/resources/que-es-un-c5",
+          "sessions": 2
+        },
+        {
+          "page": "/resources/best-vms-software",
+          "sessions": 2
+        }
+      ]
+    },
+    "weekly_trend": [
+      {
+        "year": "2026",
+        "week": "41",
+        "sessions": 640
+      },
+      {
+        "year": "2026",
+        "week": "42",
+        "sessions": 782
+      },
+      {
+        "year": "2026",
+        "week": "43",
+        "sessions": 920
+      },
+      {
+        "year": "2026",
+        "week": "44",
+        "sessions": 808
+      },
+      {
+        "year": "2026",
+        "week": "45",
+        "sessions": 932
+      },
+      {
+        "year": "2026",
+        "week": "46",
+        "sessions": 783
+      },
+      {
+        "year": "2026",
+        "week": "47",
+        "sessions": 533
+      },
+      {
+        "year": "2026",
+        "week": "48",
+        "sessions": 769
+      },
+      {
+        "year": "2026",
+        "week": "49",
+        "sessions": 884
+      },
+      {
+        "year": "2026",
+        "week": "50",
+        "sessions": 752
+      },
+      {
+        "year": "2026",
+        "week": "51",
+        "sessions": 839
+      },
+      {
+        "year": "2026",
+        "week": "52",
+        "sessions": 610
+      }
+    ],
+    "referrers": [
+      {
+        "source": "(direct)",
+        "medium": "(none)",
+        "sessions": 2037
+      },
+      {
+        "source": "google",
+        "medium": "organic",
+        "sessions": 781
+      },
+      {
+        "source": "bing",
+        "medium": "organic",
+        "sessions": 71
+      },
+      {
+        "source": "gemini.google.com",
+        "medium": "ai-assistant",
+        "sessions": 40
+      },
+      {
+        "source": "l.instagram.com",
+        "medium": "referral",
+        "sessions": 31
+      },
+      {
+        "source": "grupokabat.com",
+        "medium": "referral",
+        "sessions": 30
+      },
+      {
+        "source": "chatgpt.com",
+        "medium": "ai-assistant",
+        "sessions": 20
+      },
+      {
+        "source": "linkedin.com",
+        "medium": "referral",
+        "sessions": 13
+      },
+      {
+        "source": "aocr.org",
+        "medium": "referral",
+        "sessions": 7
+      },
+      {
+        "source": "(not set)",
+        "medium": "(not set)",
+        "sessions": 5
+      },
+      {
+        "source": "114.114.114.114:9421",
+        "medium": "referral",
+        "sessions": 5
+      },
+      {
+        "source": "m.facebook.com",
+        "medium": "referral",
+        "sessions": 5
+      },
+      {
+        "source": "mx.search.yahoo.com",
+        "medium": "referral",
+        "sessions": 5
+      },
+      {
+        "source": "teams.public.onecdn.static.microsoft",
+        "medium": "referral",
+        "sessions": 4
+      },
+      {
+        "source": "duckduckgo",
+        "medium": "organic",
+        "sessions": 3
+      },
+      {
+        "source": "serpcraft.online",
+        "medium": "referral",
+        "sessions": 3
+      },
+      {
+        "source": "facebook.com",
+        "medium": "referral",
+        "sessions": 2
+      },
+      {
+        "source": "google.com",
+        "medium": "referral",
+        "sessions": 2
+      },
+      {
+        "source": "l.wl.co",
+        "medium": "referral",
+        "sessions": 2
+      },
+      {
+        "source": "ph.search.yahoo.com",
+        "medium": "referral",
+        "sessions": 2
+      },
+      {
+        "source": "search.brave.com",
+        "medium": "referral",
+        "sessions": 2
+      },
+      {
+        "source": "yahoo",
+        "medium": "organic",
+        "sessions": 2
+      },
+      {
+        "source": "alas-la.org",
+        "medium": "referral",
+        "sessions": 1
+      },
+      {
+        "source": "ar.search.yahoo.com",
+        "medium": "referral",
+        "sessions": 1
+      },
+      {
+        "source": "csima.lightning.force.com",
+        "medium": "referral",
+        "sessions": 1
+      }
+    ],
+    "pages_by_channel": {
+      "Direct": [
+        {
+          "page": "/",
+          "sessions": 545
+        },
+        {
+          "page": "/es",
+          "sessions": 110
+        },
+        {
+          "page": "/k-dispatch",
+          "sessions": 96
+        },
+        {
+          "page": "/contact",
+          "sessions": 83
+        },
+        {
+          "page": "/es/k-dispatch",
+          "sessions": 67
+        },
+        {
+          "page": "/es/contact",
+          "sessions": 53
+        },
+        {
+          "page": "/careers/tech-lead-next-generation-public-safety-platform",
+          "sessions": 48
+        },
+        {
+          "page": "/es/about",
+          "sessions": 37
+        },
+        {
+          "page": "/careers",
+          "sessions": 36
+        },
+        {
+          "page": "/es/resources",
+          "sessions": 25
+        }
+      ],
+      "Organic Search": [
+        {
+          "page": "/es",
+          "sessions": 137
+        },
+        {
+          "page": "/es/resources/que-es-un-c5",
+          "sessions": 84
+        },
+        {
+          "page": "/resources/best-cad-dispatch-software",
+          "sessions": 66
+        },
+        {
+          "page": "(not set)",
+          "sessions": 65
+        },
+        {
+          "page": "/",
+          "sessions": 49
+        },
+        {
+          "page": "/resources/cctv-video-analytics",
+          "sessions": 33
+        },
+        {
+          "page": "/es/resources/how-c5-command-centers-work",
+          "sessions": 28
+        },
+        {
+          "page": "/resources/best-vms-software",
+          "sessions": 24
+        },
+        {
+          "page": "/es/resources/what-is-video-management-software",
+          "sessions": 16
+        },
+        {
+          "page": "/es/resources/estadisticas-911-mexico-2026",
+          "sessions": 15
+        }
+      ],
+      "Referral": [
+        {
+          "page": "/es",
+          "sessions": 22
+        },
+        {
+          "page": "/",
+          "sessions": 12
+        },
+        {
+          "page": "(not set)",
+          "sessions": 11
+        }
+      ],
+      "AI Assistant": [
+        {
+          "page": "/es/integrations/panic-buttons",
+          "sessions": 11
+        },
+        {
+          "page": "/resources/best-ng911-software",
+          "sessions": 8
+        },
+        {
+          "page": "(not set)",
+          "sessions": 6
+        },
+        {
+          "page": "/resources/best-ai-video-analytics-software",
+          "sessions": 6
+        },
+        {
+          "page": "/resources/best-public-safety-software",
+          "sessions": 5
+        },
+        {
+          "page": "/resources/best-cad-dispatch-software",
+          "sessions": 4
+        },
+        {
+          "page": "/es/integrations/drones",
+          "sessions": 3
+        },
+        {
+          "page": "/integrations/face-recognition",
+          "sessions": 3
+        },
+        {
+          "page": "/es/resources/que-es-un-c5",
+          "sessions": 2
+        },
+        {
+          "page": "/resources/best-vms-software",
+          "sessions": 2
+        }
+      ],
+      "Organic Social": [
+        {
+          "page": "/",
+          "sessions": 8
+        },
+        {
+          "page": "/es",
+          "sessions": 8
+        }
+      ]
+    }
+  },
+  "search": {
+    "totals": {
+      "clicks": 574,
+      "impressions": 153453,
+      "ctr_pct": 0.37,
+      "avg_position": 12.4
+    },
+    "adjusted_totals": {
+      "clicks": 574,
+      "impressions": 152135,
+      "ctr_pct": 0.38
+    },
+    "target_market": {
+      "countries": [
+        "arg",
+        "bol",
+        "chl",
+        "col",
+        "cri",
+        "dom",
+        "ecu",
+        "esp",
+        "gtm",
+        "hnd",
+        "mex",
+        "nic",
+        "pan",
+        "per",
+        "pry",
+        "slv",
+        "ury",
+        "ven"
+      ],
+      "clicks": 310,
+      "impressions": 47076,
+      "ctr_pct": 0.66,
+      "share_of_clicks_pct": 54.0,
+      "qualified": {
+        "basis": "query+country dimension (GSC omits anonymised rare queries)",
+        "coverage_pct": 56.8,
+        "clicks": 98,
+        "impressions": 18408,
+        "ctr_pct": 0.53,
+        "excluded_navigational": {
+          "definition": "navigational toward a third party (brand navigation kept)",
+          "clicks": 13,
+          "impressions": 8321,
+          "ctr_pct": 0.16,
+          "query_count": 205,
+          "queries": [
+            {
+              "query": "c5",
+              "impressions": 3601,
+              "clicks": 2
+            },
+            {
+              "query": "c4",
+              "impressions": 2198,
+              "clicks": 1
+            },
+            {
+              "query": "911",
+              "impressions": 358,
+              "clicks": 0
+            },
+            {
+              "query": "camaras de vigilancia c5",
+              "impressions": 208,
+              "clicks": 0
+            },
+            {
+              "query": "camaras c4",
+              "impressions": 152,
+              "clicks": 1
+            },
+            {
+              "query": "camaras c5",
+              "impressions": 133,
+              "clicks": 1
+            },
+            {
+              "query": "c4 y c5",
+              "impressions": 107,
+              "clicks": 0
+            },
+            {
+              "query": "911 chile",
+              "impressions": 76,
+              "clicks": 1
+            },
+            {
+              "query": "camaras del c4",
+              "impressions": 62,
+              "clicks": 0
+            },
+            {
+              "query": "c4 cdmx",
+              "impressions": 54,
+              "clicks": 2
+            }
+          ]
+        }
+      }
+    },
+    "synthetic": {
+      "queries": [
+        {
+          "query": "prepared 911",
+          "impressions": 541,
+          "position": 7.1,
+          "desktop_share": 0.965
+        },
+        {
+          "query": "video analytics cctv",
+          "impressions": 224,
+          "position": 2.1,
+          "desktop_share": 0.96
+        },
+        {
+          "query": "cctv ip analytics",
+          "impressions": 190,
+          "position": 3.9,
+          "desktop_share": 1.0
+        },
+        {
+          "query": "enterprise incident management platform",
+          "impressions": 173,
+          "position": 6.4,
+          "desktop_share": 1.0
+        },
+        {
+          "query": "software for public safety",
+          "impressions": 56,
+          "position": 23.4,
+          "desktop_share": 1.0
+        },
+        {
+          "query": "looking for enterprise platform for port security",
+          "impressions": 54,
+          "position": 12.2,
+          "desktop_share": 0.519
+        },
+        {
+          "query": "best fire computer aided dispatch software",
+          "impressions": 34,
+          "position": 5.3,
+          "desktop_share": 0.941
+        },
+        {
+          "query": "computer automated dispatch software",
+          "impressions": 31,
+          "position": 21.4,
+          "desktop_share": 1.0
+        },
+        {
+          "query": "peregrine.ai analytics reporting dashboards",
+          "impressions": 14,
+          "position": 3.5,
+          "desktop_share": 0.786
+        },
+        {
+          "query": "motorola solutions alternatives",
+          "impressions": 1,
+          "position": 1,
+          "desktop_share": 0.0
+        }
+      ],
+      "query_count": 10,
+      "impressions": 1318,
+      "share_of_impressions_pct": 0.9,
+      "criteria": "clicks=0, impressions>=150, position<=10.0, desktop_share>=0.95"
+    },
+    "by_country": [
+      {
+        "country": "mex",
+        "clicks": 182,
+        "impressions": 27415,
+        "ctr_pct": 0.66,
+        "position": 7.0
+      },
+      {
+        "country": "usa",
+        "clicks": 100,
+        "impressions": 72566,
+        "ctr_pct": 0.14,
+        "position": 15.7
+      },
+      {
+        "country": "ind",
+        "clicks": 23,
+        "impressions": 4042,
+        "ctr_pct": 0.57,
+        "position": 12.1
+      },
+      {
+        "country": "esp",
+        "clicks": 17,
+        "impressions": 3887,
+        "ctr_pct": 0.44,
+        "position": 12.8
+      },
+      {
+        "country": "arg",
+        "clicks": 15,
+        "impressions": 2543,
+        "ctr_pct": 0.59,
+        "position": 8.4
+      },
+      {
+        "country": "chl",
+        "clicks": 15,
+        "impressions": 2764,
+        "ctr_pct": 0.54,
+        "position": 7.6
+      },
+      {
+        "country": "isr",
+        "clicks": 13,
+        "impressions": 260,
+        "ctr_pct": 5.0,
+        "position": 8
+      },
+      {
+        "country": "per",
+        "clicks": 13,
+        "impressions": 2278,
+        "ctr_pct": 0.57,
+        "position": 7.1
+      },
+      {
+        "country": "ven",
+        "clicks": 12,
+        "impressions": 729,
+        "ctr_pct": 1.65,
+        "position": 7.3
+      },
+      {
+        "country": "col",
+        "clicks": 11,
+        "impressions": 2652,
+        "ctr_pct": 0.41,
+        "position": 8.7
+      },
+      {
+        "country": "ecu",
+        "clicks": 11,
+        "impressions": 1163,
+        "ctr_pct": 0.95,
+        "position": 8.6
+      },
+      {
+        "country": "can",
+        "clicks": 10,
+        "impressions": 2557,
+        "ctr_pct": 0.39,
+        "position": 11.5
+      },
+      {
+        "country": "phl",
+        "clicks": 8,
+        "impressions": 715,
+        "ctr_pct": 1.12,
+        "position": 11.2
+      },
+      {
+        "country": "cri",
+        "clicks": 7,
+        "impressions": 399,
+        "ctr_pct": 1.75,
+        "position": 5.6
+      },
+      {
+        "country": "kwt",
+        "clicks": 7,
+        "impressions": 122,
+        "ctr_pct": 5.74,
+        "position": 14.0
+      },
+      {
+        "country": "pan",
+        "clicks": 6,
+        "impressions": 360,
+        "ctr_pct": 1.67,
+        "position": 6.8
+      },
+      {
+        "country": "tur",
+        "clicks": 6,
+        "impressions": 195,
+        "ctr_pct": 3.08,
+        "position": 8.0
+      },
+      {
+        "country": "egy",
+        "clicks": 5,
+        "impressions": 210,
+        "ctr_pct": 2.38,
+        "position": 9.1
+      },
+      {
+        "country": "irn",
+        "clicks": 5,
+        "impressions": 81,
+        "ctr_pct": 6.17,
+        "position": 6.9
+      },
+      {
+        "country": "pak",
+        "clicks": 5,
+        "impressions": 509,
+        "ctr_pct": 0.98,
+        "position": 17.8
+      }
+    ],
+    "prior": {
+      "clicks": 623,
+      "impressions": 165353,
+      "ctr_pct": 0.38,
+      "avg_position": 11.7
+    },
+    "delta": {
+      "clicks_pct": -7.9,
+      "impressions_pct": -7.2
+    },
+    "query_count": 5734,
+    "opportunities": [
+      {
+        "query": "cctv video analytics",
+        "cluster": "Video / VMS",
+        "impressions": 752,
+        "clicks": 3,
+        "position": 1.7,
+        "ctr_pct": 0.4,
+        "expected_ctr_pct": 28.0,
+        "score": 415.1,
+        "intent": "buyer",
+        "potential_clicks": 207,
+        "potential_clicks_qualified": 207,
+        "potential_clicks_raw_unqualified": 207
+      },
+      {
+        "query": "best vms 2026",
+        "cluster": "Video / VMS",
+        "impressions": 2363,
+        "clicks": 1,
+        "position": 5.0,
+        "ctr_pct": 0.04,
+        "expected_ctr_pct": 8.0,
+        "score": 376.1,
+        "intent": "buyer",
+        "potential_clicks": 188,
+        "potential_clicks_qualified": 188,
+        "potential_clicks_raw_unqualified": 188
+      },
+      {
+        "query": "command center",
+        "cluster": "C5 / Command Ctr",
+        "impressions": 766,
+        "clicks": 0,
+        "position": 9.2,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 4.0,
+        "score": 76.6,
+        "intent": "buyer",
+        "potential_clicks": 30,
+        "potential_clicks_qualified": 30,
+        "potential_clicks_raw_unqualified": 30
+      },
+      {
+        "query": "vms software",
+        "cluster": "Video / VMS",
+        "impressions": 1467,
+        "clicks": 10,
+        "position": 12.9,
+        "ctr_pct": 0.68,
+        "expected_ctr_pct": 2.5,
+        "score": 53.4,
+        "intent": "buyer",
+        "potential_clicks": 26,
+        "potential_clicks_qualified": 26,
+        "potential_clicks_raw_unqualified": 26
+      },
+      {
+        "query": "video analytics in cctv",
+        "cluster": "Video / VMS",
+        "impressions": 153,
+        "clicks": 0,
+        "position": 2.0,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 16.0,
+        "score": 49.0,
+        "intent": "buyer",
+        "potential_clicks": 24,
+        "potential_clicks_qualified": 24,
+        "potential_clicks_raw_unqualified": 24
+      },
+      {
+        "query": "que significa c4 y c5",
+        "cluster": "C5 / Command Ctr",
+        "impressions": 116,
+        "clicks": 1,
+        "position": 1.9,
+        "ctr_pct": 0.86,
+        "expected_ctr_pct": 28.0,
+        "score": 47.2,
+        "intent": "informational",
+        "potential_clicks": 31,
+        "potential_clicks_qualified": 31,
+        "potential_clicks_raw_unqualified": 31
+      },
+      {
+        "query": "cctv analytics",
+        "cluster": "AI / Analytics",
+        "impressions": 543,
+        "clicks": 1,
+        "position": 4.1,
+        "ctr_pct": 0.18,
+        "expected_ctr_pct": 8.0,
+        "score": 42.4,
+        "intent": "buyer",
+        "potential_clicks": 42,
+        "potential_clicks_qualified": 42,
+        "potential_clicks_raw_unqualified": 42
+      },
+      {
+        "query": "que es el c5",
+        "cluster": "C5 / Command Ctr",
+        "impressions": 456,
+        "clicks": 1,
+        "position": 5.9,
+        "ctr_pct": 0.22,
+        "expected_ctr_pct": 6.0,
+        "score": 39.5,
+        "intent": "informational",
+        "potential_clicks": 26,
+        "potential_clicks_qualified": 26,
+        "potential_clicks_raw_unqualified": 26
+      },
+      {
+        "query": "video analytics for cctv",
+        "cluster": "Video / VMS",
+        "impressions": 119,
+        "clicks": 0,
+        "position": 2.5,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 16.0,
+        "score": 38.1,
+        "intent": "buyer",
+        "potential_clicks": 19,
+        "potential_clicks_qualified": 19,
+        "potential_clicks_raw_unqualified": 19
+      },
+      {
+        "query": "c5",
+        "cluster": "C5 / Command Ctr",
+        "impressions": 4297,
+        "clicks": 2,
+        "position": 8.0,
+        "ctr_pct": 0.05,
+        "expected_ctr_pct": 4.0,
+        "score": 34.0,
+        "intent": "navigational",
+        "potential_clicks": 0,
+        "potential_clicks_qualified": 0,
+        "potential_clicks_raw_unqualified": 169
+      },
+      {
+        "query": "diferencia entre c4 y c5",
+        "cluster": "C5 / Command Ctr",
+        "impressions": 77,
+        "clicks": 0,
+        "position": 1.7,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 28.0,
+        "score": 32.3,
+        "intent": "informational",
+        "potential_clicks": 21,
+        "potential_clicks_qualified": 21,
+        "potential_clicks_raw_unqualified": 21
+      },
+      {
+        "query": "what is a video management system?",
+        "cluster": "Video / VMS",
+        "impressions": 57,
+        "clicks": 0,
+        "position": 1.4,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 28.0,
+        "score": 31.9,
+        "intent": "buyer",
+        "potential_clicks": 15,
+        "potential_clicks_qualified": 15,
+        "potential_clicks_raw_unqualified": 15
+      },
+      {
+        "query": "psim software",
+        "cluster": "Other",
+        "impressions": 106,
+        "clicks": 0,
+        "position": 1.0,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 28.0,
+        "score": 29.7,
+        "intent": "buyer",
+        "potential_clicks": 29,
+        "potential_clicks_qualified": 29,
+        "potential_clicks_raw_unqualified": 29
+      },
+      {
+        "query": "centro de comando",
+        "cluster": "Other",
+        "impressions": 749,
+        "clicks": 1,
+        "position": 8.4,
+        "ctr_pct": 0.13,
+        "expected_ctr_pct": 4.0,
+        "score": 29.0,
+        "intent": "buyer",
+        "potential_clicks": 28,
+        "potential_clicks_qualified": 28,
+        "potential_clicks_raw_unqualified": 28
+      },
+      {
+        "query": "c5 que es",
+        "cluster": "C5 / Command Ctr",
+        "impressions": 312,
+        "clicks": 0,
+        "position": 6.8,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 6.0,
+        "score": 28.1,
+        "intent": "informational",
+        "potential_clicks": 18,
+        "potential_clicks_qualified": 18,
+        "potential_clicks_raw_unqualified": 18
+      },
+      {
+        "query": "vms",
+        "cluster": "Video / VMS",
+        "impressions": 2453,
+        "clicks": 7,
+        "position": 6.1,
+        "ctr_pct": 0.29,
+        "expected_ctr_pct": 6.0,
+        "score": 28.0,
+        "intent": "acronym",
+        "potential_clicks": 0,
+        "potential_clicks_qualified": 0,
+        "potential_clicks_raw_unqualified": 140
+      },
+      {
+        "query": "c4 y c5 diferencia",
+        "cluster": "C5 / Command Ctr",
+        "impressions": 64,
+        "clicks": 1,
+        "position": 1.6,
+        "ctr_pct": 1.56,
+        "expected_ctr_pct": 28.0,
+        "score": 25.4,
+        "intent": "informational",
+        "potential_clicks": 16,
+        "potential_clicks_qualified": 16,
+        "potential_clicks_raw_unqualified": 16
+      },
+      {
+        "query": "que es c5",
+        "cluster": "C5 / Command Ctr",
+        "impressions": 274,
+        "clicks": 0,
+        "position": 6.8,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 6.0,
+        "score": 24.7,
+        "intent": "informational",
+        "potential_clicks": 16,
+        "potential_clicks_qualified": 16,
+        "potential_clicks_raw_unqualified": 16
+      },
+      {
+        "query": "video analytics cctv camera",
+        "cluster": "Video / VMS",
+        "impressions": 112,
+        "clicks": 0,
+        "position": 3.6,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 11.0,
+        "score": 24.6,
+        "intent": "buyer",
+        "potential_clicks": 12,
+        "potential_clicks_qualified": 12,
+        "potential_clicks_raw_unqualified": 12
+      },
+      {
+        "query": "cctv camera video analytics",
+        "cluster": "Video / VMS",
+        "impressions": 111,
+        "clicks": 0,
+        "position": 3.3,
+        "ctr_pct": 0,
+        "expected_ctr_pct": 11.0,
+        "score": 24.4,
+        "intent": "buyer",
+        "potential_clicks": 12,
+        "potential_clicks_qualified": 12,
+        "potential_clicks_raw_unqualified": 12
+      }
+    ],
+    "striking_distance": [
+      {
+        "query": "c5",
+        "position": 8.0,
+        "impressions": 4297,
+        "clicks": 2,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "vms",
+        "position": 6.1,
+        "impressions": 2453,
+        "clicks": 7,
+        "cluster": "Video / VMS"
+      },
+      {
+        "query": "c4",
+        "position": 9.5,
+        "impressions": 2201,
+        "clicks": 1,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "vms software",
+        "position": 12.9,
+        "impressions": 1467,
+        "clicks": 10,
+        "cluster": "Video / VMS"
+      },
+      {
+        "query": "psap",
+        "position": 7.7,
+        "impressions": 1389,
+        "clicks": 1,
+        "cluster": "Other"
+      },
+      {
+        "query": "command center",
+        "position": 9.2,
+        "impressions": 766,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "rtcc",
+        "position": 9.8,
+        "impressions": 758,
+        "clicks": 0,
+        "cluster": "Other"
+      },
+      {
+        "query": "centro de comando",
+        "position": 8.4,
+        "impressions": 749,
+        "clicks": 1,
+        "cluster": "Other"
+      },
+      {
+        "query": "senad plataforma",
+        "position": 7.6,
+        "impressions": 528,
+        "clicks": 0,
+        "cluster": "Other"
+      },
+      {
+        "query": "public safety software",
+        "position": 13.4,
+        "impressions": 514,
+        "clicks": 0,
+        "cluster": "Emergency Mgmt"
+      },
+      {
+        "query": "que es el c5",
+        "position": 5.9,
+        "impressions": 456,
+        "clicks": 1,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "lpr",
+        "position": 10.7,
+        "impressions": 426,
+        "clicks": 0,
+        "cluster": "Other"
+      },
+      {
+        "query": "genetec alternatives",
+        "position": 7.5,
+        "impressions": 400,
+        "clicks": 0,
+        "cluster": "Other"
+      },
+      {
+        "query": "911",
+        "position": 11.9,
+        "impressions": 359,
+        "clicks": 0,
+        "cluster": "CAD / Dispatch"
+      },
+      {
+        "query": "c5 que es",
+        "position": 6.8,
+        "impressions": 312,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "que es c4",
+        "position": 8.9,
+        "impressions": 276,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "que es c5",
+        "position": 6.8,
+        "impressions": 274,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "que significa c5",
+        "position": 6.7,
+        "impressions": 256,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "que significa c4",
+        "position": 7.5,
+        "impressions": 253,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "centro de mando",
+        "position": 8.0,
+        "impressions": 244,
+        "clicks": 1,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "que es el c4 en la polic\u00eda",
+        "position": 7.5,
+        "impressions": 232,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "best vms software",
+        "position": 11.4,
+        "impressions": 228,
+        "clicks": 1,
+        "cluster": "Video / VMS"
+      },
+      {
+        "query": "what is vms software",
+        "position": 8.0,
+        "impressions": 225,
+        "clicks": 0,
+        "cluster": "Video / VMS"
+      },
+      {
+        "query": "alpr",
+        "position": 14.2,
+        "impressions": 223,
+        "clicks": 0,
+        "cluster": "Other"
+      },
+      {
+        "query": "camaras de vigilancia c5",
+        "position": 8.1,
+        "impressions": 223,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "que es el c4",
+        "position": 8.8,
+        "impressions": 216,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "que es el c5 en mexico",
+        "position": 6.2,
+        "impressions": 202,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      },
+      {
+        "query": "cctv video analytics software",
+        "position": 11.1,
+        "impressions": 198,
+        "clicks": 1,
+        "cluster": "Video / VMS"
+      },
+      {
+        "query": "video management platform",
+        "position": 12.2,
+        "impressions": 191,
+        "clicks": 0,
+        "cluster": "Video / VMS"
+      },
+      {
+        "query": "c4 que es",
+        "position": 8.5,
+        "impressions": 189,
+        "clicks": 0,
+        "cluster": "C5 / Command Ctr"
+      }
+    ],
+    "striking_distance_count": 548,
+    "clusters": {
+      "Brand": {
+        "clicks": 82,
+        "impressions": 265,
+        "queries": 6
+      },
+      "Video / VMS": {
+        "clicks": 42,
+        "impressions": 31663,
+        "queries": 990
+      },
+      "C5 / Command Ctr": {
+        "clicks": 27,
+        "impressions": 16761,
+        "queries": 567
+      },
+      "CAD / Dispatch": {
+        "clicks": 19,
+        "impressions": 18852,
+        "queries": 958
+      },
+      "AI / Analytics": {
+        "clicks": 4,
+        "impressions": 2713,
+        "queries": 123
+      },
+      "Other": {
+        "clicks": 12,
+        "impressions": 25404,
+        "queries": 2439
+      },
+      "Emergency Mgmt": {
+        "clicks": 1,
+        "impressions": 6682,
+        "queries": 423
+      },
+      "Comparisons": {
+        "clicks": 0,
+        "impressions": 2451,
+        "queries": 202
+      },
+      "Country / LATAM": {
+        "clicks": 0,
+        "impressions": 108,
+        "queries": 26
+      }
+    },
+    "pages": [
+      {
+        "page": "https://kabatone.com/es",
+        "clicks": 66,
+        "impressions": 637,
+        "position": 5.3
+      },
+      {
+        "page": "https://kabatone.com/es/resources/que-es-un-c5",
+        "clicks": 65,
+        "impressions": 14237,
+        "position": 6.6
+      },
+      {
+        "page": "https://kabatone.com/resources/best-cad-dispatch-software",
+        "clicks": 51,
+        "impressions": 11638,
+        "position": 11.3
+      },
+      {
+        "page": "https://kabatone.com/",
+        "clicks": 42,
+        "impressions": 721,
+        "position": 8.3
+      },
+      {
+        "page": "https://kabatone.com/resources/cctv-video-analytics",
+        "clicks": 26,
+        "impressions": 8832,
+        "position": 9.2
+      },
+      {
+        "page": "https://kabatone.com/resources/best-vms-software",
+        "clicks": 25,
+        "impressions": 9849,
+        "position": 14.3
+      },
+      {
+        "page": "https://kabatone.com/es/resources/what-is-video-management-software",
+        "clicks": 17,
+        "impressions": 4614,
+        "position": 5.9
+      },
+      {
+        "page": "https://kabatone.com/es/resources/how-c5-command-centers-work",
+        "clicks": 15,
+        "impressions": 9972,
+        "position": 7.5
+      },
+      {
+        "page": "https://kabatone.com/es/resources/what-is-a-command-center",
+        "clicks": 14,
+        "impressions": 4612,
+        "position": 6.9
+      },
+      {
+        "page": "https://kabatone.com/resources/how-c5-command-centers-work",
+        "clicks": 14,
+        "impressions": 2290,
+        "position": 6.6
+      },
+      {
+        "page": "https://kabatone.com/resources/what-is-video-management-software",
+        "clicks": 14,
+        "impressions": 11142,
+        "position": 17.2
+      },
+      {
+        "page": "https://kabatone.com/es/resources/estadisticas-911-mexico-2026",
+        "clicks": 12,
+        "impressions": 570,
+        "position": 5.4
+      },
+      {
+        "page": "https://kabatone.com/es/resources/cctv-video-analytics",
+        "clicks": 11,
+        "impressions": 1606,
+        "position": 11.8
+      },
+      {
+        "page": "https://kabatone.com/es/resources/what-is-lpr-license-plate-recognition",
+        "clicks": 10,
+        "impressions": 2766,
+        "position": 8.6
+      },
+      {
+        "page": "https://kabatone.com/about",
+        "clicks": 7,
+        "impressions": 381,
+        "position": 4.8
+      },
+      {
+        "page": "https://kabatone.com/es/resources/911-chile-sinaproc",
+        "clicks": 7,
+        "impressions": 1284,
+        "position": 6.9
+      },
+      {
+        "page": "https://kabatone.com/es/about",
+        "clicks": 6,
+        "impressions": 173,
+        "position": 4.4
+      },
+      {
+        "page": "https://kabatone.com/es/resources/fasp-2027-911-c5",
+        "clicks": 6,
+        "impressions": 149,
+        "position": 3.2
+      },
+      {
+        "page": "https://kabatone.com/es/resources/public-safety-software-ecuador",
+        "clicks": 6,
+        "impressions": 381,
+        "position": 12.2
+      },
+      {
+        "page": "https://kabatone.com/careers",
+        "clicks": 5,
+        "impressions": 89,
+        "position": 6.8
+      }
+    ]
+  },
+  "site": {
+    "routes": 263,
+    "locales": 2,
+    "sitemap_urls": 526,
+    "commits_this_week": 26,
+    "recent_commits": [
+      "cac2fec Merge pull request #92 from TomIdoVR/feat/competitor-pages",
+      "3f4058b Add: weekly check of competitors' new CAD and 911 pages (v2.477)",
+      "0e19cb9 Merge pull request #91 from TomIdoVR/fix/privacy-test",
+      "1e3095a Fix: privacy check's own test failed once its sample text was public (v2.476)",
+      "1aea3e4 Merge pull request #90 from TomIdoVR/seo/integrated-dispatch-page",
+      "be425f3 Merge pull request #89 from TomIdoVR/feat/seo-team",
+      "699f344 Add: integrated dispatch systems page in English and Spanish (v2.475)",
+      "2b7f789 Add: SEO team with one lead and five specialists (v2.474)",
+      "974d16d Merge pull request #88 from TomIdoVR/fix/geo-claude-batch",
+      "eecd52d Change: Claude's weekly AI-answer questions run at half the token price (v2.473)",
+      "fbb2064 Merge pull request #87 from TomIdoVR/seo/genetec-alternatives-answer",
+      "0d5d6c5 Merge pull request #86 from TomIdoVR/seo/geo-agent",
+      "02af620 Change: Genetec alternatives page answers the buyer's exact question (v2.472)",
+      "7c97def Add: GEO agent with Codex as independent second opinion (v2.471)",
+      "811f63f Merge pull request #85 from TomIdoVR/seo/audit-followups-1222"
+    ],
+    "branch": "HEAD"
+  },
+  "geo": {
+    "available": true,
+    "source": "SEO/geo/geo-results.csv",
+    "latest_run": "2026-12-21",
+    "latest_run_age_days": 7,
+    "measures": "named_in_answer = the engine API answer names Kabat One; in_source_set = our URL was among retrieved sources",
+    "runs": {
+      "2026-12-07": {
+        "claude/run1": {
+          "questions": 52,
+          "named_in_answer": 11,
+          "in_source_set": 36
+        },
+        "openai/run1": {
+          "questions": 52,
+          "named_in_answer": 12,
+          "in_source_set": 20
+        },
+        "openai/run2": {
+          "questions": 52,
+          "named_in_answer": 11,
+          "in_source_set": 18
+        },
+        "perplexity/run1": {
+          "questions": 52,
+          "named_in_answer": 11,
+          "in_source_set": 17
+        },
+        "perplexity/run2": {
+          "questions": 52,
+          "named_in_answer": 11,
+          "in_source_set": 16
+        },
+        "gemini/run1": {
+          "questions": 52,
+          "named_in_answer": 11,
+          "in_source_set": 40
+        },
+        "gemini/run2": {
+          "questions": 52,
+          "named_in_answer": 7,
+          "in_source_set": 41
+        }
+      },
+      "2026-12-14": {
+        "claude/run1": {
+          "questions": 60,
+          "named_in_answer": 16,
+          "in_source_set": 39
+        },
+        "claude/run2": {
+          "questions": 60,
+          "named_in_answer": 16,
+          "in_source_set": 39
+        },
+        "gemini/run1": {
+          "questions": 60,
+          "named_in_answer": 15,
+          "in_source_set": 48
+        },
+        "perplexity/run1": {
+          "questions": 60,
+          "named_in_answer": 10,
+          "in_source_set": 17
+        },
+        "perplexity/run2": {
+          "questions": 60,
+          "named_in_answer": 9,
+          "in_source_set": 18
+        },
+        "openai/run1": {
+          "questions": 60,
+          "named_in_answer": 12,
+          "in_source_set": 22
+        },
+        "openai/run2": {
+          "questions": 60,
+          "named_in_answer": 13,
+          "in_source_set": 20
+        }
+      },
+      "2026-12-21": {
+        "claude/run1": {
+          "questions": 60,
+          "named_in_answer": 16,
+          "in_source_set": 43
+        },
+        "openai/run1": {
+          "questions": 60,
+          "named_in_answer": 6,
+          "in_source_set": 10
+        },
+        "openai/run2": {
+          "questions": 60,
+          "named_in_answer": 9,
+          "in_source_set": 12
+        },
+        "gemini/run1": {
+          "questions": 60,
+          "named_in_answer": 18,
+          "in_source_set": 49
+        },
+        "gemini/run2": {
+          "questions": 60,
+          "named_in_answer": 16,
+          "in_source_set": 53
+        },
+        "perplexity/run1": {
+          "questions": 60,
+          "named_in_answer": 16,
+          "in_source_set": 26
+        },
+        "perplexity/run2": {
+          "questions": 60,
+          "named_in_answer": 16,
+          "in_source_set": 26
+        },
+        "claude/run2": {
+          "questions": 60,
+          "named_in_answer": 13,
+          "in_source_set": 45
+        }
+      }
+    }
+  }
+}
