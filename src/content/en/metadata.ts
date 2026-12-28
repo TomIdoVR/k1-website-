@@ -135,8 +135,8 @@ export const metadata = {
     canonical: "https://kabatone.com/vs/motorola",
   },
   vsHexagon: {
-    title: "Kabat One vs Hexagon Safety — CAD, GIS, and Beyond",
-    description: "Hexagon HxGN OnCall delivers mature CAD and GIS. Kabat One adds native video and traffic — connecting the full response workflow without extra integrations.",
+    title: "Hexagon CAD Alternatives: Octave OnCall vs Kabat One",
+    description: "Compare alternatives to Hexagon CAD, now Octave OnCall Dispatch: Kabat One, Motorola, Tyler, CentralSquare, Mark43 and Versaterm, and when each one fits.",
     canonical: "https://kabatone.com/vs/hexagon",
   },
   vsMark43: {
@@ -1127,8 +1127,8 @@ export const metadata = {
     },
   },
   vsTylerTechnologies: {
-    title: "Kabat One vs Tyler Technologies — Public Safety Platform Comparison",
-    description: "Tyler Technologies offers Enterprise CAD and RMS. Kabat One delivers video, CAD, GIS, and traffic in one cloud-native platform for C4/C5 command centers.",
+    title: "Tyler Technologies CAD Alternatives for Police and Fire",
+    description: "Compare alternatives to Tyler Technologies CAD: Kabat One, Motorola, Octave (Hexagon), CentralSquare, Mark43 and Versaterm, and when each one fits.",
     canonical: "https://kabatone.com/vs/tyler-technologies",
   },
   vsCentralsquare: {
