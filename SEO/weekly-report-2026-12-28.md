@@ -6,6 +6,15 @@ open route into the pages Claude builds those answers from is the paid-list deci
 The GEO trend looks better than it is: ChatGPT and Perplexity "rose" only because 14 new questions were added; on the same
 60 questions they are flat. Gemini wrote no data today (Google AI Studio monthly spending cap).
 
+> **Correction, 2026-12-28 (after Codex's second opinion, rechecked against the data).** Three points below are wrong or overstated:
+> 1. *govtechlist reaches Perplexity only* is wrong. It is in 19 of Claude's 30 block D answers and 16 of Perplexity's 30
+>    (`geo-sources.csv`, 12-28). The free govtechlist follow-up therefore comes **before** the paid-list test, which waits
+>    until mid-January.
+> 2. *Christmas explains the dip* is only part of it. Dec 20-23 had 81 clicks against 119 on the same weekdays a week earlier,
+>    before the holiday days. The 01-09 check stands.
+> 3. *Block D 1 of 15 on every engine* is a single Spanish question about Mexico, named by all three engines in both runs.
+>    English block D questions: named in 0 of 60 answers.
+
 GSC 28d pull 12-28 (11-29 → 12-26) vs the previous, non-overlapping 28 days (11-01 → 11-28, pulled today) and vs pull
 12-21 · GA4 28d to 12-27 via `seo_diff.py`, production host only · Vercel AI crawlers W49–W52 · GEO 12-28: Claude 2 × 74
 questions, ChatGPT 2 × 74, Perplexity 2 × 74, **Gemini 0 written** (run 1 failed 28 of 74, run 2 74 of 74, HTTP 429 "monthly
