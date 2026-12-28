@@ -1,0 +1,21 @@
+{
+  "week": "2026-12-28",
+  "geo": {
+    "query": "NG911-ready CAD dispatch software",
+    "why": "Block D. Named in 0 of 21 AI answers since 2026-12-14 while 13 of them read kabatone.com, mostly /resources/best-ng911-software (Perplexity 6, Claude 3). Cause: read, not named."
+  },
+  "seo": {
+    "page": "/resources/what-is-emergency-dispatch-software",
+    "why": "2,173 impressions on dispatch queries in 28 days to 12-26, 0 clicks. Buyer searches at page-1 rank (emergency dispatch system 6.1, emergency dispatch software 7.4, command and dispatch system developer 8.4) land on a page whose title and opening answer a definition. Untouched 41 days."
+  },
+  "writer": {
+    "mode": "refresh",
+    "page": "/resources/fire-ems-dispatch-software",
+    "topic": "Choosing fire, EMS and ambulance dispatch software",
+    "why": "Last week was a new page. 760 impressions, 0 clicks in 28 days: ambulance dispatch software 10.5, emergency medical dispatch software 9.9, ems dispatch software 11.5, all buyer intent, one step off page 1. Untouched 56 days."
+  },
+  "outreach": {
+    "site": "govtechlist.com",
+    "why": "Follow-up. Profile submitted 12-08, status email 12-15, no reply; /vendors/kabat-one/ still 404 on 12-28. Cited in 16 of Perplexity's 30 CAD-block answers on 12-28. Past the 14-day follow-up rule by Thursday."
+  }
+}
