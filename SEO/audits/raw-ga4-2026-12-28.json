@@ -1,0 +1,235 @@
+{
+  "generated": "2026-12-28T08:07:05.162256",
+  "period": "Nov 30 \u2013 Dec 27, 2026",
+  "ga4_property": "properties/530090453",
+  "gsc_property": "https://kabatone.com/",
+  "sources_cur": {
+    "Direct": {
+      "sessions": 2037,
+      "users": 1955,
+      "bounce": 86.0
+    },
+    "Organic Search": {
+      "sessions": 867,
+      "users": 636,
+      "bounce": 47.8
+    },
+    "Referral": {
+      "sessions": 61,
+      "users": 46,
+      "bounce": 59.0
+    },
+    "AI Assistant": {
+      "sessions": 60,
+      "users": 51,
+      "bounce": 66.7
+    },
+    "Organic Social": {
+      "sessions": 53,
+      "users": 52,
+      "bounce": 71.7
+    },
+    "Unassigned": {
+      "sessions": 5,
+      "users": 5,
+      "bounce": 100.0
+    }
+  },
+  "sources_prior": {
+    "Direct": 1970,
+    "Organic Search": 887,
+    "Referral": 91,
+    "AI Assistant": 37,
+    "Organic Social": 23,
+    "Unassigned": 6
+  },
+  "weekly": [
+    {
+      "week": "41",
+      "year": "2026",
+      "sessions": 640
+    },
+    {
+      "week": "42",
+      "year": "2026",
+      "sessions": 782
+    },
+    {
+      "week": "43",
+      "year": "2026",
+      "sessions": 920
+    },
+    {
+      "week": "44",
+      "year": "2026",
+      "sessions": 808
+    },
+    {
+      "week": "45",
+      "year": "2026",
+      "sessions": 932
+    },
+    {
+      "week": "46",
+      "year": "2026",
+      "sessions": 783
+    },
+    {
+      "week": "47",
+      "year": "2026",
+      "sessions": 533
+    },
+    {
+      "week": "48",
+      "year": "2026",
+      "sessions": 769
+    },
+    {
+      "week": "49",
+      "year": "2026",
+      "sessions": 884
+    },
+    {
+      "week": "50",
+      "year": "2026",
+      "sessions": 752
+    },
+    {
+      "week": "51",
+      "year": "2026",
+      "sessions": 839
+    },
+    {
+      "week": "52",
+      "year": "2026",
+      "sessions": 610
+    }
+  ],
+  "pages_cur": {
+    "/es": {
+      "sessions": 137,
+      "duration": 1831,
+      "bounce": 48.2
+    },
+    "/es/resources/que-es-un-c5": {
+      "sessions": 84,
+      "duration": 118,
+      "bounce": 44.0
+    },
+    "/resources/best-cad-dispatch-software": {
+      "sessions": 66,
+      "duration": 94,
+      "bounce": 40.9
+    },
+    "(not set)": {
+      "sessions": 65,
+      "duration": 6,
+      "bounce": 98.5
+    },
+    "/": {
+      "sessions": 49,
+      "duration": 261,
+      "bounce": 30.6
+    },
+    "/resources/cctv-video-analytics": {
+      "sessions": 33,
+      "duration": 87,
+      "bounce": 36.4
+    },
+    "/es/resources/how-c5-command-centers-work": {
+      "sessions": 28,
+      "duration": 198,
+      "bounce": 42.9
+    },
+    "/resources/best-vms-software": {
+      "sessions": 24,
+      "duration": 93,
+      "bounce": 41.7
+    },
+    "/es/resources/what-is-video-management-software": {
+      "sessions": 16,
+      "duration": 55,
+      "bounce": 50.0
+    },
+    "/es/resources/estadisticas-911-mexico-2026": {
+      "sessions": 15,
+      "duration": 84,
+      "bounce": 46.7
+    },
+    "/es/resources/cctv-video-analytics": {
+      "sessions": 13,
+      "duration": 188,
+      "bounce": 15.4
+    },
+    "/es/resources/what-is-a-command-center": {
+      "sessions": 13,
+      "duration": 210,
+      "bounce": 53.8
+    },
+    "/es/resources/what-is-lpr-license-plate-recognition": {
+      "sessions": 13,
+      "duration": 150,
+      "bounce": 46.2
+    },
+    "/es/k-dispatch": {
+      "sessions": 11,
+      "duration": 198,
+      "bounce": 72.7
+    },
+    "/es/resources/911-chile-sinaproc": {
+      "sessions": 10,
+      "duration": 151,
+      "bounce": 50.0
+    },
+    "/about": {
+      "sessions": 9,
+      "duration": 116,
+      "bounce": 0.0
+    },
+    "/integrations/lpr": {
+      "sessions": 9,
+      "duration": 7,
+      "bounce": 88.9
+    },
+    "/resources/what-is-video-management-software": {
+      "sessions": 9,
+      "duration": 186,
+      "bounce": 33.3
+    },
+    "/es/resources/fasp-2027-911-c5": {
+      "sessions": 8,
+      "duration": 36,
+      "bounce": 37.5
+    },
+    "/resources/how-c5-command-centers-work": {
+      "sessions": 8,
+      "duration": 58,
+      "bounce": 62.5
+    },
+    "/es/about": {
+      "sessions": 7,
+      "duration": 5,
+      "bounce": 71.4
+    },
+    "/es/industries/municipalities": {
+      "sessions": 7,
+      "duration": 71,
+      "bounce": 85.7
+    },
+    "/es/resources/public-safety-software-ecuador": {
+      "sessions": 7,
+      "duration": 26,
+      "bounce": 57.1
+    },
+    "/careers": {
+      "sessions": 6,
+      "duration": 75,
+      "bounce": 66.7
+    },
+    "/es/resources/c5-command-centers-mexico-2026": {
+      "sessions": 6,
+      "duration": 532,
+      "bounce": 33.3
+    }
+  }
+}
