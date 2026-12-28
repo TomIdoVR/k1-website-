@@ -1,554 +1,113 @@
 import type { Metadata } from 'next'
 import { generatePageMetadata } from '@/lib/metadata'
-import { faqPageSchema, breadcrumbSchema } from '@/lib/schema'
-import Nav from '@/components/Nav'
-import Footer from '@/components/Footer'
-import CTASection from '@/components/CTASection'
-import { Link } from '@/i18n/navigation'
+import CadAlternativesPage, { type CadAlternatives } from '@/components/CadAlternativesPage'
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+/* Target question: "Hexagon CAD alternatives for public safety agencies". Named in 0 of 22 AI
+   answers from 7 to 21 Dec 2026. Facts read on 27 Dec 2026 from octave.com and Hexagon's investor
+   page: Octave left Hexagon in May 2026, sells OnCall as SaaS too, and has its own VMS (Coda
+   Video), so do not bring back "no native video" or "on-premise only". */
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   return generatePageMetadata('vsHexagon', locale)
 }
 
-export default async function VsHexagonPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+const sources = [
+  { label: 'Hexagon: separation of Octave', href: 'https://investors.hexagon.com/en/share-information/octave-separation' },
+  { label: 'Octave OnCall Dispatch', href: 'https://www.octave.com/products/public-safety-physical-security/oncall/dispatch' },
+  { label: 'Octave OnCall portfolio', href: 'https://www.octave.com/products/public-safety-physical-security/oncall' },
+  { label: 'Tyler computer aided dispatch', href: 'https://www.tylertech.com/solutions/courts-public-safety/public-safety/computer-aided-dispatch' },
+  { label: 'Octave I/CAD', href: 'https://www.octave.com/products/public-safety-physical-security/oncall/i-cad' },
+  { label: 'Octave Coda Video', href: 'https://www.octave.com/products/public-safety-physical-security/coda/coda-video' },
+  { label: 'Octave OnCall Dispatch Advisor', href: 'https://www.octave.com/products/public-safety-physical-security/oncall/oncall-dispatch-advisor' },
+]
+
+const ES_LABELS: Record<string, string> = {
+  'Hexagon: separation of Octave': 'Hexagon: separación de Octave',
+  'Tyler computer aided dispatch': 'Tyler: despacho asistido por computadora',
+  'Octave OnCall portfolio': 'Portafolio Octave OnCall',
+}
+
+const en: CadAlternatives = {
+  vendor: 'Hexagon (Octave) CAD',
+  crumb: 'Hexagon CAD alternatives',
+  h1: 'Hexagon CAD alternatives for public safety agencies',
+  answer: 'The main alternatives to Hexagon CAD are Kabat One K-Dispatch, Motorola Solutions PremierOne, Tyler Technologies Enterprise CAD, CentralSquare, Mark43 and Versaterm. Kabat One fits 911 and command centers that want call handling, dispatch, cameras and sensors on one map, especially those that work in Spanish.',
+  note: 'Hexagon’s public safety software now belongs to Octave, a separate company since May 2026. HxGN OnCall Dispatch is now called Octave OnCall Dispatch.',
+  options: ['motorola', 'tyler', 'centralsquare', 'mark43', 'versaterm'],
+  rows: [
+    { c: 'Company', v: 'Octave, spun off from Hexagon AB in May 2026.', k: 'Public safety software company operating in Mexico and Latin America, with a US office.' },
+    { c: 'Dispatch', v: 'OnCall Dispatch for police, fire and EMS, with call-taking and automated dispatch options. The earlier Intergraph I/CAD is still offered.', k: 'K-Dispatch: emergency call handling and dispatch in one platform, without re-entering data.' },
+    { c: 'Video', v: 'Sold in a separate portfolio: Coda Video, Octave’s video management software.', k: 'Cameras appear on the same incident map as calls and units.' },
+    { c: 'AI', v: 'OnCall Dispatch Advisor flags patterns and links between events.', k: 'AI Co-Pilot: live transcription, scenario guidance and unit recommendations. The operator decides.' },
+    { c: 'Records (RMS)', v: 'OnCall Records, in the same portfolio.', k: 'Connects to the records system the center already runs.' },
+    { c: 'Deployment', v: 'On-premise, customer-hosted or SaaS.', k: 'Cloud, on-premise or hybrid.' },
+    { c: 'Language', v: 'Ask the vendor about the languages you need.', k: 'Multi-language, with full operation in Spanish.' },
+  ],
+  fitVendor: 'When you want dispatch, records, analytics and field mobility from one established vendor, or already run I/CAD or OnCall and want an upgrade path.',
+  fitKabat: 'When the call, the dispatch, the cameras and the sensors must be on one map, the center works in Spanish or several agencies share one incident record, and you want to choose between cloud, on-premise and hybrid.',
+  faqs: [
+    { question: 'What are the best alternatives to Hexagon CAD?', answer: 'It depends on what you need. Kabat One K-Dispatch suits centers that want calls, dispatch, cameras and sensors on one map. Motorola Solutions PremierOne suits agencies built around Motorola radio. Tyler Technologies suits those that want CAD inside a wider government suite. Mark43 offers a cloud-native CAD, while CentralSquare and Versaterm offer cloud and on-premise options.' },
+    { question: 'Is Hexagon CAD now called Octave?', answer: 'Yes. Hexagon separated its Safety, Infrastructure & Geospatial business into Octave, which became an independent company in May 2026. Octave says OnCall Dispatch is the rebranded version of HxGN OnCall Dispatch, with the same core functionality.' },
+    { question: 'Does Hexagon (Octave) offer video management?', answer: 'Yes. Octave sells Coda Video, formerly HxGN dC3 Video, as part of its physical security portfolio. If you need video during dispatch, ask to see how the camera reaches the dispatcher’s screen in an active incident. In Kabat One, cameras are on the same map as the incident.' },
+    { question: 'What should we ask before replacing Hexagon CAD?', answer: 'Ask each vendor to show your own workflow live: a call, a unit recommendation, a multi-agency incident and a camera on the map. Then ask how incident history is migrated, which radio, records and neighboring CAD systems connect, how the center keeps working if the network fails, and which national or state standards the product is certified for.' },
+    { question: 'Can Kabat One work with the systems we already have?', answer: 'Yes. K-Dispatch connects to the radio and records systems a center already runs, with P25, TETRA and DMR interoperability, and to existing video systems, vehicle location and sensors, without replacing everything at once.' },
+    { question: 'Is Kabat One available in the United States?', answer: 'Kabat One has a US office, and its deployments are mainly in Mexico and Latin America. It is trusted by C5 CDMX, Mexico City’s command, control and 911 center. A US agency should confirm its state and federal requirements with us, as with any vendor on this list, before shortlisting.' },
+  ],
+  sources,
+  related: [
+    { href: '/k-dispatch', label: 'K-Dispatch' },
+    { href: '/k-safety', label: 'K-Safety' },
+    { href: '/k-video', label: 'K-Video' },
+    { href: '/resources/best-cad-dispatch-software', label: 'Best CAD dispatch software' },
+    { href: '/vs/tyler-technologies', label: 'Tyler Technologies CAD alternatives' },
+    { href: '/vs/motorola', label: 'Kabat One vs Motorola Solutions' },
+    { href: '/vs/zetron', label: 'Kabat One vs Zetron' },
+    { href: '/vs/cad', label: 'Kabat One vs traditional CAD' },
+  ],
+}
+
+const es: CadAlternatives = {
+  vendor: 'Hexagon (Octave)',
+  crumb: 'Alternativas a Hexagon',
+  h1: 'Alternativas a Hexagon para seguridad pública y centros 911',
+  answer: 'Las principales alternativas a Hexagon para despacho y gestión de incidentes son Kabat One K-Dispatch, Motorola Solutions PremierOne, Tyler Technologies Enterprise CAD, CentralSquare, Mark43 y Versaterm. Kabat One conviene a centros 911, C4 y C5 que quieren llamadas, despacho, cámaras y sensores en un solo mapa y en español.',
+  note: 'El software de seguridad pública de Hexagon ahora pertenece a Octave, empresa independiente desde mayo de 2026. HxGN OnCall Dispatch ahora se llama Octave OnCall Dispatch.',
+  options: ['motorola', 'tyler', 'centralsquare', 'mark43', 'versaterm'],
+  rows: [
+    { c: 'Empresa', v: 'Octave, separada de Hexagon AB en mayo de 2026.', k: 'Empresa de software de seguridad pública con operación en México y América Latina, y oficina en Estados Unidos.' },
+    { c: 'Despacho', v: 'OnCall Dispatch para policía, bomberos y servicios médicos, con atención de llamadas y opciones de despacho automático. Aún ofrece I/CAD, el sistema anterior de Intergraph.', k: 'K-Dispatch: atención de llamadas de emergencia y despacho en una sola plataforma, sin recapturar datos.' },
+    { c: 'Video', v: 'Se vende en otro portafolio: Coda Video, el software de gestión de video de Octave.', k: 'Las cámaras aparecen en el mismo mapa del incidente que las llamadas y las unidades.' },
+    { c: 'IA', v: 'OnCall Dispatch Advisor señala patrones y vínculos entre eventos.', k: 'AI Co-Pilot: transcripción en vivo, guía por escenario y recomendación de unidades. El operador decide.' },
+    { c: 'Registros (RMS)', v: 'OnCall Records, en el mismo portafolio.', k: 'Se conecta con el sistema de registros que el centro ya opera.' },
+    { c: 'Despliegue', v: 'En sitio, alojado por el cliente o SaaS.', k: 'En la nube, en sitio o híbrido.' },
+    { c: 'Idioma', v: 'Pregunte al proveedor qué idiomas admite.', k: 'Multi-idioma, con operación completa en español.' },
+  ],
+  fitVendor: 'Cuando busca despacho, registros, analítica y movilidad de un mismo proveedor consolidado, o ya opera I/CAD u OnCall y busca actualizar su sistema.',
+  fitKabat: 'Cuando la llamada, el despacho, las cámaras y los sensores deben estar en un solo mapa, el centro trabaja en español o varias agencias comparten el mismo registro del incidente, y quiere elegir entre un despliegue en la nube, en sitio o híbrido.',
+  faqs: [
+    { question: '¿Cuáles son las mejores alternativas a Hexagon para seguridad pública?', answer: 'Depende de lo que necesite. Kabat One K-Dispatch conviene a centros que quieren llamadas, despacho, cámaras y sensores en un solo mapa. Motorola Solutions PremierOne, a quienes ya trabajan con radio Motorola. Tyler Technologies, a quienes quieren el CAD dentro de una suite de gobierno. Mark43 ofrece un CAD nativo en la nube, y CentralSquare y Versaterm ofrecen opciones en la nube y en sitio.' },
+    { question: '¿Hexagon ahora se llama Octave?', answer: 'Su negocio de seguridad pública, sí. Hexagon separó su división Safety, Infrastructure & Geospatial en Octave, empresa independiente desde mayo de 2026. Octave indica que OnCall Dispatch es la nueva marca de HxGN OnCall Dispatch, con la misma funcionalidad central.' },
+    { question: '¿Hexagon (Octave) ofrece gestión de video?', answer: 'Sí. Octave vende Coda Video, antes HxGN dC3 Video, dentro de su portafolio de seguridad física. Si necesita video durante el despacho, pida ver cómo llega la cámara a la pantalla del despachador en un incidente activo. En Kabat One, las cámaras están en el mismo mapa que el incidente.' },
+    { question: '¿Qué conviene preguntar antes de reemplazar el CAD de Hexagon?', answer: 'Pida a cada proveedor que muestre en vivo su propio flujo: una llamada, una recomendación de unidad, un incidente multiagencia y una cámara en el mapa. Después pregunte cómo se migra el historial de incidentes, qué sistemas de radio, registros y otros CAD se conectan, cómo sigue operando el centro si falla la red y cómo cumple las normas del país, como la Norma Técnica 9-1-1 en México.' },
+    { question: '¿Kabat One funciona con los sistemas que ya tenemos?', answer: 'Sí. K-Dispatch se conecta con los sistemas de radio y registros que el centro ya opera, con interoperabilidad P25, TETRA y DMR, y con los sistemas de video, la ubicación de vehículos y los sensores existentes, sin reemplazar todo de una vez.' },
+    { question: '¿Cómo se ve un incidente en un C4 o C5?', answer: 'La llamada llega al operador con la ubicación en el mapa. El AI Co-Pilot transcribe en vivo y guía las preguntas, y el despachador ve las cámaras y las unidades cercanas en ese mismo mapa. Policía, bomberos, servicios médicos y protección civil trabajan sobre un solo registro del incidente.' },
+    { question: '¿Qué referencia tiene Kabat One en México?', answer: 'K-Dispatch cuenta con la confianza del C5 CDMX, el centro de comando, control y 911 de la Ciudad de México.' },
+  ],
+  sources: sources.map((s) => ({ ...s, label: ES_LABELS[s.label] ?? s.label })),
+  related: [
+    { href: '/k-dispatch', label: 'K-Dispatch' },
+    { href: '/k-safety', label: 'K-Safety' },
+    { href: '/k-video', label: 'K-Video' },
+    { href: '/resources/best-cad-dispatch-software', label: 'Mejor software CAD de despacho' },
+    { href: '/resources/norma-tecnica-911', label: 'Norma Técnica 9-1-1: requisitos del CAD' },
+    { href: '/vs/tyler-technologies', label: 'Alternativas a Tyler Technologies' },
+    { href: '/vs/motorola', label: 'Kabat One vs Motorola Solutions' },
+    { href: '/vs/zetron', label: 'Kabat One vs Zetron' },
+  ],
+}
+
+export default async function VsHexagonPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  const es = locale === 'es'
-
-  const ACCENT = '#2563eb'
-
-  const breadcrumbs = [
-    { name: es ? 'Inicio' : 'Home', url: es ? 'https://kabatone.com/es' : 'https://kabatone.com/' },
-    { name: es ? 'Comparaciones' : 'Compare', url: es ? 'https://kabatone.com/es/vs' : 'https://kabatone.com/vs' },
-    { name: 'Kabat One vs Hexagon Safety', url: es ? 'https://kabatone.com/es/vs/hexagon' : 'https://kabatone.com/vs/hexagon' },
-  ]
-
-  const faqs = es ? [
-    {
-      question: '¿Cuál es la diferencia entre Kabat One y Hexagon Safety?',
-      answer: 'Hexagon Safety & Infrastructure, a través de su producto HxGN OnCall CAD, ofrece uno de los sistemas CAD más maduros del mercado, respaldado por la experiencia geoespacial del grupo Hexagon AB. Su fortaleza está en despacho y GIS. Kabat One integra esas mismas capacidades — más gestión de video (K-Video) y gestión de tráfico (K-Traffic) — en una plataforma unificada nativa. La diferencia principal es el alcance: Hexagon hace CAD y GIS de forma excelente; Kabat One hace CAD, GIS, video y tráfico en un solo flujo sin proyectos de integración.',
-    },
-    {
-      question: '¿HxGN OnCall incluye gestión de video?',
-      answer: 'No. HxGN OnCall CAD de Hexagon no incluye un módulo nativo de gestión de video. Las organizaciones que necesitan video de vigilancia junto con Hexagon CAD deben integrar un VMS de terceros por separado — lo que añade costos de licencia, complejidad de integración y un equipo de soporte adicional. Kabat One incluye K-Video como módulo nativo con analítica IA, integrando video directamente con el flujo de despacho CAD.',
-    },
-    {
-      question: '¿Cómo se compara el GIS de Hexagon con K-Safety de Kabat One?',
-      answer: 'Hexagon AB es una de las empresas de geoespacial más grandes del mundo, y HxGN OnCall refleja esa fortaleza en CAD con mapeo avanzado, AVL y routing de unidades. K-Safety de Kabat One ofrece capacidades comparables de conciencia situacional GIS — mapa operativo en tiempo real, seguimiento de incidentes y unidades, integración de feeds de video — con la ventaja de estar nativamente integrado con K-Dispatch, K-Video y K-Traffic sin requerir un sistema GIS separado.',
-    },
-    {
-      question: '¿Puede Kabat One trabajar junto a un despliegue de Hexagon CAD existente?',
-      answer: 'Sí, en principio Kabat One puede integrarse con sistemas CAD existentes vía APIs. Sin embargo, la propuesta de valor de Kabat One es reemplazar el stack fragmentado (CAD separado + VMS separado + GIS separado) con una plataforma unificada. Para nuevas implementaciones o renovaciones de contrato, Kabat One entrega todas esas capacidades — incluyendo video y tráfico que Hexagon no incluye — en un solo sistema.',
-    },
-    {
-      question: '¿Cuál es mejor para centros de mando — Hexagon o Kabat One?',
-      answer: 'Hexagon HxGN OnCall es excelente para agencias que priorizan CAD maduro con capacidades GIS avanzadas y pueden gestionar integraciones separadas para video y tráfico. Kabat One es la opción más fuerte para centros de mando C4/C5 y municipios que necesitan video, CAD, GIS y tráfico en un solo flujo operativo — especialmente en México y Latinoamérica, donde Kabat One tiene más de 40 despliegues activos con esa estructura.',
-    },
-    {
-      question: '¿Qué ofrece Kabat One que Hexagon Safety no ofrece?',
-      answer: 'En comparación con Hexagon HxGN OnCall, Kabat One agrega: gestión de video nativa con analítica IA (K-Video) — Hexagon requiere VMS de terceros; gestión de tráfico inteligente (K-Traffic) con control de semáforos, detección de infracciones y coordinación de vehículos de emergencia; video comunitario y ciudadano integrado al centro de mando (K-Connect); y arquitectura cloud-native desde el inicio, frente a la implementación on-premise/híbrida típica de Hexagon.',
-    },
-  ] : [
-    {
-      question: 'What is the difference between Kabat One and Hexagon Safety?',
-      answer: 'Hexagon Safety & Infrastructure, through its HxGN OnCall CAD product, offers one of the most mature CAD systems in the market, backed by the geospatial expertise of the Hexagon AB group. Its strength is in dispatch and GIS. Kabat One integrates those same capabilities — plus video management (K-Video) and traffic management (K-Traffic) — in one native unified platform. The core difference is scope: Hexagon does CAD and GIS very well; Kabat One does CAD, GIS, video, and traffic in one workflow without integration projects.',
-    },
-    {
-      question: 'Does HxGN OnCall include video management?',
-      answer: 'No. Hexagon HxGN OnCall CAD does not include a native video management module. Organizations that need surveillance video alongside Hexagon CAD must integrate a separate third-party VMS — adding licensing costs, integration complexity, and an additional support team. Kabat One includes K-Video as a native module with AI analytics, integrating video directly into the CAD dispatch workflow.',
-    },
-    {
-      question: 'How does Hexagon\'s GIS compare to Kabat One\'s K-Safety?',
-      answer: 'Hexagon AB is one of the world\'s largest geospatial companies, and HxGN OnCall reflects that strength with advanced mapping, AVL, and unit routing in CAD. Kabat One\'s K-Safety offers comparable situational awareness GIS capabilities — real-time operational map, incident and unit tracking, video feed integration — with the advantage of being natively integrated with K-Dispatch, K-Video, and K-Traffic without requiring a separate GIS system.',
-    },
-    {
-      question: 'Can Kabat One work alongside an existing Hexagon CAD deployment?',
-      answer: 'Yes, Kabat One can integrate with existing CAD systems via APIs in principle. However, Kabat One\'s core value proposition is replacing the fragmented stack (separate CAD + separate VMS + separate GIS) with a unified platform. For new deployments or contract renewals, Kabat One delivers all those capabilities — including video and traffic that Hexagon does not include — in one system.',
-    },
-    {
-      question: 'Which is better for command centers — Hexagon or Kabat One?',
-      answer: 'Hexagon HxGN OnCall is excellent for agencies that prioritize mature CAD with advanced GIS capabilities and can manage separate integrations for video and traffic. Kabat One is the stronger choice for C4/C5 command centers and municipalities that need video, CAD, GIS, and traffic in one operational workflow — especially in Mexico and Latin America, where Kabat One has 40+ active deployments with that structure.',
-    },
-    {
-      question: 'What does Kabat One offer that Hexagon Safety does not?',
-      answer: 'Compared to Hexagon HxGN OnCall, Kabat One adds: native video management with AI analytics (K-Video) — Hexagon requires a third-party VMS; intelligent traffic management (K-Traffic) with signal control, violation detection, and emergency vehicle coordination; community and citizen video integration into the command center (K-Connect); and cloud-native architecture from day one, versus the typical on-premise or hybrid Hexagon deployment.',
-    },
-  ]
-
-  const comparisonRows = es ? [
-    {
-      category: 'Categoría principal',
-      hexagon: 'CAD + GIS (líder geoespacial)',
-      kabatone: 'Plataforma unificada de seguridad pública (video + CAD + GIS + tráfico + campo)',
-    },
-    {
-      category: 'Videovigilancia',
-      hexagon: 'No nativo — requiere integración VMS de terceros',
-      kabatone: 'K-Video nativo, con analítica IA incluida',
-    },
-    {
-      category: 'Despacho / CAD',
-      hexagon: 'HxGN OnCall CAD (maduro, amplio conjunto de funciones)',
-      kabatone: 'K-Dispatch nativo, integrado con video, GIS y tráfico',
-    },
-    {
-      category: 'GIS / Conciencia situacional',
-      hexagon: 'Excelente (Hexagon AB es líder mundial en geoespacial)',
-      kabatone: 'K-Safety nativo — conciencia situacional completa con video y unidades en tiempo real',
-    },
-    {
-      category: 'Gestión de tráfico',
-      hexagon: 'No incluido',
-      kabatone: 'K-Traffic — gestión inteligente de semáforos e intersecciones',
-    },
-    {
-      category: 'Operaciones de campo',
-      hexagon: 'Estado de unidades y AVL básicos',
-      kabatone: 'Flujo de campo completo: asignación, seguimiento, documentación y cierre',
-    },
-    {
-      category: 'Despliegue',
-      hexagon: 'On-premise / híbrido (implementaciones enterprise complejas)',
-      kabatone: 'Cloud-native desde el primer día',
-    },
-  ] : [
-    {
-      category: 'Primary category',
-      hexagon: 'CAD + GIS (geospatial leader)',
-      kabatone: 'Unified public safety platform (video + CAD + GIS + traffic + field)',
-    },
-    {
-      category: 'Video surveillance',
-      hexagon: 'Not native — third-party VMS integration required',
-      kabatone: 'K-Video native, AI analytics included',
-    },
-    {
-      category: 'Dispatch / CAD',
-      hexagon: 'HxGN OnCall CAD (mature, full feature set)',
-      kabatone: 'K-Dispatch native, integrated with video, GIS, and traffic',
-    },
-    {
-      category: 'GIS / Situational awareness',
-      hexagon: 'Excellent (Hexagon AB is the world\'s leading geospatial company)',
-      kabatone: 'K-Safety native — full situational awareness with video and real-time units',
-    },
-    {
-      category: 'Traffic management',
-      hexagon: 'Not included',
-      kabatone: 'K-Traffic — intelligent signal and intersection management',
-    },
-    {
-      category: 'Field operations',
-      hexagon: 'Basic unit status and AVL',
-      kabatone: 'Full field workflow: assignment, tracking, documentation, and closure',
-    },
-    {
-      category: 'Deployment',
-      hexagon: 'On-premise / hybrid (complex enterprise deployments)',
-      kabatone: 'Cloud-native from day one',
-    },
-  ]
-
-  return (
-    <>
-      <Nav />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema(faqs)) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(breadcrumbs)) }}
-      />
-      <div style={{ paddingTop: '70px', background: 'var(--bg)', color: 'var(--white)', minHeight: '100vh' }}>
-
-        {/* ── BREADCRUMB ── */}
-        <div style={{
-          maxWidth: '1160px', margin: '0 auto', padding: '20px 40px 0',
-          display: 'flex', alignItems: 'center', gap: '8px',
-          fontFamily: 'DM Mono, monospace', fontSize: '11px',
-          letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--muted)',
-        }}>
-          <Link href="/" style={{ color: 'var(--muted)', textDecoration: 'none' }}>{es ? 'Inicio' : 'Home'}</Link>
-          <span style={{ opacity: 0.35 }}>/</span>
-          <span style={{ color: 'var(--muted)' }}>{es ? 'Comparaciones' : 'Compare'}</span>
-          <span style={{ opacity: 0.35 }}>/</span>
-          <span style={{ color: ACCENT }}>Kabat One vs Hexagon Safety</span>
-        </div>
-
-        {/* ── HERO ── */}
-        <section style={{ maxWidth: '800px', margin: '0 auto', padding: '64px 40px 80px' }}>
-          <p style={{
-            fontFamily: 'DM Mono, monospace', fontSize: '11px',
-            letterSpacing: '0.25em', textTransform: 'uppercase',
-            color: ACCENT, marginBottom: '20px',
-          }}>
-            <span style={{ display: 'inline-block', width: '7px', height: '7px', borderRadius: '50%', background: ACCENT, marginRight: '8px', verticalAlign: 'middle', animation: 'pulse 2s infinite' }} />
-            {es ? 'Comparación de Plataformas' : 'Platform Comparison'}
-          </p>
-          <h1 style={{
-            fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800,
-            fontSize: 'clamp(36px, 5vw, 56px)', lineHeight: 1.05,
-            letterSpacing: '-0.01em', color: 'var(--white)', marginBottom: '28px',
-          }}>
-            {es
-              ? 'Kabat One vs Hexagon Safety — CAD y GIS, Más el Resto'
-              : 'Kabat One vs Hexagon Safety — CAD and GIS, Plus the Rest'}
-          </h1>
-          <p style={{ fontSize: '18px', fontWeight: 300, color: 'var(--dim)', lineHeight: 1.75 }}>
-            {es
-              ? 'Hexagon HxGN OnCall es uno de los sistemas CAD más maduros del mercado, respaldado por el liderazgo geoespacial de Hexagon AB. Kabat One incluye capacidades de CAD y GIS equivalentes y las combina con gestión de video nativa (K-Video) y gestión de tráfico inteligente (K-Traffic) — conectando el flujo completo de respuesta en un solo sistema sin requerir integraciones adicionales.'
-              : 'Hexagon HxGN OnCall is one of the most mature CAD systems in the market, backed by Hexagon AB\'s geospatial leadership. Kabat One includes equivalent CAD and GIS capabilities and combines them with native video management (K-Video) and intelligent traffic management (K-Traffic) — connecting the full response workflow in one system without additional integrations.'}
-          </p>
-          {/* Short answer: the page's own first FAQ answer, lifted under the H1 so an AI
-              answer engine finds a self-contained verdict at the top, not only in the FAQ.
-              No new claims -- same text as faqs[0], same language. (v2.412, GEO / CAD focus) */}
-          <div style={{
-            marginTop: '28px', padding: '20px 24px', borderLeft: `3px solid ${ACCENT}`,
-            background: 'var(--bg-2)', borderRadius: '2px',
-          }}>
-            <p style={{
-              fontSize: '12px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase',
-              color: ACCENT, marginBottom: '8px',
-            }}>
-              {es ? 'Respuesta corta' : 'Short answer'}
-            </p>
-            <p style={{ fontSize: '16px', color: 'var(--white)', lineHeight: 1.7, margin: 0 }}>
-              {faqs[0].answer}
-            </p>
-          </div>
-        </section>
-
-        {/* ── WHAT IS HEXAGON SAFETY? ── */}
-        <section style={{ background: 'var(--bg-2)', padding: '80px 40px', borderTop: '1px solid var(--border)' }}>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <h2 style={{
-              fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800,
-              fontSize: 'clamp(28px, 3.5vw, 40px)', lineHeight: 1.1,
-              color: 'var(--white)', marginBottom: '24px',
-            }}>
-              {es ? '¿Qué Es Hexagon Safety & Infrastructure?' : 'What Is Hexagon Safety & Infrastructure?'}
-            </h2>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
-              {es
-                ? 'Hexagon Safety & Infrastructure es una división de Hexagon AB, uno de los grupos de tecnología geoespacial y de sensores más grandes del mundo. Su producto principal para seguridad pública es HxGN OnCall CAD — un sistema de despacho ampliamente desplegado en agencias de policía, bomberos y EMS en Estados Unidos, Reino Unido, Australia y otros países. HxGN OnCall integra despacho de llamadas, gestión de recursos, routing de unidades y mapeo GIS en una plataforma para centros de despacho 911.'
-                : 'Hexagon Safety & Infrastructure is a division of Hexagon AB, one of the world\'s largest geospatial and sensor technology groups. Its primary public safety product is HxGN OnCall CAD — a widely deployed dispatch system for police, fire, and EMS agencies in the United States, United Kingdom, Australia, and other countries. HxGN OnCall integrates call dispatch, resource management, unit routing, and GIS mapping in one platform for 911 dispatch centers.'}
-            </p>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
-              {es
-                ? 'La fortaleza de Hexagon está en la combinación de un CAD maduro con capacidades geoespaciales de clase mundial — el grupo Hexagon AB produce algunas de las tecnologías de mapeo y geoespacial más avanzadas del mercado, incluyendo MapInfo y herramientas de análisis geoespacial. Esto se traduce en un CAD con capacidades GIS profundas: análisis de zonas de cobertura, routing óptimo de unidades, análisis de patrones de incidentes.'
-                : 'Hexagon\'s strength lies in combining mature CAD with world-class geospatial capabilities — the Hexagon AB group produces some of the most advanced mapping and geospatial technologies on the market, including MapInfo and geospatial analysis tools. This translates into a CAD with deep GIS capabilities: coverage zone analysis, optimal unit routing, incident pattern analysis.'}
-            </p>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75 }}>
-              {es
-                ? 'Hexagon HxGN OnCall no incluye gestión de video nativa, gestión de tráfico inteligente ni capacidades de video comunitario. Las organizaciones que necesitan estas funcionalidades deben integrar sistemas separados, lo que añade complejidad y costo a la implementación.'
-                : 'Hexagon HxGN OnCall does not include native video management, intelligent traffic management, or community video capabilities. Organizations that need these functions must integrate separate systems, adding complexity and cost to the deployment.'}
-            </p>
-          </div>
-        </section>
-
-        {/* ── WHAT IS KABATONE? ── */}
-        <section style={{ padding: '80px 40px', borderTop: '1px solid var(--border)' }}>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <h2 style={{
-              fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800,
-              fontSize: 'clamp(28px, 3.5vw, 40px)', lineHeight: 1.1,
-              color: 'var(--white)', marginBottom: '24px',
-            }}>
-              {es ? '¿Qué Es Kabat One?' : 'What Is Kabat One?'}
-            </h2>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
-              {es
-                ? 'Kabat One es una plataforma unificada de seguridad pública construida para ciudades, municipios, centros de mando y agencias de respuesta a emergencias. Integra gestión de video con analítica IA (K-Video), despacho CAD (K-Dispatch), conciencia situacional GIS (K-Safety), gestión inteligente de tráfico (K-Traffic) y video comunitario compartido (K-Connect) en una plataforma nativa sobre la plataforma K1.'
-                : 'Kabat One is a unified public safety platform built for cities, municipalities, command centers, and emergency response agencies. It integrates AI-powered video management (K-Video), CAD dispatch (K-Dispatch), GIS situational awareness (K-Safety), intelligent traffic management (K-Traffic), and community video sharing (K-Connect) in one native platform on the K1 platform.'}
-            </p>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
-              {es
-                ? 'Kabat One está desplegado en más de 40 ciudades protegiendo a más de 73 millones de ciudadanos. K-Safety ofrece capacidades comparables a las de HxGN OnCall en cuanto a GIS y conciencia situacional — mapa operativo en tiempo real, tracking de unidades, análisis de incidentes — con la ventaja de que están nativamente integradas con video, despacho y tráfico en un solo flujo de trabajo.'
-                : 'Kabat One is deployed across 40+ cities protecting over 73 million citizens. K-Safety offers capabilities comparable to HxGN OnCall in terms of GIS and situational awareness — real-time operational map, unit tracking, incident analysis — with the advantage that they are natively integrated with video, dispatch, and traffic in one workflow.'}
-            </p>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75 }}>
-              {es
-                ? 'La diferencia clave es que Kabat One no requiere un proyecto de integración entre sus módulos. Cuando un incidente es creado en K-Dispatch, se refleja automáticamente en K-Safety con la unidad asignada, el feed de video relevante de K-Video y el estado del tráfico circundante de K-Traffic — todo sin configuración adicional.'
-                : 'The key difference is that Kabat One requires no integration project between its modules. When an incident is created in K-Dispatch, it automatically appears in K-Safety with the assigned unit, the relevant K-Video feed, and surrounding traffic status from K-Traffic — all without additional configuration.'}
-            </p>
-          </div>
-        </section>
-
-        {/* ── COMPARISON TABLE ── */}
-        <section style={{ background: 'var(--bg-2)', padding: '80px 40px', borderTop: '1px solid var(--border)' }}>
-          <div style={{ maxWidth: '960px', margin: '0 auto' }}>
-            <h2 style={{
-              fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800,
-              fontSize: 'clamp(28px, 3.5vw, 40px)', lineHeight: 1.1,
-              color: 'var(--white)', marginBottom: '16px',
-            }}>
-              {es ? 'Kabat One vs Hexagon Safety: Diferencias Clave' : 'Kabat One vs Hexagon Safety: Key Differences'}
-            </h2>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '40px' }}>
-              {es
-                ? 'La siguiente tabla compara Kabat One y Hexagon HxGN OnCall en siete dimensiones operativas críticas para organizaciones de seguridad pública.'
-                : 'The following table compares Kabat One and Hexagon HxGN OnCall across seven operational dimensions critical for public safety organizations.'}
-            </p>
-
-            <div style={{ borderRadius: '12px', border: '1px solid var(--border)', overflow: 'hidden' }}>
-              <div style={{
-                display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr',
-                background: `${ACCENT}15`, borderBottom: '1px solid var(--border)',
-              }}>
-                <div style={{ padding: '16px 20px', fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '14px', letterSpacing: '0.08em', textTransform: 'uppercase', color: ACCENT }}>
-                  {es ? 'Dimensión' : 'Dimension'}
-                </div>
-                <div style={{ padding: '16px 20px', fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '14px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--muted)', borderLeft: '1px solid var(--border)' }}>
-                  Hexagon Safety
-                </div>
-                <div style={{ padding: '16px 20px', fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '14px', letterSpacing: '0.08em', textTransform: 'uppercase', color: ACCENT, borderLeft: '1px solid var(--border)' }}>
-                  Kabat One
-                </div>
-              </div>
-              {comparisonRows.map((row, i) => (
-                <div key={i} style={{
-                  display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr',
-                  borderBottom: i < comparisonRows.length - 1 ? '1px solid var(--border)' : 'none',
-                  background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.015)',
-                }}>
-                  <div style={{ padding: '16px 20px', fontSize: '14px', fontWeight: 600, color: 'var(--white)' }}>
-                    {row.category}
-                  </div>
-                  <div style={{ padding: '16px 20px', fontSize: '14px', color: 'var(--dim)', lineHeight: 1.55, borderLeft: '1px solid var(--border)' }}>
-                    {row.hexagon}
-                  </div>
-                  <div style={{ padding: '16px 20px', fontSize: '14px', color: 'var(--dim)', lineHeight: 1.55, borderLeft: '1px solid var(--border)' }}>
-                    {row.kabatone}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── WHERE KABATONE GOES FURTHER ── */}
-        <section style={{ padding: '80px 40px', borderTop: '1px solid var(--border)' }}>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <h2 style={{
-              fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800,
-              fontSize: 'clamp(28px, 3.5vw, 40px)', lineHeight: 1.1,
-              color: 'var(--white)', marginBottom: '24px',
-            }}>
-              {es ? 'CAD y GIS Excelentes — Más el Flujo Completo de Respuesta' : 'Excellent CAD and GIS — Plus the Full Response Workflow'}
-            </h2>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
-              {es
-                ? 'Hexagon HxGN OnCall tiene una base sólida: CAD maduro con GIS avanzado. Para agencias cuya necesidad principal es despacho y mapeo, es una opción fuerte. El desafío aparece cuando el centro de mando necesita también gestión de video en tiempo real, control de tráfico durante emergencias y coordinar video ciudadano con incidentes activos — capacidades que Hexagon no incluye y que requieren integrar sistemas adicionales.'
-                : 'Hexagon HxGN OnCall has a strong foundation: mature CAD with advanced GIS. For agencies whose primary need is dispatch and mapping, it is a strong choice. The challenge appears when the command center also needs real-time video management, traffic control during emergencies, and coordinating citizen video with active incidents — capabilities that Hexagon does not include and that require integrating additional systems.'}
-            </p>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
-              {es
-                ? 'Kabat One fue diseñado para ese escenario. K-Safety ofrece la misma profundidad de GIS operacional que HxGN OnCall — mapa en tiempo real, AVL, routing de unidades, análisis de zonas — pero conectado nativamente con K-Video para validar incidentes con cámaras y con K-Dispatch para crear el evento CAD sin cambiar de aplicación. Para centros C4/C5 que gestionan múltiples disciplinas simultáneamente, este flujo unificado reduce el tiempo de respuesta y la carga cognitiva del operador.'
-                : 'Kabat One was designed for that scenario. K-Safety provides the same depth of operational GIS as HxGN OnCall — real-time map, AVL, unit routing, zone analysis — but natively connected to K-Video to validate incidents with cameras and to K-Dispatch to create the CAD event without switching applications. For C4/C5 centers managing multiple disciplines simultaneously, this unified workflow reduces response time and operator cognitive load.'}
-            </p>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75 }}>
-              {es
-                ? 'Kabat One también incluye K-Traffic — gestión inteligente de semáforos y tráfico urbano integrada directamente con el flujo de respuesta a emergencias. Cuando una unidad es despachada en K-Dispatch, K-Traffic puede coordinar los semáforos en la ruta. Esta capacidad no existe en el ecosistema de Hexagon y requeriría un cuarto sistema en un despliegue tradicional.'
-                : 'Kabat One also includes K-Traffic — intelligent signal and urban traffic management integrated directly with the emergency response workflow. When a unit is dispatched in K-Dispatch, K-Traffic can coordinate signals on the route. This capability does not exist in the Hexagon ecosystem and would require a fourth system in a traditional deployment.'}
-            </p>
-          </div>
-        </section>
-
-        {/* ── INTEGRATION SECTION ── */}
-        <section style={{ background: 'var(--bg-2)', padding: '80px 40px', borderTop: '1px solid var(--border)' }}>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <h2 style={{
-              fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800,
-              fontSize: 'clamp(28px, 3.5vw, 40px)', lineHeight: 1.1,
-              color: 'var(--white)', marginBottom: '24px',
-            }}>
-              {es ? 'Kabat One Funciona con la Infraestructura que Ya Tienes' : 'Kabat One Works with the Infrastructure You Already Have'}
-            </h2>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75, marginBottom: '20px' }}>
-              {es
-                ? 'Kabat One está diseñado para integrarse con la infraestructura existente en lugar de forzar un reemplazo completo. K-Video soporta ONVIF, RTSP y protocolos IP estándar — lo que permite agregar cámaras de cualquier fabricante al centro de mando sin comprar hardware nuevo. K-Dispatch se integra con redes de radio estándar de la industria.'
-                : 'Kabat One is designed to integrate with existing infrastructure rather than force a full replacement. K-Video supports ONVIF, RTSP, and standard IP protocols — allowing cameras from any manufacturer to be added to the command center without purchasing new hardware. K-Dispatch integrates with standard industry radio networks.'}
-            </p>
-            <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.75 }}>
-              {es
-                ? 'Para organizaciones que evalúan reemplazar Hexagon HxGN OnCall o ampliar sus capacidades actuales, Kabat One puede asumir el rol de plataforma unificada — preservando las inversiones en cámaras y hardware de comunicaciones existentes mientras se añaden video, tráfico y coordinación de campo nativa que Hexagon no provee.'
-                : 'For organizations evaluating replacing Hexagon HxGN OnCall or expanding their current capabilities, Kabat One can take on the role of unified platform — preserving investments in existing cameras and communications hardware while adding native video, traffic, and field coordination that Hexagon does not provide.'}
-            </p>
-          </div>
-        </section>
-
-        {/* ── MODULE LINKS ── */}
-        <section style={{ padding: '64px 40px', borderTop: '1px solid var(--border)' }}>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <p style={{
-              fontFamily: 'DM Mono, monospace', fontSize: '10px',
-              letterSpacing: '0.18em', textTransform: 'uppercase',
-              color: ACCENT, marginBottom: '16px',
-            }}>
-              {es ? 'Módulos de Kabat One' : 'Kabat One Modules'}
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-              {[
-                { href: '/k-safety', label: 'K-Safety', desc: es ? 'GIS y conciencia situacional' : 'GIS & situational awareness', color: '#06b6d4' },
-                { href: '/k-dispatch', label: 'K-Dispatch', desc: es ? 'Despacho CAD de emergencias' : 'Emergency CAD dispatch', color: '#ef4444' },
-                { href: '/k-video', label: 'K-Video', desc: es ? 'Gestión de video con IA' : 'AI video management', color: '#a855f7' },
-                { href: '/k-traffic', label: 'K-Traffic', desc: es ? 'Gestión de tráfico inteligente' : 'Intelligent traffic management', color: '#06b6d4' },
-                { href: '/k-connect', label: 'K-Connect', desc: es ? 'Video comunitario' : 'Community video', color: '#22c55e' },
-              ].map((mod) => (
-                <Link key={mod.href} href={mod.href} style={{
-                  display: 'flex', flexDirection: 'column', gap: '2px',
-                  background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)',
-                  borderRadius: '8px', padding: '12px 16px', textDecoration: 'none',
-                  minWidth: '140px', flex: '1 1 140px',
-                }}>
-                  <span style={{ fontSize: '14px', fontWeight: 700, color: mod.color }}>{mod.label}</span>
-                  <span style={{ fontSize: '12px', color: 'var(--muted)' }}>{mod.desc}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── FAQ SECTION ── */}
-        <section style={{ background: 'var(--bg-2)', padding: '80px 40px', borderTop: '1px solid var(--border)' }}>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <p style={{
-              fontFamily: 'DM Mono, monospace', fontSize: '11px',
-              letterSpacing: '0.25em', textTransform: 'uppercase',
-              color: ACCENT, marginBottom: '16px',
-            }}>
-              {es ? 'Preguntas Frecuentes' : 'Frequently Asked Questions'}
-            </p>
-            <h2 style={{
-              fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 800,
-              fontSize: 'clamp(28px, 3.5vw, 40px)', lineHeight: 1.1,
-              color: 'var(--white)', marginBottom: '40px',
-            }}>
-              {es ? 'Kabat One vs Hexagon: Preguntas y Respuestas' : 'Kabat One vs Hexagon: Questions & Answers'}
-            </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              {faqs.map((faq, i) => (
-                <div key={i} style={{
-                  background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)',
-                  borderRadius: '12px', padding: '24px 28px',
-                }}>
-                  <h3 style={{
-                    fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700,
-                    fontSize: '18px', color: 'var(--white)', marginBottom: '12px', lineHeight: 1.3,
-                  }}>
-                    {faq.question}
-                  </h3>
-                  <p style={{ fontSize: '14px', color: 'var(--dim)', lineHeight: 1.7 }}>
-                    {faq.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── RELATED ── */}
-        <section style={{ padding: '64px 0', borderTop: '1px solid var(--border)' }}>
-          <div style={{ maxWidth: '820px', margin: '0 auto', padding: '0 40px' }}>
-            <p style={{
-              fontFamily: 'DM Mono, monospace', fontSize: '11px',
-              letterSpacing: '0.25em', textTransform: 'uppercase',
-              color: ACCENT, marginBottom: '24px',
-            }}>
-              {es ? 'Artículos Relacionados' : 'Related Resources'}
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <Link href="/vs/zetron" style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '16px 20px', borderRadius: '8px',
-                border: '1px solid var(--border)', textDecoration: 'none',
-                color: 'var(--dim)', fontSize: '15px',
-              }}>
-                <span>{es ? 'Kabat One vs Zetron: alternativa para centros 911' : 'Kabat One vs Zetron'}</span>
-                <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
-              </Link>
-              <Link href="/vs/cad" style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '16px 20px', borderRadius: '8px',
-                border: '1px solid var(--border)', textDecoration: 'none',
-                color: 'var(--dim)', fontSize: '15px',
-              }}>
-                <span>{es ? 'Kabat One vs Sistemas CAD Tradicionales' : 'Kabat One vs Traditional CAD Systems'}</span>
-                <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
-              </Link>
-              <Link href="/vs/motorola" style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '16px 20px', borderRadius: '8px',
-                border: '1px solid var(--border)', textDecoration: 'none',
-                color: 'var(--dim)', fontSize: '15px',
-              }}>
-                <span>{es ? 'Kabat One vs Motorola Solutions' : 'Kabat One vs Motorola Solutions'}</span>
-                <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
-              </Link>
-              <Link href="/resources/psim-vs-unified-platform" style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '16px 20px', borderRadius: '8px',
-                border: '1px solid var(--border)', textDecoration: 'none',
-                color: 'var(--dim)', fontSize: '15px',
-              }}>
-                <span>{es ? 'PSIM vs Plataforma Unificada' : 'PSIM vs Unified Platform'}</span>
-                <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
-              </Link>
-              <Link href="/k-safety" style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '16px 20px', borderRadius: '8px',
-                border: '1px solid var(--border)', textDecoration: 'none',
-                color: 'var(--dim)', fontSize: '15px',
-              }}>
-                <span>{es ? 'K-Safety — GIS y Conciencia Situacional' : 'K-Safety — GIS & Situational Awareness'}</span>
-                <span style={{ color: ACCENT, fontSize: '14px' }}>→</span>
-              </Link>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontSize: '12px', marginTop: '12px' }}>
-              <span style={{ fontFamily: 'DM Mono, monospace', fontWeight: 600, color: 'var(--muted)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                {es ? 'Integraciones:' : 'Integrations:'}
-              </span>
-              {[
-                { href: '/integrations/lpr', label: 'LPR' },
-                { href: '/integrations/sensor-fusion', label: es ? 'Fusion de Sensores' : 'Sensor Fusion' },
-              ].map((link) => (
-                <Link key={link.href} href={link.href} style={{ color: '#06b6d4', textDecoration: 'none', borderBottom: '1px solid rgba(6,182,212,0.25)' }}>
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── CTA ── */}
-        <CTASection
-          es={es}
-          h2={es ? '¿Listo para Ver la Diferencia?' : 'Ready to See the Difference?'}
-          subtitle={es
-            ? 'Descubre cómo Kabat One conecta CAD, GIS, video y tráfico en un solo flujo de respuesta. Solicita una demo personalizada.'
-            : 'See how Kabat One connects CAD, GIS, video, and traffic in one response workflow. Request a personalized demo.'}
-        />
-
-        <Footer es={es} />
-
-        <style>{`
-          @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-          @media (max-width: 768px) {
-            section > div > div[style*="grid-template-columns: 1.2fr"] {
-              grid-template-columns: 1fr !important;
-            }
-          }
-        `}</style>
-      </div>
-    </>
-  )
+  return <CadAlternativesPage es={locale === 'es'} slug="hexagon" page={locale === 'es' ? es : en} />
 }

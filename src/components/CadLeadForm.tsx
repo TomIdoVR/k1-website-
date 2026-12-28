@@ -26,6 +26,8 @@ export default function CadLeadForm({ es, source }: Props) {
 
   return (
     <section id="contacto" style={{ padding: '0 24px 64px', maxWidth: 900, margin: '0 auto' }}>
+      {/* Phone rules as on the contact page, which are not loaded here, and a visible keyboard focus. */}
+      <style>{`.cf-card :is(input, select, textarea):focus-visible { outline: 2px solid #60a5fa !important; outline-offset: 2px; } @media (max-width: 640px) { .cf-row { grid-template-columns: 1fr !important; } .cf-card { padding: 28px 20px !important; } }`}</style>
       <ContactForm
         es={es}
         campaignSource={source}

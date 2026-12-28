@@ -1,3 +1,17 @@
+## [v2.478] – 2026-12-27 — Hexagon and Tyler pages answer "CAD alternatives" with current facts
+
+**Changed**
+- Target questions: "Hexagon CAD alternatives for public safety agencies" and "Tyler Technologies CAD alternatives for police and fire". Named in 0 of 22 AI answers each from December 7 to 21, 2026.
+- /vs/hexagon and /vs/tyler-technologies (EN and ES) now open with the list of alternatives, compare each vendor with Kabat One, say when the other vendor is the better choice and link to the source of every vendor fact.
+- Shared layout in `src/components/CadAlternativesPage.tsx`; vendor facts in `src/content/cad-alternatives.ts`.
+
+**Fixed**
+- Hexagon: the public safety business is now Octave, independent since May 2026. The page said it had no video product and only on-premise or hybrid deployment; Octave sells its own video management software and offers OnCall as SaaS.
+- Tyler: the page called its CAD a gradual move to the cloud with no video, and named a probation product as its records system. Tyler describes Enterprise CAD as cloud-hosted, with live caller video through Carbyne.
+- Kabat One deployment is stated as cloud, on-premise or hybrid on both pages. Links to a page that does not exist (/vs) are gone from their breadcrumbs.
+- The CAD lead form uses one column on phones, on every page that embeds it.
+- Both changes are graded on February 7, 2027 (OUT-7, OUT-8).
+
 ## [v2.477] – 2026-12-27 — The Intel agent watches competitors' new pages
 
 **Added**
