@@ -274,7 +274,7 @@ export default async function PublicSafetySoftwareMexicoPage({
                 : 'What Challenges Do Municipalities Face When Selecting Software?'}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '28px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '28px' }}>
               {(es ? [
                 { title: 'Restricciones presupuestarias', text: 'Los presupuestos municipales para tecnologia de seguridad publica varian enormemente entre estados. Muchos municipios medianos carecen de los recursos para adquirir sistemas completos, lo que resulta en implementaciones parciales que no alcanzan los estandares operativos del C5.' },
                 { title: 'Dependencia de proveedores', text: 'El vendor lock-in es un riesgo frecuente. Cuando un municipio adopta un sistema cerrado de un solo fabricante, queda atado a sus costos de licencia, actualizaciones y soporte. Las plataformas abiertas e interoperables reducen este riesgo.' },
@@ -343,7 +343,7 @@ export default async function PublicSafetySoftwareMexicoPage({
             </p>
 
             {/* Internal links to products */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
+            <div className="phone-2" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
               {[
                 { href: '/k-safety', label: 'K-Safety', color: '#3b82f6', desc: es ? 'Conciencia situacional' : 'Situational awareness' },
                 { href: '/k-dispatch', label: 'K-Dispatch', color: '#ef4444', desc: es ? 'Despacho CAD / 911' : 'CAD dispatch / 911' },

@@ -243,7 +243,7 @@ export default async function VideoManagementPublicSafetyGuidePage({
                 : 'Video Challenges in Municipal Command Centers'}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               {challengeCards.map((card, i) => (
                 <div key={i} style={{
                   background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)',
@@ -316,7 +316,7 @@ export default async function VideoManagementPublicSafetyGuidePage({
             </div>
 
             {/* Product links */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '40px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '40px' }}>
               {[
                 { href: '/k-video', label: 'K-Video', color: ACCENT, desc: es ? 'Gestion de video' : 'Video management' },
                 { href: '/k-dispatch', label: 'K-Dispatch', color: '#f59e0b', desc: es ? 'Despacho CAD' : 'CAD dispatch' },

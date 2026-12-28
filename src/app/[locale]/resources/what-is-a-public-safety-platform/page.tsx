@@ -365,7 +365,7 @@ export default async function WhatIsPublicSafetyPlatformPage({
                 : 'What Are the Key Benefits for Cities and Municipalities?'}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {(es
                 ? [
                     { title: 'Tiempos de Respuesta Reducidos', desc: 'El despacho automatizado y la geolocalizacion de unidades en tiempo real reducen los tiempos de respuesta a emergencias hasta en un 40%. Cada segundo cuenta en incidentes criticos, y la eliminacion de pasos manuales entre sistemas acelera todo el flujo de trabajo.' },

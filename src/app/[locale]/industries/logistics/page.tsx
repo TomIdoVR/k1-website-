@@ -189,13 +189,13 @@ export default async function LogisticsPage({
         {/* ── PROOF POINT ── */}
         <section style={{ padding: '0 40px 64px' }}>
           <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
-            <div style={{
+            <div className="phone-panel" style={{
               background: `${ACCENT}0d`, border: `1px solid ${ACCENT}28`,
               borderLeft: `3px solid ${ACCENT}`, borderRadius: '12px',
               padding: '32px 36px', display: 'flex', gap: '40px',
               alignItems: 'center', flexWrap: 'wrap',
             }}>
-              <div style={{ flexShrink: 0, minWidth: '80px' }}>
+              <div className="phone-shrink" style={{ flexShrink: 0, minWidth: '80px' }}>
                 <div style={{ fontFamily: 'Barlow Condensed, sans-serif', fontSize: 'clamp(44px, 5vw, 64px)', fontWeight: 800, color: ACCENT, lineHeight: 1 }}>
                   {'65%'}
                 </div>

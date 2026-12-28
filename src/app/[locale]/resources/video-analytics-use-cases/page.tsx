@@ -311,7 +311,7 @@ export default async function VideoAnalyticsUseCasesPage({
             }}>
               {es ? 'Analítica de Video vs. Vigilancia Tradicional' : 'Video Analytics vs. Traditional Surveillance'}
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               {(es ? [
                 { trad: 'Operadores monitorean pantallas manualmente — fatiga visual después de 20 minutos', smart: 'IA monitorea 24/7 sin fatiga — detecta eventos que el ojo humano pierde' },
                 { trad: 'Las grabaciones se revisan después del incidente (horas o días)', smart: 'Detección en tiempo real con alertas < 2 segundos al operador' },
@@ -363,7 +363,7 @@ export default async function VideoAnalyticsUseCasesPage({
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {useCases.map((uc, i) => (
-                <div key={i} style={{
+                <div key={i} className="phone-feature" style={{
                   display: 'grid', gridTemplateColumns: '48px 1fr auto',
                   gap: '20px', alignItems: 'start',
                   background: 'rgba(255,255,255,0.02)',
@@ -424,7 +424,7 @@ export default async function VideoAnalyticsUseCasesPage({
                 : "In an isolated system, video analytics generates alerts that no one reviews. In a unified platform, every alert triggers a complete operational flow: the event is geolocated on the GIS map, the nearest camera is linked to the CAD record, and the dispatcher has full visual context in seconds — without switching screens."}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
               {[
                 {
                   step: '01',
@@ -466,7 +466,7 @@ export default async function VideoAnalyticsUseCasesPage({
             </div>
 
             {/* Product links */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '32px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '32px' }}>
               {[
                 { href: '/k-video', label: 'K-Video', color: ACCENT, desc: es ? 'VMS + analítica IA' : 'VMS + AI analytics' },
                 { href: '/k-safety', label: 'K-Safety', color: '#3b82f6', desc: es ? 'Mapa GIS operativo' : 'Operational GIS map' },
