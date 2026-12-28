@@ -29,7 +29,7 @@ PRIVATE = Path.home() / 'kabatone-agents'              # separate private repo
 INTEL = PRIVATE / 'O-output' / 'intel'
 OUTREACH = PRIVATE / 'O-output' / 'outreach'
 TRACKER = OUTREACH / 'tracker.csv'
-TRACK_FIELDS = ['site', 'status', 'last_contact', 'last_draft', 'page', 'notes']   # drafted, sent, listed, declined
+TRACK_FIELDS = ['site', 'status', 'last_contact', 'last_draft', 'page', 'notes', 'bounced']   # drafted, sent, listed, declined
 FACTS = 'src/content/cad-vendor-facts.ts'              # Omer approves these; no agent edits them
 # CAD and command centers are the 2027 focus; video and VMS pages are in maintenance (Omer, 2026-10-05).
 FOCUS = re.compile(r'\b(cad|dispatch\w*|despacho|911|9-1-1|psap|ng911|c[245]i?|rtcc|'
@@ -333,6 +333,10 @@ def tracker(path=TRACKER):
     return {r['site']: r for r in csv.DictReader(path.open(newline=''))} if path.exists() else {}
 
 
+def emails(text):
+    return {e.lower().rstrip('.') for e in re.findall(r'[\w.+-]+@[\w.-]+\w', urllib.parse.unquote(text or ''))}
+
+
 def outreach_jobs(gaps, tracked, today=None, n=3):
     """List sites behind the most CAD answers that nobody has contacted, plus sent pitches that have
     gone quiet."""
@@ -353,6 +357,7 @@ def outreach_jobs(gaps, tracked, today=None, n=3):
             continue
         if r['status'] == 'sent' and days >= FOLLOW_UP_DAYS:
             quiet.append({'site': d, 'kind': f'follow-up, {days} days without an answer',
-                          'answers': count[d], 'questions': qs[d][:4]})
+                          'answers': count[d], 'questions': qs[d][:4], 'notes': r.get('notes') or '',
+                          'bounced': r.get('bounced') or ''})
     quiet.sort(key=lambda j: tracked[j['site']].get('last_draft') or '')      # longest without a draft first
     return quiet[:n] + new

@@ -30,6 +30,9 @@ Intel, SEO, Writer and Outreach run from `scripts/seo_team_run.py <role>`; share
 Competitor briefs, outreach drafts and the contact tracker live in `~/kabatone-agents/O-output/`. The personas' own
 notes hold business information. Three things keep them out:
 - Roles that read the open web get no access to files. Roles that edit pages can read only their own copy of the repo.
+- `scripts/competitor_pages.py` compares competitors' sitemaps with last week's and lists new CAD and 911 pages.
+  The SEO agent, the Writer and the lead see the addresses only, as ideas and never as a source for a claim.
+- Outreach receives each site's notes from the tracker and may not use an address listed in its `bounced` column.
 - Agents receive only the checked quotes from Intel, not the scan's own summaries.
 - Before any push, including the lead's report, a script compares the text with the private folder. Eight words in a row
   in common stop it.

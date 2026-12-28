@@ -38,6 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from claude_headless import CLAUDE, KEYCHAIN_SERVICE, auth_ok, env as claude_env  # noqa: E402
 import codex_headless  # noqa: E402
+import competitor_pages  # noqa: E402
 import seo_team  # noqa: E402
 
 JOB_REPO = Path.home() / 'dev' / 'k1-website'           # the data jobs' checkout (stays on main)
@@ -192,6 +193,7 @@ do not trust the affected figures. A FIXD line means an open carry-over item can
 Trend charts: {chart_line}
 
 {seo_team.intel_text(seo_team.intel())}
+{competitor_pages.ideas()}
 
 Also: grade every outcome-ledger row that seo_diff marks as due."""
 
