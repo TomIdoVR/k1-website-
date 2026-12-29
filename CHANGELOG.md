@@ -1,3 +1,10 @@
+## [v2.481] – 2026-12-29 — Seo agent: Title, description, H1 and opening now answer how to choose a dispatch system, not only what it is (EN+ES)
+
+**Changed**
+- Page: /resources/what-is-emergency-dispatch-software (English and Spanish).
+- Buyer searches such as "emergency dispatch system" (position 6.2) and "emergency dispatch software" (7.5) earned 0 clicks, most likely because the result was titled "What Is Emergency Dispatch Software? Complete Guide" and the page opened as a definition. The title, description, H1 and opening now lead with the six selection criteria already on the page, and the definition stays under its own "What Is" heading.
+- Clicks compared in 6 weeks (OUT-seo-20261229).
+
 ## [v2.480] – 2026-12-28 — Octave replaces Hexagon on the other pages
 
 **Fixed**

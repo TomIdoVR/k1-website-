@@ -405,8 +405,8 @@ export const metadata = {
     canonical: "https://kabatone.com/es/resources/what-is-lpr-license-plate-recognition",
   },
   whatIsEmergencyDispatchSoftware: {
-    title: "Software de Despacho de Emergencias: Guía Completa | Kabat One",
-    description: "El software de despacho gestiona llamadas al 911, clasificación del incidente y despacho de unidades. Cómo funciona, diferencia con CAD y NG911.",
+    title: "Software de Despacho de Emergencias: 6 Criterios para Elegir",
+    description: "Cómo elegir un sistema de despacho de emergencias: mapa de unidades en vivo, video, multi-agencia, registro de tiempos, disponibilidad y NG911. Flujo en 6 pasos.",
     canonical: "https://kabatone.com/es/resources/what-is-emergency-dispatch-software",
   },
   simulator: {
