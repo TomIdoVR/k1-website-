@@ -1,3 +1,12 @@
+## [v2.483] – 2026-12-30 — GEO agent: Added NG911 CAD dispatch comparison: K-Dispatch and six CAD vendors as candidates, with questions to ask
+
+**Changed**
+- Target question: "NG911-ready CAD dispatch software". Named in 0 of 21 AI answers before this change.
+- AI assistants read this page in 10 of 21 answers but never named Kabat One, because it compared call-handling vendors while the answers name CAD vendors. The page now answers the CAD question directly, names Kabat One K-Dispatch beside those vendors with who each suits, and presents all seven as candidates to evaluate for NG911 readiness, not as proven ready.
+- Graded in 6 weeks against untouched questions (OUT-10).
+- Removed claims without a source: K-Dispatch receiving i3 calls over ESInet, every call becoming a dispatch, and Motorola VESTA being the most widely deployed.
+- On phones the comparison table is now one card per product (`phone-cards` in `globals.css`).
+
 ## [v2.482] – 2026-12-30 — Seo agent: Title, description, H1 and opening now answer how to choose a dispatch system, not only what it is (EN+ES)
 
 **Changed**
