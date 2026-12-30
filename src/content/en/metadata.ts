@@ -405,8 +405,8 @@ export const metadata = {
     canonical: "https://kabatone.com/resources/what-is-lpr-license-plate-recognition",
   },
   whatIsEmergencyDispatchSoftware: {
-    title: "What Is Emergency Dispatch Software? Complete Guide | Kabat One",
-    description: "Emergency dispatch software manages 911 call intake, incident classification, and unit assignment. Learn how it works, how it differs from CAD, and NG911.",
+    title: "Emergency Dispatch Software: 6 Criteria to Choose a System",
+    description: "How to choose an emergency dispatch system: check the live unit map, video, multi-agency support, time logs, availability and NG911. Includes a 6-step workflow.",
     canonical: "https://kabatone.com/resources/what-is-emergency-dispatch-software",
   },
   simulator: {

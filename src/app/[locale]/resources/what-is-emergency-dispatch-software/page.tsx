@@ -96,22 +96,23 @@ export default async function WhatIsEmergencyDispatchSoftwarePage({
 
   const artSchema = articleSchema(
     es
-      ? '¿Qué Es un Software de Despacho de Emergencias?'
-      : 'What Is Emergency Dispatch Software?',
+      ? 'Software de Despacho de Emergencias: Cómo Funciona y Cómo Elegir un Sistema'
+      : 'Emergency Dispatch Software: How It Works and How to Choose a System',
     es
       ? 'Guía completa sobre software de despacho de emergencias: definición, diferencia con CAD, NG911 y criterios de evaluación para centros de despacho y seguridad pública.'
       : 'Complete guide to emergency dispatch software: definition, difference from CAD, NG911 integration, and evaluation criteria for dispatch centers and public safety agencies.',
     es
       ? 'https://kabatone.com/es/resources/what-is-emergency-dispatch-software'
       : 'https://kabatone.com/resources/what-is-emergency-dispatch-software',
-    '2026-04-07'
+    '2026-04-07',
+    '2026-12-30'
   )
 
   const bcSchema = breadcrumbSchema([
     { name: 'Home', url: 'https://kabatone.com/' },
     { name: es ? 'Recursos' : 'Resources', url: 'https://kabatone.com/resources' },
     {
-      name: es ? '¿Qué Es un Software de Despacho de Emergencias?' : 'What Is Emergency Dispatch Software?',
+      name: es ? 'Software de Despacho de Emergencias' : 'Emergency Dispatch Software',
       url: es
         ? 'https://kabatone.com/es/resources/what-is-emergency-dispatch-software'
         : 'https://kabatone.com/resources/what-is-emergency-dispatch-software',
@@ -205,12 +206,12 @@ export default async function WhatIsEmergencyDispatchSoftwarePage({
               </span>
             </div>
             <h1 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '.01em', color: '#f0f4f8', marginBottom: '20px' }}>
-              {es ? '¿Qué Es un Software de Despacho de Emergencias?' : 'What Is Emergency Dispatch Software?'}
+              {es ? 'Software de Despacho de Emergencias: Cómo Funciona y Cómo Elegir un Sistema' : 'Emergency Dispatch Software: How It Works and How to Choose a System'}
             </h1>
             <p style={{ fontSize: '17px', color: '#94a3b8', lineHeight: 1.7, maxWidth: '720px', marginBottom: '32px' }}>
               {es
-                ? 'El software de despacho de emergencias coordina la recepción de llamadas al 911, la clasificación del incidente y el envío de unidades de respuesta. Esta guía explica cómo funciona, su diferencia con CAD, NG911 y los criterios para elegir la plataforma correcta.'
-                : 'Emergency dispatch software coordinates 911 call intake, incident classification, and response unit assignment. This guide explains how it works, how it differs from CAD, NG911 integration, and the criteria for choosing the right platform.'}
+                ? 'Al elegir un sistema de despacho de emergencias, revise seis puntos: mapa de unidades en tiempo real, video en la pantalla de despacho, soporte multi-agencia, registro automático de tiempos, alta disponibilidad y compatibilidad con NG911. El software coordina la recepción de llamadas al 911, la clasificación del incidente y el envío de unidades de respuesta. Esta guía explica cada paso, cada criterio y la diferencia con CAD.'
+                : 'When choosing an emergency dispatch system, check six things: a real-time unit map, video on the dispatch screen, multi-agency support, automatic time logging, high availability, and NG911 compatibility. The software coordinates 911 call intake, incident classification, and response unit assignment. This guide explains each step, each criterion, and how it differs from CAD.'}
             </p>
             {/* Internal links */}
             <div style={{ fontSize: '12px', color: '#475569', lineHeight: 2 }}>
@@ -231,7 +232,7 @@ export default async function WhatIsEmergencyDispatchSoftwarePage({
         {/* ── Definition ── */}
         <section style={{ maxWidth: '860px', margin: '0 auto', padding: '60px 24px 0' }}>
           <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: '28px', fontWeight: 700, color: '#f0f4f8', marginBottom: '16px' }}>
-            {es ? 'Definición' : 'Definition'}
+            {es ? '¿Qué Es un Software de Despacho de Emergencias?' : 'What Is Emergency Dispatch Software?'}
           </h2>
           <p style={{ fontSize: '15px', color: '#94a3b8', lineHeight: 1.8, marginBottom: '16px' }}>
             {es
