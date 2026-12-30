@@ -381,7 +381,7 @@ export default async function C5CommandCentersMexico2026Page({
                 : 'A fully equipped C5 center integrates six core technology components. Most centers in Mexico have all of these — but from different vendors, with no real integration between them.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {techStack.map((item, i) => (
                 <div
                   key={i}

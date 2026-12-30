@@ -358,7 +358,7 @@ export default async function WhatIsGunshotDetectionSoftwarePage({
                 : 'Gunshot detection sensors are most effective when integrated into an operational platform that connects video, dispatch, and GIS map. Without integration, the alert arrives but the operator must manually search for cameras and create the incident in another system.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
               {(es
                 ? [
                     {
@@ -460,7 +460,7 @@ export default async function WhatIsGunshotDetectionSoftwarePage({
                 : 'When evaluating gunshot detection systems for a city or command center, these are the technical factors that determine operational effectiveness.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {(es
                 ? [
                     { title: 'Tasa de Detección', desc: 'El sistema debe detectar al menos el 90% de los disparos al aire libre con una tasa de falsos positivos inferior al 5%. Solicita datos verificados de pruebas de campo, no solo especificaciones de laboratorio.' },

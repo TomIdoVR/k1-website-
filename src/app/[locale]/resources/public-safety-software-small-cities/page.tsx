@@ -243,7 +243,7 @@ export default async function PublicSafetySoftwareSmallCitiesPage({
               {es ? 'Lo Que las Ciudades Pequenas Realmente Necesitan' : 'What Small Cities Actually Need'}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               {needCards.map((card, i) => (
                 <div key={i} style={{
                   background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)',
@@ -425,7 +425,7 @@ export default async function PublicSafetySoftwareSmallCitiesPage({
             </p>
 
             {/* Product links */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '32px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '32px' }}>
               {[
                 { href: '/k-safety', label: 'K-Safety', color: '#3b82f6', desc: es ? 'Conciencia situacional' : 'Situational awareness' },
                 { href: '/k-dispatch', label: 'K-Dispatch', color: '#ef4444', desc: es ? 'Despacho CAD' : 'CAD dispatch' },

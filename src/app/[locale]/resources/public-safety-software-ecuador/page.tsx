@@ -244,7 +244,7 @@ export default async function PublicSafetySoftwareEcuadorPage({
                 : 'Key Challenges for Ecuadorian Municipalities and Cantones'}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               {challengeCards.map((card, i) => (
                 <div key={i} style={{
                   background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)',
@@ -317,7 +317,7 @@ export default async function PublicSafetySoftwareEcuadorPage({
             </div>
 
             {/* Product links */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '40px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '40px' }}>
               {[
                 { href: '/k-safety', label: 'K-Safety', color: ACCENT, desc: es ? 'Conciencia situacional' : 'Situational awareness' },
                 { href: '/k-dispatch', label: 'K-Dispatch', color: '#f59e0b', desc: es ? 'Despacho CAD / ECU-911' : 'CAD dispatch / ECU-911' },

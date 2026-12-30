@@ -224,7 +224,7 @@ export default async function PublicSafetySoftwareCanadaPage({
             </p>
 
             {/* Stats */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }} className="stats-grid">
+            <div className="phone-2 stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
               {stats.map((s, i) => (
                 <div key={i} style={{ background: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.18)', borderRadius: '10px', padding: '20px 16px', textAlign: 'center' }}>
                   <div style={{ fontSize: 'clamp(22px, 3vw, 32px)', fontWeight: 800, fontFamily: 'Barlow Condensed, sans-serif', color: '#60a5fa', marginBottom: '4px' }}>{s.value}</div>
@@ -241,7 +241,7 @@ export default async function PublicSafetySoftwareCanadaPage({
             <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 40px)', fontWeight: 800, fontFamily: 'Barlow Condensed, sans-serif', textTransform: 'uppercase', marginBottom: '24px' }}>
               {es ? 'El Ecosistema de Seguridad Pública en Canadá' : 'The Canadian Public Safety Technology Ecosystem'}
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px' }}>
               <div>
                 <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.8, marginBottom: '20px' }}>
                   {es
@@ -288,7 +288,7 @@ export default async function PublicSafetySoftwareCanadaPage({
                 ? 'Las agencias canadienses enfrentan la transición NG911 bajo la CRTC, coordinación entre tres niveles jurisdiccionales, requisitos bilingües y soberanía de datos bajo PIPEDA.'
                 : 'Canadian agencies face the NG911 transition under CRTC, coordination across three jurisdictional levels, bilingual requirements, and data sovereignty under PIPEDA.'}
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px' }}>
               {challenges.map((c, i) => (
                 <div key={i} style={{ background: '#0b1628', border: '1px solid var(--border)', borderRadius: '12px', padding: '28px' }}>
                   <div style={{ fontSize: '28px', marginBottom: '12px' }}>{c.icon}</div>
@@ -311,7 +311,7 @@ export default async function PublicSafetySoftwareCanadaPage({
                 ? 'Tres productos integrados nativamente — sin middleware — que cubren video, despacho y operaciones de campo para PSAPs y departamentos de policía en Canadá.'
                 : 'Three natively integrated products covering video, dispatch, and field operations for Canadian PSAPs and police services — with bilingual EN/FR interface throughout.'}
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
               {products.map((p, i) => (
                 <Link key={i} href={p.href} style={{ display: 'flex', flexDirection: 'column', gap: '12px', background: '#0b1628', border: '1px solid var(--border)', borderRadius: '12px', padding: '28px', textDecoration: 'none', color: 'inherit' }}>
                   <span style={{ fontSize: '16px', fontWeight: 700, color: '#60a5fa' }}>{p.name}</span>

@@ -416,7 +416,7 @@ export default async function WhatIsACommandCenterPage({
                 : 'Most command centers already have cameras, dispatch, and some form of mapping. The problem is not the absence of technology — it is the lack of integration between systems.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
               {(es
                 ? [
                     {
@@ -518,7 +518,7 @@ export default async function WhatIsACommandCenterPage({
                 : 'When evaluating platforms for a command center, these are the criteria that determine whether the solution can support real operations at scale.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {(es
                 ? [
                     { title: 'Integración Multi-Sensor', desc: 'La plataforma debe conectar cámaras de video, detectores de disparos, botones de pánico, sensores ambientales, lectores de placas y dispositivos IoT en una sola capa operativa. Las alertas de diferentes sensores deben correlacionarse automáticamente cuando corresponden al mismo evento.' },

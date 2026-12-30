@@ -368,7 +368,7 @@ export default async function WhatIsARealTimeCrimeCenterPage({
                 : 'The critical difference is not whether a city has cameras or LPR — almost every city does. The difference is whether those systems are integrated into a unified platform or operate as separate information silos.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
               {(es
                 ? [
                     {
@@ -470,7 +470,7 @@ export default async function WhatIsARealTimeCrimeCenterPage({
                 : 'When evaluating RTCC platforms, these are the technology capabilities that determine operational effectiveness.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {(es
                 ? [
                     { title: 'Gestión de Video Unificada', desc: 'El VMS debe gestionar cámaras fijas, móviles y drones en una sola interfaz, con soporte para RTSP, ONVIF y los principales fabricantes. La latencia del stream en vivo debe ser inferior a 500ms para soporte efectivo en tiempo real.' },

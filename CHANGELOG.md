@@ -1,3 +1,10 @@
+## [v2.481] – 2026-12-28 — Pages no longer scroll sideways on phones
+
+**Fixed**
+- Forty-one pages, English and Spanish, including the United States, Canada and most country guides, scrolled sideways on phones because rows of cards kept two to five columns. They now stack.
+- The seven industry pages squeezed their opening text into a narrow strip beside the panel on phones. The text now sits above the panel, and the "In Practice" box fits.
+- Shared classes in `globals.css` (`phone-1`, `phone-2`, `phone-feature`, `phone-shrink`, `phone-wrap`) apply at 640px and below; the industry openings stack at 820px and below. Desktop is unchanged.
+
 ## [v2.480] – 2026-12-28 — Octave replaces Hexagon on the other pages
 
 **Fixed**

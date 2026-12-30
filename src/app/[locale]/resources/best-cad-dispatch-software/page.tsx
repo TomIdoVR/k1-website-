@@ -333,7 +333,7 @@ export default async function BestCadDispatchSoftwarePage({
 
         {/* ── STATS BAR ── */}
         <section style={{ borderTop: '1px solid var(--border)', padding: '40px 32px', background: 'rgba(239,68,68,0.04)' }}>
-          <div style={{ maxWidth: '820px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px', textAlign: 'center' }}>
+          <div className="phone-2" style={{ maxWidth: '820px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px', textAlign: 'center' }}>
             {(es
               ? [
                   { value: '25,000+', label: 'Llamadas diarias en Kabat One' },
@@ -397,7 +397,7 @@ export default async function BestCadDispatchSoftwarePage({
                 ? 'Antes de evaluar vendors, establece los criterios que determinan si un sistema CAD realmente mejora la respuesta operativa — o solo digitaliza procesos manuales existentes.'
                 : 'Before evaluating vendors, establish the criteria that determine whether a CAD system genuinely improves operational response — or just digitizes existing manual processes.'}
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {criteria.map((item, i) => (
                 <div key={i} style={{ background: '#0b1628', borderRadius: '12px', border: '1px solid var(--border)', padding: '24px' }}>
                   <h3 style={{ fontFamily: 'Barlow Condensed, sans-serif', fontWeight: 700, fontSize: '16px', letterSpacing: '0.03em', textTransform: 'uppercase', marginBottom: '10px', marginTop: '0' }}>{item.title}</h3>

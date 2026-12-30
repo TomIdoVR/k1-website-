@@ -174,7 +174,7 @@ export default async function C5CommandCentersPage({ params }: { params: Promise
               ? 'C5 significa Centro de Comando, Control, Cómputo, Comunicaciones y Contacto Ciudadano — así lo define el C5 de la Ciudad de México, la institución que dio nombre al modelo. Cada componente representa una capacidad operativa específica dentro del centro de mando.'
               : 'C5 stands for Centro de Comando, Control, Cómputo, Comunicaciones y Contacto Ciudadano — Command, Control, Computing, Communications, and Citizen Contact — as defined by Mexico City\'s C5, the institution the model is named after. Each component represents a specific operational capability within the command center.'}
           </p>
-          <div style={{
+          <div className="phone-1" style={{
             display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '12px',
             margin: '28px 0',
           }}>
@@ -269,7 +269,7 @@ export default async function C5CommandCentersPage({ params }: { params: Promise
               ? 'Un centro C5 integra múltiples subsistemas de misión crítica en una plataforma operativa unificada. Los cinco sistemas fundamentales son despacho CAD, gestión de video, GIS, gestión de tráfico y analítica con inteligencia artificial.'
               : 'A C5 center integrates multiple mission-critical subsystems into a unified operational platform. The five foundational systems are CAD dispatch, video management, GIS, traffic management, and AI-powered analytics.'}
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '24px' }}>
+          <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '24px' }}>
             {[
               {
                 title: es ? 'Despacho CAD' : 'CAD Dispatch',

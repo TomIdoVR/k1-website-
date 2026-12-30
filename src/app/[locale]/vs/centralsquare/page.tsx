@@ -181,7 +181,7 @@ export default async function VsCentralsquarePage({
       <div style={{ paddingTop: '70px', background: 'var(--bg)', color: 'var(--white)', minHeight: '100vh' }}>
 
         {/* ── BREADCRUMB ── */}
-        <div style={{
+        <div className="phone-wrap" style={{
           maxWidth: '1160px', margin: '0 auto', padding: '20px 40px 0',
           display: 'flex', alignItems: 'center', gap: '8px',
           fontFamily: 'DM Mono, monospace', fontSize: '11px',
