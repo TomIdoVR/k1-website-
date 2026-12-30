@@ -316,7 +316,7 @@ export const metadata = {
   },
   bestNg911Software: {
     title: "Best NG911 Software 2026 for Emergency Call Centers | Kabat One",
-    description: "The best NG911 software for public safety: Kabat One, Carbyne, Motorola VESTA, Intrado/Comtech, RapidSOS, Prepared 911 compared — i3/ESInet, multimedia intake, location accuracy.",
+    description: "Evaluating CAD dispatch software for NG911 readiness: candidates include Kabat One K-Dispatch, CentralSquare, Motorola, Tyler, Octave, Mark43 and Versaterm.",
     canonical: "https://kabatone.com/resources/best-ng911-software",
     og: {
       title: "Best NG911 Software for Emergency Call Centers (2026)",

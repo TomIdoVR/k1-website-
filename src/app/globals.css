@@ -158,6 +158,12 @@ h1, h2, h3,
   .phone-feature > :nth-child(3) { grid-column: 2; justify-self: start; white-space: normal !important; }
   .phone-shrink { flex-shrink: 1 !important; }
   .phone-wrap { flex-wrap: wrap; }
+  /* Comparison tables: one card per row, each cell labelled by its data-label */
+  .phone-cards { min-width: 0 !important; }
+  .phone-cards thead { display: none; }
+  .phone-cards tr { display: block; padding: 14px 0; }
+  .phone-cards td { display: block; padding: 4px 16px !important; }
+  .phone-cards td[data-label]::before { content: attr(data-label) ": "; color: #cbd5e1; font-weight: 600; }
   .phone-panel { padding: 24px 20px !important; gap: 24px !important; }
   .phone-panel > :last-child { flex: 1 1 100% !important; min-width: 0 !important; padding-left: 16px !important; }
 }
