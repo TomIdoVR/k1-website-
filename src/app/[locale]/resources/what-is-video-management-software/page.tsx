@@ -207,7 +207,7 @@ export default async function WhatIsVideoManagementSoftwarePage({
 
         {/* ── STATS BAR ── */}
         <section style={{ borderTop: '1px solid var(--border)', padding: '40px 32px', background: 'rgba(59,130,246,0.04)' }}>
-          <div style={{ maxWidth: '820px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px', textAlign: 'center' }}>
+          <div className="phone-2" style={{ maxWidth: '820px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '24px', textAlign: 'center' }}>
             {(es
               ? [
                   { value: '10,000+', label: 'Cámaras por instancia VMS' },
@@ -386,7 +386,7 @@ export default async function WhatIsVideoManagementSoftwarePage({
         <section style={{ ...sectionStyle, background: 'rgba(255,255,255,0.01)' }}>
           <div style={containerStyle}>
             <h2 style={h2Style}>{es ? '¿Qué Buscar en un VMS para Seguridad Pública?' : 'What to Look for in a VMS for Public Safety?'}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {(es
                 ? [
                     { title: 'Soporte Multi-Protocolo', desc: 'ONVIF, RTSP y protocolos propietarios. Sin dependencia de un solo fabricante de cámaras.' },

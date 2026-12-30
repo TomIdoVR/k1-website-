@@ -363,7 +363,7 @@ export default async function WhatIsEmergencyManagementSoftwarePage({
                 : 'Most public safety organizations already have a CAD system, cameras, and some mapping system. The problem is not a lack of tools — it is that each tool operates as an independent silo.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
               {(es
                 ? [
                     {
@@ -465,7 +465,7 @@ export default async function WhatIsEmergencyManagementSoftwarePage({
                 : 'When evaluating emergency management platforms for a command center or public safety agency, these are the criteria that separate real solutions from marketing promises.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {(es
                 ? [
                     { title: 'CAD + Video + GIS Nativos', desc: 'El despacho CAD, la gestión de video y el mapa GIS deben ser parte integral de la plataforma — no integraciones superficiales con productos de terceros. Cuando estos módulos son nativos, la información fluye sin fricción y el operador trabaja desde una sola interfaz.' },

@@ -224,7 +224,7 @@ export default async function PublicSafetySoftwareUSAPage({
             </p>
 
             {/* Stats */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }} className="stats-grid">
+            <div className="phone-2 stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
               {stats.map((s, i) => (
                 <div key={i} style={{ background: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.18)', borderRadius: '10px', padding: '20px 16px', textAlign: 'center' }}>
                   <div style={{ fontSize: 'clamp(22px, 3vw, 32px)', fontWeight: 800, fontFamily: 'Barlow Condensed, sans-serif', color: '#60a5fa', marginBottom: '4px' }}>{s.value}</div>
@@ -241,7 +241,7 @@ export default async function PublicSafetySoftwareUSAPage({
             <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 40px)', fontWeight: 800, fontFamily: 'Barlow Condensed, sans-serif', textTransform: 'uppercase', marginBottom: '24px' }}>
               {es ? 'La Estructura de Seguridad Pública en EE.UU.' : 'The US Public Safety Technology Landscape'}
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px' }}>
               <div>
                 <p style={{ fontSize: '16px', color: 'var(--dim)', lineHeight: 1.8, marginBottom: '20px' }}>
                   {es
@@ -288,7 +288,7 @@ export default async function PublicSafetySoftwareUSAPage({
                 ? 'Las agencias de EE.UU. enfrentan presiones únicas: mandatos federales de NG911, transición de CAD legacy, requisitos CJIS y presupuestos que compiten con décadas de infraestructura desactualizada.'
                 : 'US agencies face unique pressures: federal NG911 mandates, legacy CAD transitions, CJIS requirements, and budgets competing with decades of outdated infrastructure.'}
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px' }}>
               {challenges.map((c, i) => (
                 <div key={i} style={{ background: '#0b1628', border: '1px solid var(--border)', borderRadius: '12px', padding: '28px' }}>
                   <div style={{ fontSize: '28px', marginBottom: '12px' }}>{c.icon}</div>
@@ -311,7 +311,7 @@ export default async function PublicSafetySoftwareUSAPage({
                 ? 'Las agencias de EE.UU. tienen acceso a múltiples fuentes de financiamiento federal para modernizar tecnología de seguridad pública. Los tres fondos más relevantes para plataformas de CAD, video analytics y gestión de incidentes son:'
                 : 'US agencies have access to multiple federal funding streams to modernize public safety technology. The three most relevant for CAD platforms, video analytics, and incident management are:'}
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
               {(es ? [
                 { name: 'COPS Technology', amount: 'Hasta $750K/agencia', desc: 'Grants del DOJ para tecnología policial — CAD, software de gestión de incidentes, cámaras corporales y video analytics para reducción de crimen.' },
                 { name: 'Byrne JAG', amount: '$350M+ / año', desc: 'Fondos flexibles del DOJ para tecnología de aplicación de la ley. Cubre CAD, RTCC, software de gestión de evidencias y sistemas de comunicación.' },
@@ -342,7 +342,7 @@ export default async function PublicSafetySoftwareUSAPage({
                 ? 'Tres productos integrados nativamente — sin middleware de terceros — que cubren video, despacho y operaciones de campo para PSAPs y departamentos de policía en EE.UU.'
                 : 'Three natively integrated products — no third-party middleware — covering video, dispatch, and field operations for US PSAPs and law enforcement agencies.'}
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
               {products.map((p, i) => (
                 <Link key={i} href={p.href} style={{ display: 'flex', flexDirection: 'column', gap: '12px', background: '#0b1628', border: '1px solid var(--border)', borderRadius: '12px', padding: '28px', textDecoration: 'none', color: 'inherit' }}>
                   <span style={{ fontSize: '16px', fontWeight: 700, color: '#60a5fa' }}>{p.name}</span>

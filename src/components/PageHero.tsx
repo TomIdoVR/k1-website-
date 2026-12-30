@@ -13,7 +13,7 @@ interface PageHeroProps {
 
 export default function PageHero({ accent, eyebrow, h1, subtitle, stats, cta1, cta2, children }: PageHeroProps) {
   return (
-    <section style={{
+    <section className="page-hero" style={{
       maxWidth: '1200px', margin: '0 auto', padding: '96px 32px 80px',
       display: 'grid', gridTemplateColumns: children ? '1fr 1fr' : '1fr', gap: '64px', alignItems: 'center',
     }}>

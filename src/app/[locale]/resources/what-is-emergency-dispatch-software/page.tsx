@@ -105,7 +105,7 @@ export default async function WhatIsEmergencyDispatchSoftwarePage({
       ? 'https://kabatone.com/es/resources/what-is-emergency-dispatch-software'
       : 'https://kabatone.com/resources/what-is-emergency-dispatch-software',
     '2026-04-07',
-    '2026-12-29'
+    '2026-12-30'
   )
 
   const bcSchema = breadcrumbSchema([

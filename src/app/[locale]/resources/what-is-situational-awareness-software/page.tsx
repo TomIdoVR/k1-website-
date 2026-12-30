@@ -378,7 +378,7 @@ export default async function WhatIsSituationalAwarenessSoftwarePage({
                 : 'Most command centers already have cameras, dispatch, and some form of GIS. The question is not whether they have the components — it is whether they are connected.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
               {(es
                 ? [
                     {
@@ -480,7 +480,7 @@ export default async function WhatIsSituationalAwarenessSoftwarePage({
                 : 'When evaluating situational awareness platforms, these are the criteria that determine the operational effectiveness of the solution.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {(es
                 ? [
                     { title: 'Integración Nativa de Video', desc: 'La plataforma debe gestionar video en vivo directamente — no redirigir a un VMS externo. El operador debe pasar de la alerta al video de la cámara más cercana con un solo clic, sin abrir una aplicación separada.' },

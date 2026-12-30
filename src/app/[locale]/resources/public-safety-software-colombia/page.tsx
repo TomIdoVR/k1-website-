@@ -244,7 +244,7 @@ export default async function PublicSafetySoftwareColombiaPage({
                 : 'Key Challenges for Colombian Municipalities'}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               {challengeCards.map((card, i) => (
                 <div key={i} style={{
                   background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)',
@@ -317,7 +317,7 @@ export default async function PublicSafetySoftwareColombiaPage({
             </div>
 
             {/* Product links */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '40px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '40px' }}>
               {[
                 { href: '/k-safety', label: 'K-Safety', color: '#3b82f6', desc: es ? 'Conciencia situacional' : 'Situational awareness' },
                 { href: '/k-dispatch', label: 'K-Dispatch', color: ACCENT, desc: es ? 'Despacho CAD / 123' : 'CAD dispatch / 123' },

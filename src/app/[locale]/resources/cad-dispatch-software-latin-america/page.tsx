@@ -217,7 +217,7 @@ export default async function CadDispatchLatinAmericaPage({
           </p>
 
           {/* Deployment stats bar */}
-          <div style={{
+          <div className="phone-2" style={{
             display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px',
             border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden',
           }}>
@@ -288,7 +288,7 @@ export default async function CadDispatchLatinAmericaPage({
                 : 'CAD Dispatch Challenges in Latin America'}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               {challengeCards.map((card, i) => (
                 <div key={i} style={{
                   background: 'rgba(255,255,255,0.02)', border: '1px solid var(--border)',
@@ -335,7 +335,7 @@ export default async function CadDispatchLatinAmericaPage({
                 : 'CAD software for Latin America must natively support each country\'s emergency numbering. Kabat One K-Dispatch handles all active channels in a single system.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
               {[
                 { country: es ? 'México' : 'Mexico', numbers: '911', note: es ? 'Número único unificado desde 2017' : 'Unified single number since 2017' },
                 { country: 'Chile', numbers: '133 / 131 / 132 / 149', note: es ? 'Carabineros / SAMU / Bomberos / PDI' : 'Carabineros / SAMU / Bomberos / PDI' },
@@ -413,7 +413,7 @@ export default async function CadDispatchLatinAmericaPage({
             </div>
 
             {/* Product links */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '40px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginTop: '40px' }}>
               {[
                 { href: '/k-dispatch', label: 'K-Dispatch', color: ACCENT, desc: es ? 'Despacho CAD / 911' : 'CAD dispatch / 911' },
                 { href: '/k-safety', label: 'K-Safety', color: '#3b82f6', desc: es ? 'Conciencia situacional GIS' : 'GIS situational awareness' },

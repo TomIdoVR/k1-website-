@@ -350,7 +350,7 @@ export default async function WhatIsAPsapPage({
                 : 'Most PSAPs were designed to receive voice calls and dispatch by radio. Technology and citizen expectations have changed — PSAPs that do not evolve operate with measurable disadvantages in response time and information quality.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginTop: '32px' }}>
               {(es
                 ? [
                     {
@@ -452,7 +452,7 @@ export default async function WhatIsAPsapPage({
                 : 'When evaluating technology platforms for a PSAP, these are the criteria that determine whether the solution can support emergency dispatch operations at scale.'}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+            <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
               {(es
                 ? [
                     { title: 'CAD Nativo con Protocolos', desc: 'El sistema CAD debe soportar protocolos de clasificación estandarizados (APCO, IAED), asignación automática de unidades por proximidad y tipo, rastreo de estado en tiempo real, y generación automática del expediente de incidente. Un CAD nativo (no integrado de terceros) elimina la latencia entre la clasificación y el despacho.' },

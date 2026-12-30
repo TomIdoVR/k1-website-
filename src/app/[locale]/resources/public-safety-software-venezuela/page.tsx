@@ -214,7 +214,7 @@ export default async function PublicSafetySoftwareVenezuelaPage({
           }}>
             {es ? 'Desafios Operativos en Venezuela' : 'Operational Challenges in Venezuela'}
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '16px' }}>
+          <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '16px' }}>
             {challengeCards.map((c, i) => (
               <div key={i} style={{
                 background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)',

@@ -1,9 +1,16 @@
-## [v2.481] – 2026-12-29 — Seo agent: Title, description, H1 and opening now answer how to choose a dispatch system, not only what it is (EN+ES)
+## [v2.482] – 2026-12-30 — Seo agent: Title, description, H1 and opening now answer how to choose a dispatch system, not only what it is (EN+ES)
 
 **Changed**
 - Page: /resources/what-is-emergency-dispatch-software (English and Spanish).
 - Buyer searches such as "emergency dispatch system" (position 6.2) and "emergency dispatch software" (7.5) earned 0 clicks, most likely because the result was titled "What Is Emergency Dispatch Software? Complete Guide" and the page opened as a definition. The title, description, H1 and opening now lead with the six selection criteria already on the page, and the definition stays under its own "What Is" heading.
 - Clicks compared in 6 weeks (OUT-seo-20261229).
+
+## [v2.481] – 2026-12-28 — Pages no longer scroll sideways on phones
+
+**Fixed**
+- Forty-one pages, English and Spanish, including the United States, Canada and most country guides, scrolled sideways on phones because rows of cards kept two to five columns. They now stack.
+- The seven industry pages squeezed their opening text into a narrow strip beside the panel on phones. The text now sits above the panel, and the "In Practice" box fits.
+- Shared classes in `globals.css` (`phone-1`, `phone-2`, `phone-feature`, `phone-shrink`, `phone-wrap`) apply at 640px and below; the industry openings stack at 820px and below. Desktop is unchanged.
 
 ## [v2.480] – 2026-12-28 — Octave replaces Hexagon on the other pages
 
