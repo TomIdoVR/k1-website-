@@ -1252,8 +1252,8 @@ export const metadata = {
     canonical: "https://kabatone.com/es/resources/police-cad-software",
   },
   fireEmsDispatchSoftware: {
-    title: "Software de Despacho para Bomberos y Ambulancias (CAD) | Kabat One",
-    description: "Qué debe hacer un CAD para bomberos y urgencias médicas: clasificación por protocolo, primeros auxilios por teléfono, recomendación por capacidad, coordinación con el CRUM y tiempos.",
+    title: "Software de Despacho de Ambulancias y Bomberos: Cómo Elegir | Kabat One",
+    description: "Compare siete proveedores de despacho (CAD) para ambulancias y bomberos: qué tipo de software necesita, qué preguntar, coordinación con el CRUM y cinco escenarios de prueba.",
     canonical: "https://kabatone.com/es/resources/fire-ems-dispatch-software",
   },
   integratedDispatchSystems: {

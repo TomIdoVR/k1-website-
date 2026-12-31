@@ -1252,8 +1252,8 @@ export const metadata = {
     canonical: "https://kabatone.com/resources/police-cad-software",
   },
   fireEmsDispatchSoftware: {
-    title: "Fire & EMS Dispatch Software: What a Fire and Ambulance CAD Needs | Kabat One",
-    description: "What fire and EMS dispatch software must do: protocol triage, pre-arrival instructions, unit recommendation by capability, response plans, hospital coordination and time reporting.",
+    title: "EMS, Ambulance & Fire Dispatch Software: How to Choose | Kabat One",
+    description: "Compare seven EMS, ambulance and fire dispatch (CAD) vendors. See which kind of software you need, what to ask each vendor and five scenarios to run in the demo.",
     canonical: "https://kabatone.com/resources/fire-ems-dispatch-software",
   },
   integratedDispatchSystems: {

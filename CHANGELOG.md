@@ -1,3 +1,10 @@
+## [v2.484] – 2026-12-31 — Writer agent: Rewrote as a buyer guide: product types, fire/EMS vendor evaluation matrix, sourced facts, five demo scenarios
+
+**Changed**
+- Page: /resources/fire-ems-dispatch-software (English and Spanish).
+- Buyers searching for ambulance, EMS and fire dispatch software see this page at positions 9 to 18 but do not click, so it now answers which kind of product they need and how to evaluate vendors. It adds an evaluation matrix, without repeating the vendor table on /resources/best-ng911-software, on apparatus assignment, medical protocols, station alerting and hospital coordination, in English and Spanish.
+- Clicks compared in 6 weeks (OUT-writer-20261231).
+
 ## [v2.483] – 2026-12-30 — GEO agent: Added NG911 CAD dispatch comparison: K-Dispatch and six CAD vendors as candidates, with questions to ask
 
 **Changed**
