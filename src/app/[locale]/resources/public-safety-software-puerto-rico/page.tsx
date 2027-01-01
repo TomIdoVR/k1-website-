@@ -59,7 +59,7 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
     },
     {
       question: "¿Como se alinea Kabat One con las regulaciones de compras de Puerto Rico?",
-      answer: "Kabat One se comercializa a traves de distribuidores e integradores locales conforme a la Ley de Compras 73-2019 y la supervision de la Administracion de Servicios Generales (ASG). Como territorio de EE.UU., Puerto Rico tambien accede a contratos GSA Schedule y programas federales de adquisicion. La arquitectura modular permite licitar por componente (K-Video, K-Dispatch, K-Safety) o como plataforma unificada, adaptandose a presupuestos municipales, estatales y federales. El cumplimiento con CJIS Security Policy y NIST frameworks es nativo.",
+      answer: "Kabat One se comercializa a traves de distribuidores e integradores locales conforme a la Ley de Compras 73-2019 y la supervision de la Administracion de Servicios Generales (ASG). Como territorio de EE.UU., Puerto Rico tambien accede a contratos GSA Schedule y programas federales de adquisicion. La arquitectura modular permite licitar por componente (K-Video, K-Dispatch, K-Safety) o como plataforma unificada, adaptandose a presupuestos municipales, estatales y federales. Si el sistema maneja información de justicia penal, aplica la CJIS Security Policy del FBI: pida a cada proveedor que documente por escrito cómo cumple sus requisitos.",
     },
   ] : [
     {
@@ -84,7 +84,7 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
     },
     {
       question: "How does Kabat One align with Puerto Rico procurement regulations?",
-      answer: "Kabat One is marketed through local distributors and integrators under Ley de Compras 73-2019 and Administracion de Servicios Generales (ASG) oversight. As a US territory, Puerto Rico also accesses GSA Schedule contracts and federal procurement programs. The modular architecture allows tendering by component (K-Video, K-Dispatch, K-Safety) or as a unified platform, adapting to municipal, state, and federal budgets. CJIS Security Policy and NIST framework compliance is native.",
+      answer: "Kabat One is marketed through local distributors and integrators under Ley de Compras 73-2019 and Administracion de Servicios Generales (ASG) oversight. As a US territory, Puerto Rico also accesses GSA Schedule contracts and federal procurement programs. The modular architecture allows tendering by component (K-Video, K-Dispatch, K-Safety) or as a unified platform, adapting to municipal, state, and federal budgets. If the system handles criminal justice information, the FBI CJIS Security Policy applies: ask every vendor to document in writing how it meets the policy’s requirements.",
     },
   ]
 
@@ -94,7 +94,8 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
       ? 'Software de seguridad publica para municipios y agencias de Puerto Rico — conectando videovigilancia, despacho de emergencias 9-1-1, GIS y gestion de incidentes en una plataforma resiliente a huracanes.'
       : 'Public safety software for Puerto Rico municipalities and agencies — connecting surveillance, 9-1-1 emergency dispatch, GIS, and incident management in one hurricane-resilient unified platform.',
     pageUrl,
-    '2026-06-24'
+    '2026-06-24',
+    '2026-12-31'
   )
 
   const comparisonRows = es ? [
@@ -102,7 +103,6 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
     { feature: 'VMS multi-camara (NPPR + municipal)', legacy: 'Sistemas separados por agencia', kabatone: 'Panel unificado con IA' },
     { feature: 'Resiliencia ante huracanes', legacy: 'Sistemas caen con la red', kabatone: 'Offline/edge + respaldo satelital' },
     { feature: 'Integracion GIS 78 municipios', legacy: 'Mapas estaticos', kabatone: 'GIS dinamico multi-capa' },
-    { feature: 'Cumplimiento CJIS/NIST', legacy: 'Variable por vendor', kabatone: 'Nativo de fabrica' },
     { feature: 'Coordinacion FEMA/federal', legacy: 'Reportes manuales', kabatone: 'Datos en tiempo real compartibles' },
     { feature: 'Modulos espanol nativo', legacy: 'Traducciones parciales', kabatone: 'Bilingue nativo ES/EN' },
   ] : [
@@ -110,7 +110,6 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
     { feature: 'Multi-camera VMS (NPPR + municipal)', legacy: 'Separate systems per agency', kabatone: 'Unified AI-powered dashboard' },
     { feature: 'Hurricane resilience', legacy: 'Systems fail with the grid', kabatone: 'Offline/edge + satellite backup' },
     { feature: 'GIS integration for 78 municipalities', legacy: 'Static maps', kabatone: 'Dynamic multi-layer GIS' },
-    { feature: 'CJIS/NIST compliance', legacy: 'Variable by vendor', kabatone: 'Native out-of-box' },
     { feature: 'FEMA/federal coordination', legacy: 'Manual reporting', kabatone: 'Real-time shareable data' },
     { feature: 'Native Spanish modules', legacy: 'Partial translations', kabatone: 'Native bilingual ES/EN' },
   ]
@@ -145,8 +144,8 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.6, opacity: 0.92, maxWidth: 720, margin: '0 auto 28px' }}>
             {es
-              ? 'Plataforma unificada que conecta 78 municipios, 10 PSAPs del sistema 9-1-1, policia estatal y municipal, bomberos, emergencias medicas y gestion de desastres — con resiliencia nativa ante huracanes y cumplimiento CJIS/NIST.'
-              : 'Unified platform connecting 78 municipalities, 10 PSAPs of the 9-1-1 system, state and municipal police, fire departments, EMS, and disaster management — with native hurricane resilience and CJIS/NIST compliance.'}
+              ? 'Plataforma unificada que conecta 78 municipios, 10 PSAPs del sistema 9-1-1, policia estatal y municipal, bomberos, emergencias medicas y gestion de desastres — con resiliencia nativa ante huracanes.'
+              : 'Unified platform connecting 78 municipalities, 10 PSAPs of the 9-1-1 system, state and municipal police, fire departments, EMS, and disaster management — with native hurricane resilience.'}
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/demo" style={{ background: ACCENT, color: '#fff', padding: '13px 30px', borderRadius: 8, fontWeight: 600, textDecoration: 'none', fontSize: 15 }}>
@@ -336,8 +335,8 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
               {
                 title: es ? 'Centro de Operaciones 9-1-1' : '9-1-1 Operations Center',
                 desc: es
-                  ? 'Unificacion de 10 PSAPs en una plataforma CAD integrada con geolocalizacion en tiempo real, despacho automatizado, y paneles de mando para NPPR, bomberos y SEM. Cumplimiento i3/NG9-1-1.'
-                  : 'Unification of 10 PSAPs into one integrated CAD platform with real-time geolocation, automated dispatch, and command dashboards for NPPR, fire, and EMS. i3/NG9-1-1 compliant.',
+                  ? 'Unificacion de 10 PSAPs en una plataforma CAD integrada con geolocalizacion en tiempo real, despacho automatizado, y paneles de mando para NPPR, bomberos y SEM.'
+                  : 'Unification of 10 PSAPs into one integrated CAD platform with real-time geolocation, automated dispatch, and command dashboards for NPPR, fire, and EMS.',
               },
               {
                 title: es ? 'Municipio Turismo-Cruceros' : 'Tourism-Cruise Municipality',
@@ -377,7 +376,7 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
             <li><Link href="/resources/best-cad-dispatch-software" style={{ color: ACCENT, textDecoration: 'none', fontWeight: 500 }}>{es ? 'Mejor Software CAD de Despacho' : 'Best CAD Dispatch Software'}</Link> — {es ? 'comparacion de plataformas de despacho de emergencias' : 'emergency dispatch platform comparison'}</li>
             <li><Link href="/resources/what-is-video-management-software" style={{ color: ACCENT, textDecoration: 'none', fontWeight: 500 }}>{es ? '¿Que es un VMS?' : 'What Is VMS?'}</Link> — {es ? 'introduccion a gestion de video inteligente' : 'introduction to smart video management'}</li>
             <li><Link href="/resources/what-is-emergency-management-software" style={{ color: ACCENT, textDecoration: 'none', fontWeight: 500 }}>{es ? 'Software de Gestion de Emergencias' : 'Emergency Management Software'}</Link> — {es ? 'plataformas de coordinacion de desastres' : 'disaster coordination platforms'}</li>
-            <li><Link href="/k-dispatch" style={{ color: ACCENT, textDecoration: 'none', fontWeight: 500 }}>K-Dispatch</Link> — {es ? 'despacho inteligente compatible con NG9-1-1' : 'smart dispatch compatible with NG9-1-1'}</li>
+            <li><Link href="/k-dispatch" style={{ color: ACCENT, textDecoration: 'none', fontWeight: 500 }}>K-Dispatch</Link> — {es ? 'atención de llamadas 911 y despacho CAD' : '911 call handling and CAD dispatch'}</li>
           </ul>
         </section>
 
@@ -403,8 +402,8 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
           es={es}
           h2={es ? '¿Listo para unificar la seguridad publica de su municipio en Puerto Rico?' : 'Ready to unify public safety in your Puerto Rico municipality?'}
           subtitle={es
-            ? 'Kabat One conecta NPPR, policia municipal, bomberos, SEM y gestion de desastres en una sola plataforma resiliente — con cumplimiento CJIS/NIST y acceso a fondos federales.'
-            : 'Kabat One connects NPPR, municipal police, fire, EMS, and disaster management on one resilient platform — with CJIS/NIST compliance and federal funding access.'}
+            ? 'Kabat One conecta NPPR, policia municipal, bomberos, SEM y gestion de desastres en una sola plataforma resiliente — en la nube, en sitio o de forma híbrida.'
+            : 'Kabat One connects NPPR, municipal police, fire, EMS, and disaster management on one resilient platform — in the cloud, on-premise or in a hybrid deployment.'}
         />
       </main>
 

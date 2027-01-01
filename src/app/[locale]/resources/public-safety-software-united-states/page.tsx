@@ -43,19 +43,19 @@ export default async function PublicSafetySoftwareUSAPage({
     },
     {
       question: '¿Qué es NG911 y cómo afecta a los centros PSAP en EE.UU.?',
-      answer: 'NG911 (Next Generation 911) es el mandato federal de la FCC para modernizar la infraestructura 911 de EE.UU. de sistemas analógicos a IP. Bajo NG911, los PSAPs reciben llamadas de voz, texto, video y datos de localización en tiempo real a través de redes ESInet (Emergency Services IP Networks). La transición a NG911 requiere actualizar CAD, equipos de consola y software de gestión de incidentes para procesar multimedia. Kabat One integra con ESInet y soporta intake de video de llamante vía protocolos i3 de NENA.',
+      answer: 'NG911 (Next Generation 911) es la modernización de la infraestructura 911 de EE.UU., de sistemas analógicos a redes IP. La llevan a cabo los estados y las autoridades locales del 911, cada uno con su propio calendario. NG911 permite a los PSAPs recibir voz, texto, imágenes, video y una ubicación más precisa a través de una red ESInet (Emergency Services IP network). Según lo que ya tenga cada centro, puede ser necesario actualizar el CAD, los equipos de consola y el software de gestión de incidentes. Pida a cada proveedor, incluido Kabat One, que demuestre qué datos de NG911 llegan al incidente y con qué sistemas de atención de llamadas ya se ha conectado.',
     },
     {
       question: '¿Puede Kabat One integrarse con sistemas CAD existentes (PremierOne, Tyler CAD, CentralSquare) en EE.UU.?',
-      answer: 'Kabat One se integra con los principales sistemas CAD vía APIs estándar (REST/JSON) y protocolos CAD-to-CAD de APCO. No reemplaza el CAD existente — agrega video analytics en tiempo real (K-Video), gestión del mapa operativo (K-Safety) y capacidades avanzadas de despacho (K-Dispatch) sobre la infraestructura CAD actual. Para agencias en proceso de modernización de CAD, K-Dispatch puede operar como CAD primario con soporte para flujos de trabajo APCO ANS 1.101.',
+      answer: 'Kabat One se integra con los principales sistemas CAD mediante APIs. No tiene que reemplazar el CAD existente: puede agregar video analytics en tiempo real (K-Video), gestión del mapa operativo (K-Safety) y capacidades avanzadas de despacho (K-Dispatch) sobre la infraestructura CAD actual. Para agencias en proceso de modernización de CAD, K-Dispatch puede operar como CAD primario.',
     },
     {
       question: '¿Cómo apoya Kabat One la interoperabilidad multiagencia requerida en EE.UU.?',
-      answer: 'La interoperabilidad multiagencia en EE.UU. es mandatoria bajo el NIMS (National Incident Management System). Kabat One K-Safety provee un Common Operating Picture (COP) compartido entre policía, bomberos y EMS — con unidades de cada agencia visibles en el mismo mapa GIS en tiempo real. K-Dispatch soporta transferencia CAD-to-CAD entre PSAPs bajo protocolos APCO y NENA i3. La plataforma opera en nube privada, pública (AWS GovCloud) o híbrida, según los requisitos CJIS de cada agencia.',
+      answer: 'La interoperabilidad entre agencias es un principio central del NIMS (National Incident Management System), y adoptar el NIMS es condición para recibir fondos federales de preparación. Kabat One K-Safety provee un Common Operating Picture (COP) compartido entre policía, bomberos y EMS — con unidades de cada agencia visibles en el mismo mapa GIS en tiempo real. La plataforma puede desplegarse en la nube, en sitio o de forma híbrida. Si necesita transferir incidentes al CAD de un centro vecino, inclúyalo como requisito y pida verlo en la demostración.',
     },
     {
-      question: '¿Qué certificaciones de seguridad cumple Kabat One para agencias de seguridad pública en EE.UU.?',
-      answer: 'Kabat One está diseñado para alinearse con los requerimientos de la CJIS Security Policy (Criminal Justice Information Services) del FBI, incluyendo autenticación multifactor (MFA), cifrado AES-256 en tránsito y en reposo, audit logging completo y controles de acceso basados en roles (RBAC). La plataforma puede desplegarse en AWS GovCloud o infraestructura on-premise para cumplir con requisitos de soberanía de datos de agencias federales y estatales.',
+      question: '¿Qué requisitos de seguridad deben revisar las agencias de EE.UU. al evaluar una plataforma?',
+      answer: 'Si el sistema maneja información de justicia penal, aplica la CJIS Security Policy del FBI, que cubre temas como autenticación, cifrado, control de acceso y auditoría. Pida a cada proveedor, incluido Kabat One, que documente por escrito cómo cumple cada requisito y dónde se alojarán los datos. Kabat One puede desplegarse en la nube, en sitio o de forma híbrida.',
     },
     {
       question: '¿Cómo se adquiere Kabat One en EE.UU.? ¿Está disponible en el GSA Schedule?',
@@ -68,19 +68,19 @@ export default async function PublicSafetySoftwareUSAPage({
     },
     {
       question: 'What is NG911 and how does it affect PSAP operations in the US?',
-      answer: 'NG911 (Next Generation 911) is the FCC\'s federal mandate to modernize US 911 infrastructure from analog to IP-based systems. Under NG911, PSAPs receive voice calls, text, video, and real-time location data over ESInet (Emergency Services IP Networks). The transition requires updating CAD, console equipment, and incident management software to handle multimedia intake. Kabat One integrates with ESInet and supports caller video intake via NENA i3 protocols.',
+      answer: 'NG911 (Next Generation 911) is the modernization of US 911 infrastructure from analog to IP-based systems. States and local 911 authorities carry it out, each on its own schedule. NG911 lets PSAPs receive voice, text, images, video and more precise location over an ESInet (Emergency Services IP network). Depending on what a center already has, it may need to update its CAD, console equipment and incident management software. Ask every vendor, Kabat One included, to show which NG911 data reaches the incident and which call-handling systems it has already been connected to.',
     },
     {
       question: 'Can Kabat One integrate with existing CAD systems (PremierOne, Tyler CAD, CentralSquare) in the US?',
-      answer: 'Kabat One integrates with major CAD systems via standard APIs (REST/JSON) and APCO CAD-to-CAD protocols. It does not replace existing CAD — it adds real-time video analytics (K-Video), operational map management (K-Safety), and advanced dispatch capabilities (K-Dispatch) on top of current CAD infrastructure. For agencies modernizing their CAD, K-Dispatch can operate as the primary CAD with support for APCO ANS 1.101 workflows.',
+      answer: 'Kabat One integrates with major CAD systems via APIs. It does not have to replace the existing CAD: it can add real-time video analytics (K-Video), operational map management (K-Safety), and advanced dispatch capabilities (K-Dispatch) on top of current CAD infrastructure. For agencies modernizing their CAD, K-Dispatch can operate as the primary CAD.',
     },
     {
       question: 'How does Kabat One support multi-agency interoperability required in the US?',
-      answer: 'Multi-agency interoperability is mandated under the NIMS (National Incident Management System). Kabat One K-Safety provides a shared Common Operating Picture (COP) across law enforcement, fire, and EMS — with units from each agency visible on the same real-time GIS map. K-Dispatch supports CAD-to-CAD transfer between PSAPs under APCO and NENA i3 protocols. The platform runs on private cloud, public cloud (AWS GovCloud), or hybrid infrastructure depending on each agency\'s CJIS requirements.',
+      answer: 'Interoperability between agencies is a core principle of NIMS (National Incident Management System), and adopting NIMS is a condition for federal preparedness grants. Kabat One K-Safety provides a shared Common Operating Picture (COP) across law enforcement, fire, and EMS — with units from each agency visible on the same real-time GIS map. The platform can be deployed in the cloud, on-premise or hybrid. If you need to transfer incidents to a neighboring center\'s CAD, make it a requirement and ask to see it in the demonstration.',
     },
     {
-      question: 'What security certifications does Kabat One meet for US public safety agencies?',
-      answer: 'Kabat One is designed to align with the FBI\'s CJIS Security Policy, including multi-factor authentication (MFA), AES-256 encryption at rest and in transit, full audit logging, and role-based access controls (RBAC). The platform can be deployed on AWS GovCloud or on-premise infrastructure to meet data sovereignty requirements of federal and state agencies.',
+      question: 'What security requirements should US agencies check when evaluating a platform?',
+      answer: 'If the system handles criminal justice information, the FBI\'s CJIS Security Policy applies. It covers areas such as authentication, encryption, access control and auditing. Ask every vendor, Kabat One included, to document in writing how it meets each requirement and where the data will be hosted. Kabat One can be deployed in the cloud, on-premise or hybrid.',
     },
     {
       question: 'How do US agencies procure Kabat One? Is it available on the GSA Schedule?',
@@ -92,12 +92,12 @@ export default async function PublicSafetySoftwareUSAPage({
     {
       icon: '📞',
       title: 'Modernización de PSAP y NG911',
-      desc: 'Más de 5,800 PSAPs en EE.UU. operan con sistemas CAD legacy. El mandato federal NG911 requiere migración a infraestructura IP-multimedia para 2028. Kabat One K-Dispatch se integra con ESInet y soporta flujos NENA i3 sin reemplazar hardware de consola existente.',
+      desc: 'Más de 5,800 PSAPs en EE.UU. operan con sistemas CAD legacy. La transición a NG911 los lleva a una infraestructura IP con texto, imágenes y video. Kabat One K-Dispatch reúne la atención de llamadas y el despacho en una sola plataforma.',
     },
     {
       icon: '🗺️',
       title: 'Coordinación Multiagencia y COP Compartido',
-      desc: 'Los incidentes mayores requieren coordinación entre policía, bomberos, EMS, guardias nacionales y agencias federales. El NIMS exige un Common Operating Picture unificado. K-Safety provee el COP en tiempo real con unidades de todas las agencias en un solo mapa GIS.',
+      desc: 'Los incidentes mayores requieren coordinación entre policía, bomberos, EMS, guardias nacionales y agencias federales. El NIMS pide una imagen operativa común (COP). K-Safety provee el COP en tiempo real con unidades de todas las agencias en un solo mapa GIS.',
     },
     {
       icon: '📹',
@@ -106,19 +106,19 @@ export default async function PublicSafetySoftwareUSAPage({
     },
     {
       icon: '🔒',
-      title: 'Cumplimiento CJIS y Seguridad de Datos',
-      desc: 'Las agencias de seguridad pública en EE.UU. deben cumplir con la CJIS Security Policy del FBI. Kabat One opera en AWS GovCloud o infraestructura on-premise con MFA, cifrado AES-256 y audit logging completo para cumplir los requisitos de datos criminales y de emergencias.',
+      title: 'Requisitos CJIS y Seguridad de Datos',
+      desc: 'Las agencias que manejan información de justicia penal deben cumplir con la CJIS Security Policy del FBI, también cuando un proveedor aloja los datos. Kabat One puede desplegarse en la nube, en sitio o de forma híbrida; pida a cada proveedor que documente dónde se alojarán sus datos.',
     },
   ] : [
     {
       icon: '📞',
       title: 'PSAP Modernization and NG911 Transition',
-      desc: 'Over 5,800 PSAPs across the US operate on legacy CAD systems. The federal NG911 mandate requires migration to IP-multimedia infrastructure by 2028. Kabat One K-Dispatch integrates with ESInet and supports NENA i3 workflows without replacing existing console hardware.',
+      desc: 'Over 5,800 PSAPs across the US operate on legacy CAD systems. The NG911 transition moves them to IP infrastructure that carries text, images and video. Kabat One K-Dispatch brings call handling and dispatch into one platform.',
     },
     {
       icon: '🗺️',
       title: 'Multi-Agency Coordination and Shared COP',
-      desc: 'Major incidents require coordination across law enforcement, fire, EMS, National Guard, and federal agencies. NIMS mandates a unified Common Operating Picture. K-Safety delivers a real-time COP with units from all agencies on a single GIS map — with each agency maintaining its own workflow.',
+      desc: 'Major incidents require coordination across law enforcement, fire, EMS, National Guard, and federal agencies. NIMS calls for a common operating picture. K-Safety delivers a real-time COP with units from all agencies on a single GIS map — with each agency maintaining its own workflow.',
     },
     {
       icon: '📹',
@@ -127,8 +127,8 @@ export default async function PublicSafetySoftwareUSAPage({
     },
     {
       icon: '🔒',
-      title: 'CJIS Compliance and Data Security',
-      desc: 'US public safety agencies must comply with the FBI\'s CJIS Security Policy. Kabat One runs on AWS GovCloud or on-premise infrastructure with MFA, AES-256 encryption, and full audit logging — meeting criminal and emergency data security requirements.',
+      title: 'CJIS Requirements and Data Security',
+      desc: 'Agencies that handle criminal justice information must comply with the FBI\'s CJIS Security Policy, including when a vendor hosts the data. Kabat One can be deployed in the cloud, on-premise or hybrid; ask every vendor to document where your data will be hosted.',
     },
   ]
 
@@ -144,8 +144,8 @@ export default async function PublicSafetySoftwareUSAPage({
       name: 'K-Dispatch',
       href: '/k-dispatch',
       desc: es
-        ? 'Sistema CAD con despacho 911, soporte NENA i3 y coordinación multiagencia en tiempo real.'
-        : 'CAD dispatch system with 911 intake, NENA i3 support, and real-time multi-agency coordination.',
+        ? 'Sistema CAD con atención de llamadas 911, despacho y coordinación multiagencia en tiempo real.'
+        : 'CAD system with 911 call handling, dispatch, and real-time multi-agency coordination.',
     },
     {
       name: 'K-Safety',
@@ -180,7 +180,7 @@ export default async function PublicSafetySoftwareUSAPage({
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema(articleHeadline, articleDescription, pageUrl, '2026-05-18')) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema(articleHeadline, articleDescription, pageUrl, '2026-05-18', '2026-12-31')) }}
       />
       <script
         type="application/ld+json"
@@ -219,8 +219,8 @@ export default async function PublicSafetySoftwareUSAPage({
 
             <p style={{ fontSize: '18px', color: 'var(--dim)', lineHeight: 1.7, maxWidth: '740px', marginBottom: '32px' }}>
               {es
-                ? 'Plataforma unificada para PSAPs, departamentos de policía y centros de mando municipales en EE.UU. — despacho CAD con soporte NG911, video analytics para RTCCs y GIS operativo para coordinación multiagencia bajo NIMS.'
-                : 'Unified platform for US PSAPs, law enforcement agencies, and municipal command centers — CAD dispatch with NG911 support, video analytics for Real-Time Crime Centers, and operational GIS for multi-agency coordination under NIMS.'}
+                ? 'Plataforma unificada para PSAPs, departamentos de policía y centros de mando municipales en EE.UU. — atención de llamadas y despacho CAD, video analytics para RTCCs y GIS operativo para coordinación multiagencia bajo NIMS.'
+                : 'Unified platform for US PSAPs, law enforcement agencies, and municipal command centers — 911 call handling and CAD dispatch, video analytics for Real-Time Crime Centers, and operational GIS for multi-agency coordination under NIMS.'}
             </p>
 
             {/* Stats */}
@@ -285,8 +285,8 @@ export default async function PublicSafetySoftwareUSAPage({
             </h2>
             <p style={{ fontSize: '15px', color: 'var(--dim)', marginBottom: '40px', lineHeight: 1.7 }}>
               {es
-                ? 'Las agencias de EE.UU. enfrentan presiones únicas: mandatos federales de NG911, transición de CAD legacy, requisitos CJIS y presupuestos que compiten con décadas de infraestructura desactualizada.'
-                : 'US agencies face unique pressures: federal NG911 mandates, legacy CAD transitions, CJIS requirements, and budgets competing with decades of outdated infrastructure.'}
+                ? 'Las agencias de EE.UU. enfrentan presiones únicas: la transición a NG911, el reemplazo de CAD legacy, requisitos CJIS y presupuestos que compiten con décadas de infraestructura desactualizada.'
+                : 'US agencies face unique pressures: the NG911 transition, legacy CAD replacement, CJIS requirements, and budgets competing with decades of outdated infrastructure.'}
             </p>
             <div className="phone-1" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '20px' }}>
               {challenges.map((c, i) => (

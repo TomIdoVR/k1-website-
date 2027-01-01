@@ -221,7 +221,7 @@ export const metadata = {
   },
   integrationFaceRecognition: {
     title: "Facial Recognition Integration for Public Safety | Kabat One",
-    description: "How Kabat One integrates facial recognition for wanted and missing persons. Privacy-first architecture with full audit trail and CJIS-aligned access controls.",
+    description: "How Kabat One integrates facial recognition for wanted and missing persons. Privacy-first architecture with full audit trail and role-based access.",
     canonical: "https://kabatone.com/integrations/face-recognition",
   },
   integrationSensorFusion: {
@@ -1098,7 +1098,7 @@ export const metadata = {
   },
   publicSafetySoftwareUnitedStates: {
     title: "Public Safety Software for US Cities: 911, RTCC & CAD | Kabat One",
-    description: "Public safety platform for US PSAPs and municipal command centers — CAD dispatch with NG911 support, video analytics for RTCCs, and GIS coordination under NIMS.",
+    description: "Public safety platform for US PSAPs and municipal command centers — 911 call handling, CAD dispatch, video analytics for RTCCs, and GIS coordination under NIMS.",
     canonical: "https://kabatone.com/resources/public-safety-software-united-states",
   },
   videoAnalyticsUseCases: {
@@ -1203,7 +1203,7 @@ export const metadata = {
   },
   publicSafetySoftwarePuertoRico: {
     title: "Public Safety Software for Puerto Rico: NPPR, 9-1-1 PSAPs – Kabat One",
-    description: "Kabat One delivers unified public safety platform for Puerto Rico 78 municipalities, NPPR ~12K officers, 10 PSAPs, FEMA integration, hurricane-resilient operations, and CJIS/NIST compliance.",
+    description: "Kabat One delivers a unified public safety platform for Puerto Rico’s 78 municipalities, NPPR ~12K officers, 10 PSAPs, FEMA integration, and hurricane-resilient operations.",
     canonical: "https://kabatone.com/resources/public-safety-software-puerto-rico",
   },
   publicSafetySoftwareTrinidadAndTobago: {
