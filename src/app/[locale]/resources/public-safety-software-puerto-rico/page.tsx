@@ -159,15 +159,16 @@ export default async function PublicSafetySoftwarePuertoRicoPage({
       </section>
 
       {/* ── Breadcrumb ── */}
-      <nav aria-label="breadcrumb" style={{ maxWidth: 900, margin: '0 auto', padding: '14px 20px', fontSize: 13, color: '#64748b' }}>
-        <Link href="/" style={{ color: '#64748b', textDecoration: 'none' }}>{es ? 'Inicio' : 'Home'}</Link>
+      <nav aria-label="breadcrumb" style={{ maxWidth: 900, margin: '0 auto', padding: '14px 20px', fontSize: 13, color: '#94a3b8' }}>
+        <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>{es ? 'Inicio' : 'Home'}</Link>
         {' / '}
-        <Link href="/resources" style={{ color: '#64748b', textDecoration: 'none' }}>{es ? 'Recursos' : 'Resources'}</Link>
+        <Link href="/resources" style={{ color: '#94a3b8', textDecoration: 'none' }}>{es ? 'Recursos' : 'Resources'}</Link>
         {' / '}
-        <span style={{ color: '#334155' }}>{es ? 'Puerto Rico' : 'Puerto Rico'}</span>
+        <span style={{ color: '#cbd5e1' }}>{es ? 'Puerto Rico' : 'Puerto Rico'}</span>
       </nav>
 
-      <main style={{ maxWidth: 900, margin: '0 auto', padding: '0 20px 60px' }}>
+      {/* Dark text below: white across the full width, as on the other light country guides */}
+      <main style={{ maxWidth: 900, margin: '0 auto', padding: '48px 20px 60px', background: '#fff', boxShadow: '0 0 0 100vmax #fff', clipPath: 'inset(0 -100vmax)' }}>
 
         {/* ── US Territory Security Architecture ── */}
         <section style={{ marginBottom: 48 }}>

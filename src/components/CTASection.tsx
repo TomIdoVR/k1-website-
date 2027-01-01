@@ -13,11 +13,11 @@ interface CTASectionProps {
 
 export default function CTASection({ es, h2, subtitle, cta1, cta2 }: CTASectionProps) {
   return (
-    <section style={{ padding: '96px 32px', textAlign: 'center' }}>
+    <section style={{ padding: '96px 32px', textAlign: 'center', background: 'var(--bg)' }}>
       <p style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--cyan)', marginBottom: '16px' }}>
         {es ? 'Comenzar' : 'Get Started'}
       </p>
-      <h2 style={{ fontSize: 'clamp(30px, 3.5vw, 48px)', fontWeight: 800, fontFamily: 'Barlow Condensed, sans-serif', marginBottom: '16px' }}>{h2}</h2>
+      <h2 style={{ fontSize: 'clamp(30px, 3.5vw, 48px)', fontWeight: 800, fontFamily: 'Barlow Condensed, sans-serif', marginBottom: '16px', color: 'var(--white)' }}>{h2}</h2>
       <p style={{ fontSize: '16px', color: 'var(--dim)', marginBottom: '40px' }}>{subtitle}</p>
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <Link

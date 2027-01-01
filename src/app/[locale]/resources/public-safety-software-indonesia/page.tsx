@@ -221,7 +221,7 @@ export default async function PublicSafetySoftwareIndonesiaPage({
       {/* Challenges */}
       <section style={{ padding: '64px 24px', background: '#fff' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
-          <h2 style={{ fontSize: '1.7rem', fontWeight: 700, marginBottom: 12 }}>
+          <h2 style={{ fontSize: '1.7rem', fontWeight: 700, marginBottom: 12, color: '#0f172a' }}>
             {es ? 'Desafíos del Mercado Indonesio de Seguridad Pública' : 'Indonesian Public Safety Market Challenges'}
           </h2>
           <p style={{ color: '#475569', marginBottom: 36 }}>
@@ -233,7 +233,7 @@ export default async function PublicSafetySoftwareIndonesiaPage({
             {challenges.map((c) => (
               <div key={c.title} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '24px 20px' }}>
                 <div style={{ fontSize: '2rem', marginBottom: 10 }}>{c.icon}</div>
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 8 }}>{c.title}</h3>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: 8, color: '#0f172a' }}>{c.title}</h3>
                 <p style={{ fontSize: '0.9rem', color: '#475569', margin: 0 }}>{c.desc}</p>
               </div>
             ))}
@@ -244,7 +244,7 @@ export default async function PublicSafetySoftwareIndonesiaPage({
       {/* How Kabat One helps */}
       <section style={{ padding: '64px 24px', background: '#f1f5f9' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
-          <h2 style={{ fontSize: '1.7rem', fontWeight: 700, marginBottom: 32 }}>
+          <h2 style={{ fontSize: '1.7rem', fontWeight: 700, marginBottom: 32, color: '#0f172a' }}>
             {es ? 'Cómo Kabat One Unifica la Seguridad Pública Indonesa' : 'How Kabat One Unifies Indonesian Public Safety'}
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 24 }}>
@@ -280,13 +280,13 @@ export default async function PublicSafetySoftwareIndonesiaPage({
       {/* FAQ */}
       <section style={{ padding: '64px 24px', background: '#fff' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
-          <h2 style={{ fontSize: '1.7rem', fontWeight: 700, marginBottom: 36 }}>
+          <h2 style={{ fontSize: '1.7rem', fontWeight: 700, marginBottom: 36, color: '#0f172a' }}>
             {es ? 'Preguntas Frecuentes: Seguridad Pública en Indonesia' : 'FAQ: Public Safety in Indonesia'}
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
             {faqs.map((faq) => (
               <div key={faq.question} style={{ borderLeft: `4px solid ${ACCENT}`, paddingLeft: 20 }}>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: 8 }}>{faq.question}</h3>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: 8, color: '#0f172a' }}>{faq.question}</h3>
                 <p style={{ fontSize: '0.92rem', color: '#475569', margin: 0 }}>{faq.answer}</p>
               </div>
             ))}
@@ -297,7 +297,7 @@ export default async function PublicSafetySoftwareIndonesiaPage({
       {/* Related guides */}
       <section style={{ padding: '48px 24px', background: '#f8fafc' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
-          <h2 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: 24 }}>
+          <h2 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: 24, color: '#0f172a' }}>
             {es ? 'Guías de Mercado Relacionadas' : 'Related Market Guides'}
           </h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
