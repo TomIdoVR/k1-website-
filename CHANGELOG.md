@@ -1,3 +1,11 @@
+## [v2.486] – 2026-12-31 — US and Puerto Rico guides: security and NG911 claims without a source removed
+
+**Fixed**
+- The US guide said Kabat One is designed to align with the FBI CJIS Security Policy, runs on AWS GovCloud, and supports NENA i3, ESInet and APCO standards. The Puerto Rico guide said CJIS and NIST compliance is built in. We have no confirmation for these, and a US agency could ask for proof in a tender. They can return once confirmed in writing.
+- Both guides now explain what the rules require and what to ask every vendor, and say only that Kabat One can be deployed in the cloud, on-premise or hybrid.
+- The US guide no longer says there is a federal deadline of 2028 to move to NG911: states and local 911 authorities set their own schedules.
+- The resource directory and three search descriptions that repeated these claims now match.
+
 ## [v2.485] – 2026-12-31 — Privacy check no longer stops pages for wording in our own outreach e-mails
 
 **Fixed**

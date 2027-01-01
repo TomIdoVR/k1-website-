@@ -221,7 +221,7 @@ export const metadata = {
   },
   integrationFaceRecognition: {
     title: "Integración de Reconocimiento Facial para Seguridad Pública | Kabat One",
-    description: "Cómo Kabat One integra reconocimiento facial para personas buscadas. Privacidad por diseño, auditoría completa y controles de acceso alineados con CJIS.",
+    description: "Cómo Kabat One integra reconocimiento facial para personas buscadas. Privacidad por diseño, auditoría completa y acceso por roles.",
     canonical: "https://kabatone.com/es/integrations/face-recognition",
   },
   integrationSensorFusion: {
@@ -1033,7 +1033,7 @@ export const metadata = {
   },
   publicSafetySoftwareUnitedStates: {
     title: "Software de Seguridad Pública para EE.UU.: 911 y RTCC | Kabat One",
-    description: "Plataforma unificada para PSAPs, agencias de seguridad pública y centros de mando municipales en EE.UU. — despacho CAD con soporte NG911, video analytics para RTCC y GIS bajo NIMS.",
+    description: "Plataforma unificada para PSAPs, agencias de seguridad pública y centros de mando municipales en EE.UU. — llamadas 911, despacho CAD, video analytics para RTCC y GIS bajo NIMS.",
     canonical: "https://kabatone.com/es/resources/public-safety-software-united-states",
   },
   videoAnalyticsUseCases: {
