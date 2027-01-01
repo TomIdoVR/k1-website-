@@ -77,14 +77,28 @@ def _public(repo):
     return _runs(r.stdout)
 
 
+def pitch_runs(folder=PRIVATE):
+    """Runs of words in the e-mails drafted for outsiders, from the list the Outreach agent keeps
+    (emails.json). They use the site's own sales lines, which stopped two finished pages (2026-12-28
+    and 12-31). A list that cannot be read exempts nothing."""
+    try:
+        sent = json.loads((Path(folder) / 'O-output' / 'outreach' / 'emails.json').read_text())
+        return set().union(*(_runs(m[k]) for m in sent for k in ('subject', 'body')))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return set()
+
+
 def private_leaks(text, folder=PRIVATE, repo=Path(__file__).resolve().parent.parent):
     """Any eight words in a row shared with the private agents folder (persona notes, meetings, mail,
-    outreach) and not already public in this repo. Competitor briefs are left out: they quote public pages. Run on everything about to be
-    pushed; a hit stops the push."""
+    outreach notes) and not already public in this repo. Left out: competitor briefs, which quote public pages,
+    and the e-mails in outreach drafts, which are written for outsiders. Run on everything about to be pushed; a hit stops the push."""
     mine, hits, public = _runs(text), [], None
+    outreach, pitches = Path(folder) / 'O-output' / 'outreach', pitch_runs(folder)
     for f in Path(folder).rglob('*'):
         if f.suffix in ('.md', '.csv', '.json', '.txt') and not f.is_relative_to(Path(folder) / 'O-output' / 'intel'):
             shared = mine & _runs(f.read_text(errors='replace'))
+            if f.parent == outreach:             # only there: the same words in any other file are private
+                shared -= set() if f.suffix == '.csv' else pitches
             if shared and public is None:
                 public = _public(repo)
             shared -= public or set()

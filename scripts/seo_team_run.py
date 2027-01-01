@@ -411,6 +411,24 @@ def pitch_problems(p, sites, dead=()):
     return probs + g.claim_problems([('pitch', p['subject']), ('pitch', p['body'])])
 
 
+def save_emails(path, pitches, day):
+    """Add the exact words of these e-mails, and nothing else from the drafts, to the privacy check's list.
+    A damaged list is set aside and reported; the check exempts nothing it lost."""
+    try:
+        old = json.loads(path.read_text()) if path.exists() else []
+        if not isinstance(old, list) or not all(isinstance(m, dict) and isinstance(m.get('subject'), str)
+                                                and isinstance(m.get('body'), str) for m in old):
+            raise ValueError('not a list of e-mails')
+    except ValueError as e:
+        path.replace(path.with_suffix('.damaged'))
+        g.log(f'{path.name} was damaged and set aside: {e}')
+        old = []
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(old + [{'site': p['site'], 'day': day, 'subject': p['subject'], 'body': p['body']}
+                                     for p in pitches], ensure_ascii=False, indent=1))
+    tmp.replace(path)
+
+
 def outreach_role(a):
     day, repo = date.today().isoformat(), g.WORKTREE       # this morning's main, not the data jobs' copy
     sh(['git', 'fetch', '-q', 'origin'], cwd=JOB_REPO, check=True)
@@ -466,6 +484,8 @@ def outreach_role(a):
     if out.exists():
         out = out.with_name(f'drafts-{day}-{datetime.now():%H%M%S}.md')
     private_write(out, '\n'.join(md))
+    if rev:                                             # the privacy check lets these exact words through
+        save_emails(team.OUTREACH / 'emails.json', good, day)
     tmp = team.TRACKER.with_suffix('.tmp')
     with tmp.open('w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=team.TRACK_FIELDS, extrasaction='ignore', lineterminator='\n')
