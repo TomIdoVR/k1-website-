@@ -23,7 +23,7 @@ export default async function PublicSafetySoftwareCzechRepublicPage({
   const { locale } = await params
   const es = locale === 'es'
 
-  const ACCENT = '#3b82f6'
+  const ACCENT = '#2563eb'
 
   const baseUrl = 'https://kabatone.com'
   const pageUrl = es

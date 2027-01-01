@@ -126,10 +126,14 @@
   color: var(--white);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* In the base layer: unlayered, this reset overrides every Tailwind margin and
+   padding class (mx-auto, px-6, ...), because unlayered CSS beats all layers. */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 }
 
 html,

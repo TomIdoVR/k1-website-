@@ -1,3 +1,10 @@
+## [v2.488] – 2026-12-31 — Country guides: side margins and spacing restored
+
+**Fixed**
+- 82 of the 141 country guides, Mexico included, showed their text against the left edge of the screen with no side margins or section spacing.
+- Cause: the global reset (`* { margin: 0; padding: 0 }`) sat outside any CSS layer, so it overrode every Tailwind spacing class. It now sits in the base layer, where those classes win.
+- Twelve light guides: blue links and green table text are darker so small text is easier to read, and breadcrumb colors follow the theme.
+
 ## [v2.487] – 2026-12-31 — Country guides: text that could not be read against its background
 
 **Fixed**
