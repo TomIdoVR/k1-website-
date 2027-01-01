@@ -1,3 +1,9 @@
+## [v2.485] – 2026-12-31 — Privacy check no longer stops pages for wording in our own outreach e-mails
+
+**Fixed**
+- The check stopped two finished pages in one week (/resources/best-ng911-software and /resources/fire-ems-dispatch-software) because they share ordinary sales lines with e-mails drafted for list sites.
+- The Outreach agent now keeps the exact text of each reviewed e-mail in its own private list, and the check ignores only those words, only inside the outreach folder. Notes, contacts, the tracker and every other private file are still checked; regression case R28 covers each.
+
 ## [v2.484] – 2026-12-31 — Writer agent: Rewrote as a buyer guide: product types, fire/EMS vendor evaluation matrix, sourced facts, five demo scenarios
 
 **Changed**

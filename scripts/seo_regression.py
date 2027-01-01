@@ -538,6 +538,43 @@ def _():
         leak = lambda t: st.private_leaks(t, tmp)
         expect(leak(f"We hear <b>{' '.join(w[:6])}</b> {' '.join(w[6:])}, at last"), 'a copied private sentence was not caught')
         expect(not leak('The board agreed on a new page about 911 dispatch software for cities'), 'ordinary text was stopped')
+        # Outreach: the exact words of an e-mail for outsiders pass, everything else there stays private.
+        made = lambda: ' '.join(''.join(random.choices('abcdefghijklmnop', k=9)) for _ in range(12))
+        mail, subject, note, contact, row = (made() for _ in range(5))
+        out = Path(tmp) / 'O-output' / 'outreach'
+        out.mkdir(parents=True)
+        (out / 'drafts-2026-01-01.md').write_text(
+            f'## a.test\nSend to: {contact}\n\n**Subject:** {subject}\n\n{mail}\n\n*Note: {note}\n**Subject:** x\n{note}*\n')
+        (out / 'tracker.csv').write_text(f'site,notes\na.test,{row}\n')
+        public, real = st._public(ROOT), st._public
+        st._public = lambda repo: public             # one scan of the repo for all the cases below
+        try:
+            expect(leak(mail), 'an e-mail that is not on the list is let through')
+            good = [{'site': 'a.test', 'day': '2026-01-01', 'subject': subject, 'body': mail}]
+            for bad in ('{', '{}', '[1]', '[{"body": 1}]', json.dumps(good + [{'body': 'no subject'}])):
+                (out / 'emails.json').write_text(bad)
+                expect(leak(mail), f'a broken list lets text through: {bad[:20]}')
+            full = {'site': 'a.test', 'contact': contact, 'note': note, 'page_url': 'https://a.test', 'subject': subject, 'body': mail}
+            log, tr.g.log = tr.g.log, lambda m: None
+            try:
+                for broken in ('{', '[1]'):
+                    (out / 'emails.json').write_text(broken)
+                    tr.save_emails(out / 'emails.json', [full], '2026-01-01')
+            finally:
+                tr.g.log = log
+            tr.save_emails(out / 'emails.json', [dict(full, subject='Two')], '2026-01-02')
+            expect(len(json.loads((out / 'emails.json').read_text())) == 2, 'the e-mail list loses earlier e-mails')
+            expect(not leak(mail) and not leak(subject), 'the text of an outreach e-mail still stops a page')
+            for what, secret in (('note', note), ('contact', contact), ('tracker', row)):
+                expect(leak(secret), f'private text around an outreach e-mail is let through: {what}')
+            expect(leak(f'{mail} {note}'), 'an e-mail hides a private note copied with it')
+            (out / 'tracker.csv').write_text(f'site,notes\na.test,{mail}\n')
+            expect(leak(mail), 'the exception reaches the tracker')
+            (out / 'tracker.csv').unlink()
+            (Path(tmp) / 'B-brain' / 'mail.md').write_text(mail)
+            expect(leak(mail), 'private text is let through because an e-mail repeats it')
+        finally:
+            st._public = real
     src = (ROOT / 'scripts' / 'geo_agent_run.py').read_text()
     expect(not {'Read', 'Grep', 'Glob'} & set(ga.edit_rules()) and "allow or ['Read'" not in src,
            'listing Read as allowed lets an agent read the whole Mac')
