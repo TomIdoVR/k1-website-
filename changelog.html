@@ -356,6 +356,19 @@
 
     <div class="timeline">
 
+      <!-- v2.488 -->
+      <div class="tl-entry fix" id="v2.488">
+        <div class="version-header">
+          <div class="tl-meta"><span class="tl-ver">v2.488</span><span class="tl-date">2026-12-31</span></div>
+          <h3 class="tl-title">Country guides: side margins and spacing restored</h3>
+        </div>
+        <div class="tl-body">
+          <p>82 of the 141 country guides, Mexico included, showed their text against the left edge of the screen with no side margins or section spacing.</p>
+          <p>Cause: the global reset (* { margin: 0; padding: 0 }) sat outside any CSS layer, so it overrode every Tailwind spacing class. It now sits in the base layer, where those classes win.</p>
+          <p>Twelve light guides: blue links and green table text are darker so small text is easier to read, and breadcrumb colors follow the theme.</p>
+        </div>
+      </div>
+
       <!-- v2.487 -->
       <div class="tl-entry fix" id="v2.487">
         <div class="version-header">

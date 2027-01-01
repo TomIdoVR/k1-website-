@@ -23,7 +23,7 @@ export default async function PublicSafetySoftwareBarbadosPage({
   const { locale } = await params
   const es = locale === 'es'
 
-  const ACCENT = '#3b82f6'
+  const ACCENT = '#2563eb'
 
   const baseUrl = 'https://kabatone.com'
   const pageUrl = es
@@ -158,12 +158,12 @@ export default async function PublicSafetySoftwareBarbadosPage({
       </section>
 
       {/* ── Breadcrumb ── */}
-      <nav aria-label="breadcrumb" style={{ maxWidth: 900, margin: '0 auto', padding: '14px 20px', fontSize: 13, color: '#94a3b8' }}>
-        <Link href="/" style={{ color: '#94a3b8', textDecoration: 'none' }}>{es ? 'Inicio' : 'Home'}</Link>
+      <nav aria-label="breadcrumb" style={{ maxWidth: 900, margin: '0 auto', padding: '14px 20px', fontSize: 13, color: 'var(--dim)' }}>
+        <Link href="/" style={{ color: 'var(--dim)', textDecoration: 'none' }}>{es ? 'Inicio' : 'Home'}</Link>
         {' / '}
-        <Link href="/resources" style={{ color: '#94a3b8', textDecoration: 'none' }}>{es ? 'Recursos' : 'Resources'}</Link>
+        <Link href="/resources" style={{ color: 'var(--dim)', textDecoration: 'none' }}>{es ? 'Recursos' : 'Resources'}</Link>
         {' / '}
-        <span style={{ color: '#cbd5e1' }}>Barbados</span>
+        <span style={{ color: 'var(--white)' }}>Barbados</span>
       </nav>
 
       {/* Dark text below: white across the full width, as on the other light country guides */}
@@ -261,7 +261,7 @@ export default async function PublicSafetySoftwareBarbadosPage({
                   <tr key={i} style={{ background: i % 2 === 0 ? '#fff' : '#f8fafc' }}>
                     <td style={{ padding: '10px 12px', borderBottom: '1px solid #e2e8f0', fontWeight: 600, color: '#1e293b' }}>{row.feature}</td>
                     <td style={{ padding: '10px 12px', borderBottom: '1px solid #e2e8f0', color: '#64748b' }}>{row.legacy}</td>
-                    <td style={{ padding: '10px 12px', borderBottom: '1px solid #e2e8f0', color: '#059669', fontWeight: 500 }}>{row.kabatone}</td>
+                    <td style={{ padding: '10px 12px', borderBottom: '1px solid #e2e8f0', color: '#047857', fontWeight: 500 }}>{row.kabatone}</td>
                   </tr>
                 ))}
               </tbody>
