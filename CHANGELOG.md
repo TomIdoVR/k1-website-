@@ -1,3 +1,11 @@
+## [v2.487] – 2026-12-31 — Country guides: text that could not be read against its background
+
+**Fixed**
+- The Puerto Rico, Guyana, Barbados and Bahamas guides had dark text on the dark site background. Their article area is now white, like the other light country guides.
+- Eight guides (Czech Republic, Switzerland, Israel, Indonesia, Romania, Hungary, Greece, Thailand) had near-white headings on white. They are now dark.
+- The closing demo heading was near-white on white in 27 guides. `CTASection` now sets its own background and heading color.
+- Found by measuring text contrast on all 141 country guides.
+
 ## [v2.486] – 2026-12-31 — US and Puerto Rico guides: security and NG911 claims without a source removed
 
 **Fixed**
